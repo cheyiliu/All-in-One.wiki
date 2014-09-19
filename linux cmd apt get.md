@@ -2,7 +2,7 @@
 
 ### apt-get install过程，
 * 先从源里/etc/apt/sources.list 去找服务器入口地址，再按匹配规则找一个所有包的信息描述文件, 
-
+```
 Package: acl
 Priority: optional
 Section: utils
@@ -24,7 +24,7 @@ Homepage: http://savannah.nongnu.org/projects/acl/
 Bugs: https://bugs.launchpad.net/ubuntu/+filebug
 Origin: Ubuntu
 Supported: 5y
-
+```
 * 再去找包的地址(Filename)下载并安装，包括依赖处理等。
 
 #### (思路类似REST app先通过固定web api去获取json，解析json后得到图片地址，再去获取具体图片)
