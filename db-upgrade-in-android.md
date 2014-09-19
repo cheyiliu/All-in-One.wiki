@@ -165,8 +165,9 @@ public class MySQLiteHelper extends SQLiteOpenHelper {
 ```
 经过验证V1升级到V2, V2升级到V3 或者V1直接升级到V3均测试ok.
 小结：
+
 1. onCreate中创建的语句始终要用最新版本的。因为系统调用了SQLiteOpenHelper的onCreate说明是初次创建数据库，当然得创建最新的表结构。
-1. onUpgrade方法中， switch case结构如果选择fall through(不要break等跳转)的话，就要针对不同oldVersion的case写出合理的更新语句。在代码V2中upgrade是新增表，在代码V3中要在V2的基础上修改表来添加字段。
+1. onUpgrade方法中， switch case结构如果选择fall through(不要break等跳转)的话，就要针对不同oldVersion的case写出合理的更新语句。在代码V2中upgrade是新增表，在代码V3中要在V2的基础上修改表来添加字段。switch case要break的话见文首博客里。(其实onUpgrade方法实现也简单，只要合理抽出各个版本见的的差异，逐个应用就ok)
 1. 很多常见的升级方式是在onUpgrade中直接drop之前的表再手动调用onCreate来创建，这样的话老数据就丢失了。
 1. 为了相对减少数据库升级该怎么作好呢，1.可以前期充分分析尽量减少不必要的后期改动。2.则是给数据库预留写字段备用，像android contact里面很多field1 field2 field3等。
 1. 总有其他办法。。。
