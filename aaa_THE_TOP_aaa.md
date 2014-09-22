@@ -4,18 +4,11 @@
 * 阅读 java7高级进阶pdf [优先看高级部分，高级io, 线程，concurrent包等][done on 2014.8.8]
 * 阅读 Effective java 第二版 中文版 pdf [刚开始2014.8.8]
 * 阅读 java加密解密的艺术 pdf [刚开始2014.8.8]
-* 阅读 Android内核剖析-柯元旦[刚开始2014.9.18]
 
+## android进阶
+* 阅读 Android内核剖析-柯元旦[刚开始2014.9.18] [笔记](https://github.com/cheyiliu/All-in-One/wiki/%E9%98%85%E8%AF%BB-Android%E5%86%85%E6%A0%B8%E5%89%96%E6%9E%90-%E6%9F%AF%E5%85%83%E6%97%A6)
 
-## 2.设计模式 [done on 2014.09.03]
-* 创建型模式，共五种：工厂方法模式、抽象工厂模式、单例模式、建造者模式、原型模式。    [done]
-* 结构型模式，共七种：适配器模式、装饰器模式、代理模式、外观模式、桥接模式、组合模式、享元模式[done]。
-* 行为型模式，共十一种：策略模式、模板方法模式、观察者模式、迭代子模式、责任链模式、命令模式、备忘录模式、状态模式、访问者模式、中介者模式、解释器模式[done]。
-* [设计模式demo](https://github.com/cheyiliu/test4java/tree/master/src/test/design/pattern)
-* TODO 用自己的话写出自己的理解。
-
-
-## 3.Android Framework
+## android Framework
 * [log: java, jni, c api, kernl driver, char device]
 * [logcat: log的c客户端，read, ioctl， 具体业务逻辑没细看]
 * [Android默认待机行为, ongoing]
@@ -24,10 +17,15 @@
 * [Android 有线网络 网络, not started]
 * [Android Mediaplayer框架, ongoing]
 
+## 学习名博
+* http://blog.csdn.net/sinyu890807/article/list/2
 
-## 4.Pro Git
+## Pro Git
 * 【走马观花，了解重点即可】[chapter 5]
 
-
-## 5.学习名博
-* http://blog.csdn.net/sinyu890807/article/list/2
+## 设计模式 [done on 2014.09.03]
+* 创建型模式，共五种：工厂方法模式、抽象工厂模式、单例模式、建造者模式、原型模式。    [done]
+* 结构型模式，共七种：适配器模式、装饰器模式、代理模式、外观模式、桥接模式、组合模式、享元模式[done]。
+* 行为型模式，共十一种：策略模式、模板方法模式、观察者模式、迭代子模式、责任链模式、命令模式、备忘录模式、状态模式、访问者模式、中介者模式、解释器模式[done]。
+* [设计模式demo](https://github.com/cheyiliu/test4java/tree/master/src/test/design/pattern)
+* TODO 用自己的话写出自己的理解。
