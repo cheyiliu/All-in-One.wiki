@@ -1,6 +1,5 @@
 # Table of Contents
-  * **the TOP**
-     * [[the_TOP]]
+  * [[the_TOP]]
 
   * **java**
      * [[xxx]]
