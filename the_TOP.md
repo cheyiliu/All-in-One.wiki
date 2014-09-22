@@ -17,7 +17,7 @@
 * [Android 有线网络 网络, not started]
 * [Android Mediaplayer框架, ongoing]
 
-## 学习名博
+## 学习[[名博]]
 * http://blog.csdn.net/sinyu890807/article/list/2
 
 ## Pro Git
