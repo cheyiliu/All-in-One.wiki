@@ -7,7 +7,7 @@
 
 ## android进阶
 * 阅读 Android内核剖析-柯元旦[刚开始2014.9.18] [笔记](https://github.com/cheyiliu/All-in-One/wiki/%E9%98%85%E8%AF%BB-Android%E5%86%85%E6%A0%B8%E5%89%96%E6%9E%90-%E6%9F%AF%E5%85%83%E6%97%A6)
-* [log: java, jni, c api, kernl driver, char device]
+* [log: java, jni, c api, kernl driver, char device] [笔记](https://github.com/cheyiliu/All-in-One/wiki/android-log%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90), status: done
 * [logcat: log的c客户端，read, ioctl， 具体业务逻辑没细看]
 * [Android默认待机行为, ongoing]
 * [Android input, ongoing][http://blog.csdn.net/doom66151/article/details/6575271]
