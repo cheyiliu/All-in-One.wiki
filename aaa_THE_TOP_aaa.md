@@ -1,11 +1,13 @@
 # 学习计划 (Started on ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿2014.7.15)
 
 ## java进阶
+* API http://docs.oracle.com/javase/8/docs/api/
 * 阅读 java7高级进阶pdf [优先看高级部分，高级io, 线程，concurrent包等][done on 2014.8.8]
 * 阅读 Effective java 第二版 中文版 pdf [刚开始2014.8.8]
 * 阅读 java加密解密的艺术 pdf [刚开始2014.8.8]
 
 ## android进阶
+* 源码在线查看 ﻿http://androidxref.com/
 * 阅读 Android内核剖析-柯元旦[刚开始2014.9.18] [笔记](https://github.com/cheyiliu/All-in-One/wiki/%E9%98%85%E8%AF%BB-Android%E5%86%85%E6%A0%B8%E5%89%96%E6%9E%90-%E6%9F%AF%E5%85%83%E6%97%A6), status: ongoing
 * [log: java, jni, c api, kernl driver, char device] [笔记](https://github.com/cheyiliu/All-in-One/wiki/android-log%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90), status: done
 * [logcat: log的c客户端，read, ioctl， 具体业务逻辑没细看], status: done
