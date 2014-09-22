@@ -22,10 +22,6 @@
      * [[linux cmd apt-get]]
      * [[linux-mmap]]
      * [[linux-驱动开发小结]]
-     * [[xxx]]
-     * [[xxx]]
-     * [[xxx]]
-     * [[xxx]]
 
   * **db**
      * [[db SQLite full-text searches FTS3 and FTS4]]
