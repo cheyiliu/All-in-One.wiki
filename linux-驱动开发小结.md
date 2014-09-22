@@ -25,3 +25,6 @@ void unregister_chrdev_region(dev_t from, unsigned count);
 ### 注册删除设备
 cdev_add
 cdev_del
+
+### Ref
+* http://book.51cto.com/art/201012/240746.htm
