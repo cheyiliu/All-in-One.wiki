@@ -173,6 +173,9 @@ public class MySQLiteHelper extends SQLiteOpenHelper {
 1. 为了相对减少数据库升级该怎么作好呢，1.可以前期充分分析尽量减少不必要的后期改动。2.则是给数据库预留写字段备用，像android contact里面很多field1 field2 field3等。
 1. 总有其他办法。。。
 
+fork the code,
+* https://github.com/cheyiliu/test4android/tree/master/src/test/db/upgrade
+
 ref
 * http://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper.html
 * http://blog.csdn.net/xiaanming/article/details/8679521
