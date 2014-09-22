@@ -1,2 +1,0 @@
-# android topic xxx
-TODO
