@@ -4,7 +4,7 @@
 * API http://docs.oracle.com/javase/8/docs/api/
 * 阅读 java7高级进阶pdf [优先看高级部分，高级io, 线程，concurrent包等][done on 2014.8.8]
 * 阅读 Effective java 第二版 中文版 pdf [刚开始2014.8.8]
-* 阅读 java加密解密的艺术 pdf [刚开始2014.8.8][相关代码](https://github.com/cheyiliu/test4java/tree/master/src/test/javax/crypto/Cipher)
+* 阅读 java加密解密的艺术 pdf [刚开始2014.8.8] [相关代码](https://github.com/cheyiliu/test4java/tree/master/src/test/javax/crypto/Cipher)
 
 ## android进阶
 * 源码在线查看 ﻿http://androidxref.com/
