@@ -30,3 +30,6 @@ adb shell am start --user 0 com.ccdt.clingupnp.dmr/com.ccdt.clingupnp.dmr.servic
 adb shell am start --user 0 com.pplive.androidtv/com.pplive.androidtv.FirstActivity
 
 adb shell am start -n com.pplive.androidtv/com.pplive.androidtv.FirstActivity
+
+# Save log to file
+see https://github.com/cheyiliu/Catlog
