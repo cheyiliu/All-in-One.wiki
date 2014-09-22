@@ -1,6 +1,6 @@
 # 学习计划 (Started on ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿2014.7.15)
 
-## 1.java进阶
+## java进阶
 * 阅读 java7高级进阶pdf [优先看高级部分，高级io, 线程，concurrent包等][done on 2014.8.8]
 * 阅读 Effective java 第二版 中文版 pdf [刚开始2014.8.8]
 * 阅读 java加密解密的艺术 pdf [刚开始2014.8.8]
