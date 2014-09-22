@@ -15,7 +15,7 @@
 `adb logcat *:S test`
 
 ## 过滤tag test 并查找关键字
-'adb logcat -s test | grep grep -E "EXCEPTION|keyword2|keyword3"'
+`adb logcat -s test | grep grep -E "EXCEPTION|keyword2|keyword3"`
 (这里仅能显示含有关键字的每一行)
 
 ## 过滤tag test 并查找关键字， 且显示关键字行的前后几行
