@@ -7,3 +7,8 @@
 # the key
 * Thread.setDefaultUncaughtExceptionHandler
 * TODO any other ways?
+
+# open source
+* [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
+
+# demo proj
