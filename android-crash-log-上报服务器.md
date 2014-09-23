@@ -1,9 +1,9 @@
 # 明确下需求，crash log上报的范围
 * app side
- * java, status: ok
- * native
-  * throw exception to java, status: ok
-  * panic directly in native, stauts: ok (这种情况的panic会在data/tombstones下有log(该目录要system权限drwx------ system   system            2014-09-23 19:26 tombstones)。这些log是由android/system/core/debuggerd/[tombstone.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/tombstone.c)写入的；但tombstone.c的调用者是/system/core/debuggerd/[debuggerd.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319))
+  * java, status: ok
+  * native
+    * throw exception to java, status: ok
+    * panic directly in native, stauts: ok (这种情况的panic会在data/tombstones下有log(该目录要system权限drwx------ system   system            2014-09-23 19:26 tombstones)。这些log是由android/system/core/debuggerd/[tombstone.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/tombstone.c)写入的；但tombstone.c的调用者是/system/core/debuggerd/[debuggerd.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319))
 * system wide, status: TODO
 
 # the key
