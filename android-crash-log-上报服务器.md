@@ -9,7 +9,7 @@
 * TODO any other ways?
 
 # android default behavior
-in framework/base/core/java/com/android/internal/os/RuntimeInit.java
+in framework/base/core/java/com/android/internal/os/RuntimeInit.java, [see full source](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java)
 ```
    /**
      * Use this to log a message when a thread exits due to an uncaught
