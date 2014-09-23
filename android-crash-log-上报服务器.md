@@ -1,7 +1,7 @@
 # 明确下需求，crash log上报的范围
 * app side
  * java, status: ok
- * native, status: throw exception to java, ok; panic directly in native, NOT ok(some clue, 这种情况的panic会在data/tombstones下有log，应该是由android/system/core/debuggerd/tombstone.c);
+ * native, status: throw exception to java, ok; panic directly in native, NOT ok(some clue, 这种情况的panic会在data/tombstones下有log，应该是由android/system/core/debuggerd/tombstone.c写入的);
 * system wide, status: TODO
 
 # the key
