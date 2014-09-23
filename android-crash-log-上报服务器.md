@@ -10,5 +10,7 @@
 
 # open source
 * [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
+* [Android-Error-Reporter
+](https://github.com/tomquist/Android-Error-Reporter) wrapped the Thread.setDefaultUncaughtExceptionHandler
 
 # demo proj
