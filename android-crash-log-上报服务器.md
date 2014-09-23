@@ -12,5 +12,6 @@
 * [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
 * [Android-Error-Reporter
 ](https://github.com/tomquist/Android-Error-Reporter) wrapped the Thread.setDefaultUncaughtExceptionHandler
+* http://stackoverflow.com/questions/601503/how-do-i-obtain-crash-data-from-my-android-application
 
 # demo proj
