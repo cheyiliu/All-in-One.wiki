@@ -17,6 +17,9 @@
 * [Android 有线网络 网络, not started]
 * [Android Mediaplayer框架, ongoing]
 
+## linux c/cpp
+ * Linux System Programming.pdf [status:ongoing]
+
 ## 学习名博
 * http://blog.csdn.net/sinyu890807/article/list/2
 * [更多名博](https://github.com/cheyiliu/All-in-One/wiki/%E5%90%8D%E5%8D%9A)
