@@ -6,6 +6,7 @@
      * [[java 设计模式]]
 
   * **android**
+     * [[android-aapt]]
      * [[android-adb]]
      * [[android-binder]]
      * [[android-crash-log-上报服务器]]
