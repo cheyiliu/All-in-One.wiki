@@ -36,9 +36,7 @@
   * **读书笔记**
      * [[阅读 Android内核剖析 柯元旦]]
 
-  * **待整理**
-     * [[note]]
-
   * **TODO**
+     * [[note]]
      * ndk-gdb
      * android debugd
