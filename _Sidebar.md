@@ -38,3 +38,7 @@
 
   * **待整理**
      * [[note]]
+
+  * **TODO**
+     * ndk-gdb
+     * android debugd
