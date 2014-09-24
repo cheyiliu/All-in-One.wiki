@@ -2,6 +2,7 @@
 * ./repo init -u ssh://housy@192.168.7.32:29418/OTT/M3/manifests -b master
 * ./repo sync
 * ./repo forall -c git stash
+* ./repo forall -c git stash clear
 
 # git
 ### 彻底删除某commit，不保留历史记录
