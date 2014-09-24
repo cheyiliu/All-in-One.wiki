@@ -31,7 +31,7 @@
      * [[db-upgrade-in-android]]
 
   * **git & repo**
-     * [[git cmd]]
+     * [[git & repo cmd]]
 
   * **读书笔记**
      * [[阅读 Android内核剖析 柯元旦]]
