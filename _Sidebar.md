@@ -30,7 +30,7 @@
      * [[db SQLite full-text searches FTS3 and FTS4]]
      * [[db-upgrade-in-android]]
 
-  * **git**
+  * **git & repo**
      * [[git cmd]]
 
   * **读书笔记**
