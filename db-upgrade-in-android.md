@@ -180,3 +180,31 @@ ref
 * http://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper.html
 * http://blog.csdn.net/xiaanming/article/details/8679521
 * http://blog.csdn.net/conowen/article/details/7306545
+
+
+### 补充
+SQLite对ALTER TABLE的支持是有限的，你可以在一个存在表上添加一个字段到末尾，或者是改变表的名称。但如果你想做更复杂的操作，比如删除一个表已有的字段，就要重新创建这个表并完成数据迁移，而不能使用DROP COLUMN这样方便的命令了。详见SQLite Frequently Questions
+比如表pedant原来有三个字段a、b、c，现在想删除c字段，那么在onUpgrade中写法如下：
+```
+MyDBHelper.java
+@Override
+public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    //旧数据库版本为1，删除表pedant的c字段
+    if(oldVersion < 2) {
+        db.beginTransaction();
+        try {
+            db.execSQL("CREATE TEMPORARY TABLE pe_backup (a, b);");
+            db.execSQL("INSERT INTO pe_backup SELECT a, b FROM pedant;");
+            db.execSQL("DROP TABLE pedant;");
+            db.execSQL("CREATE TABLE pedant(a text, b text);");
+            db.execSQL("INSERT INTO pedant SELECT a, b FROM pe_backup;");
+            db.execSQL("DROP TABLE pe_backup;");
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+}
+```
+这样就既完成了对c字段的删除也保留了原来表上的数据。
+(from: http://www.pedant.cn/2014/08/01/sqliteopenhelper-onupgrade-ondowngrade-handle/)
