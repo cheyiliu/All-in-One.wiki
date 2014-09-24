@@ -4,14 +4,14 @@
   * native
     * throw exception to java, status: ok
     * panic directly in native, stauts: ok (这种情况的panic会在data/tombstones下有log(该目录要system权限drwx------ system   system            2014-09-23 19:26 tombstones)。这些log是由android/system/core/debuggerd/[tombstone.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/tombstone.c)写入的；但tombstone.c的调用者是/system/core/debuggerd/[debuggerd.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319))
-* system wide, status: TODO
+* system wide, status: ok(java + native)
 
 # the key
 * Thread.setDefaultUncaughtExceptionHandler
 * TODO any other ways? native side, [debuggerd.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319)
 
 # android default behavior
-in framework/base/core/java/com/android/internal/os/RuntimeInit.java, [see full source](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java)
+* in framework/base/core/java/com/android/internal/os/RuntimeInit.java, [see full source](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java)
 ```
    /**
      * Use this to log a message when a thread exits due to an uncaught
@@ -49,6 +49,8 @@ Slog.e("test", "------------------------confirm---FATAL EXCEPTION: " + t.getName
     }
 
 ```
+* native, debuggerd
+
 # open source
 * [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
 * [Android-Error-Reporter
