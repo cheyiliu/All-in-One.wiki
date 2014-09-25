@@ -10,6 +10,7 @@
      * [[android-adb]]
      * [[android-binder]]
      * [[android-crash-log-上报服务器]]
+     * [[android-debugd]]
      * [[android-log源码分析]]
      * [[android-TV版-视频播放客户端]]
      * [[android-watchdog]]
@@ -42,4 +43,3 @@
   * **TODO**
      * [[note]]
      * ndk-gdb
-     * android debugd
