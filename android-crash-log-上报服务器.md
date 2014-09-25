@@ -63,5 +63,13 @@ Slog.e("test", "------------------------confirm---FATAL EXCEPTION: " + t.getName
 # 扩展阅读
 * How uncaught exceptions are handled
 http://www.javamex.com/tutorials/exceptions/exceptions_uncaught_handler.shtml
+```
+The specific procedure is as follows. When an uncaught exception occurs, the JVM does the following:
+
+    it calls a special private method, dispatchUncaughtException(), on the Thread class in which the exception occurs;
+    it then terminates the thread in which the exception occurred1. 
+
+The dispatchUncaughtException method, in turn, calls the thread's getUncaughtExceptionHandler() method to find out the appropriate uncaught exception handler to use. Normally, this will actually be the thread's parent ThreadGroup, whose handleException() method by default will print the stack trace. 
+```
 * [[android-debugd]]
 
