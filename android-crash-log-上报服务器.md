@@ -59,3 +59,9 @@ Slog.e("test", "------------------------confirm---FATAL EXCEPTION: " + t.getName
 
 # demo proj
 * https://github.com/cheyiliu/test4android/tree/master/src/test/acra
+
+# 扩展阅读
+* How uncaught exceptions are handled
+http://www.javamex.com/tutorials/exceptions/exceptions_uncaught_handler.shtml
+* [[android-debugd]]
+
