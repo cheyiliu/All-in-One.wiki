@@ -1,0 +1,1 @@
+curl --header "Range: bytes=18990000-" $URL -o  -| ffplay -f mpegts -
