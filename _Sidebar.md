@@ -26,8 +26,7 @@
      * [[linux-mmap]]
      * [[linux-vi-简单用法]]
      * [[linux-驱动开发小结]]
-     * **tools**
-       * [[linux-tools]]
+     * [[ffplay & curl]]
 
   * **db**
      * [[db backup & restore]]
