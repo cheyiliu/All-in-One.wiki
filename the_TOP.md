@@ -15,10 +15,10 @@
 * [Android input, not started][http://blog.csdn.net/doom66151/article/details/6575271]
 * [Android View, not started]
 * [Android 有线网络 网络, not started]
-* [Android Mediaplayer框架, ongoing]
+* [Android Mediaplayer框架, start on 2014.09.20, status:ongoing]
 
 ## linux c/cpp
- * Linux System Programming.pdf [status:ongoing]
+ * [[阅读 Linux System Programming]] [start on 2014.09.25, status:ongoing] 
 
 ## 学习名博
 * http://blog.csdn.net/sinyu890807/article/list/2
