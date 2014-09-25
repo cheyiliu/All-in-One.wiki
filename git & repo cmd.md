@@ -15,6 +15,23 @@
 * http://git-scm.com/docs/git-clean
 * http://stackoverflow.com/questions/61212/how-do-i-remove-local-untracked-files-from-my-current-git-branch
 
+### 修改前一次提交的方法
+```
+git add .
+git commit –amend
+```
+or
+```
+git reset HEAD^
+#重新修改
+git add .
+git commit -m “MSG”
+```
+
+如果email不对，会无法提交到Gerrit，所以这个命令也可能用到。
+```
+git commit –amend –author=<user-email>
+```
 
 # ref
 * http://git-scm.com/book/zh/
