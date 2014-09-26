@@ -19,8 +19,9 @@ parameters and packages may be annotated. Annotations have no direct effect on t
 
 # Annotation 自定义
 # Annotation 解析
-* 运行时 Annotation 解析
-* 编译时 Annotation 解析
+* 运行时 Annotation 解析  
+* 编译时 Annotation 解析  
+TODO
 
 # [demo](https://github.com/cheyiliu/test4java/tree/master/src/test/annotation)
 
