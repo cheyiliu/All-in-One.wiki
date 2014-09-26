@@ -25,4 +25,6 @@ parameters and packages may be annotated. Annotations have no direct effect on t
 # [demo](https://github.com/cheyiliu/test4java/tree/master/src/test/annotation)
 
 # ref 
+* https://github.com/roboguice/roboguice
+* https://github.com/ACRA/acra
 * http://www.trinea.cn/android/java-annotation-android-open-source-analysis/
