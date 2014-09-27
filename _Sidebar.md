@@ -36,7 +36,7 @@
      * [[db-upgrade-in-android]]
 
   * **OpenGL ES**
-     * [Android OpenGL ES 教程](http://blog.csdn.net/column/details/apidemoopengl.html)
+     * [Android OpenGL ES 教程](http://blog.csdn.net/column/details/apidemoopengl.html?&page=3)
 
   * **git & repo**
      * [[git & repo cmd]]
