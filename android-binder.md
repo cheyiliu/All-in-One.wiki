@@ -1,7 +1,8 @@
 # binder
 ## binder on java side
- * class hierarchy
 
+* class hierarchy
+![class diagram of java side](https://github.com/cheyiliu/testBinder/blob/master/res/binder_java_side.jpg)
 ```
 public interface IXXService extends android.os.IInterface{
    // API define
@@ -23,20 +24,20 @@ public static abstract class IXXService.Stub extends android.os.Binder implement
 
         /**
          * Cast an IBinder object into an
-         * com.ccdt.itvision.service.authentication.IAuthenticationService
+         * your.package.IXXService
          * interface, generating a proxy if needed.
          */
-        public static com.ccdt.itvision.service.authentication.IAuthenticationService asInterface(
+        public static your.package.IXXService asInterface(
                 android.os.IBinder obj)
         {
             if ((obj == null)) {
                 return null;
             }
             android.os.IInterface iin = obj.queryLocalInterface(DESCRIPTOR);
-            if (((iin != null) && (iin instanceof com.ccdt.itvision.service.authentication.IAuthenticationService))) {
-                return ((com.ccdt.itvision.service.authentication.IAuthenticationService) iin);
+            if (((iin != null) && (iin instanceof your.package.IXXService))) {
+                return ((your.package.IXXService) iin);
             }
-            return new com.ccdt.itvision.service.authentication.IAuthenticationService.Stub.Proxy(
+            return new your.package.IXXService.Stub.Proxy(
                     obj);
         }
 
@@ -123,8 +124,12 @@ public static abstract class IXXService.Stub extends android.os.Binder implement
         }
 ```
 
- * call sequence
-bindService, onBind 
+* call sequence
+```
+bindService, request to bind the target the service
+onBind, return the instance of IXXService.Stub which extends from IBinder
+onServiceConnected(ComponentName name, IBinder service), got an IBinder and to get the proxy by IXXService.Stub.asInterface(service)
+```
 
 ## binder on native side
  * class hierarchy
