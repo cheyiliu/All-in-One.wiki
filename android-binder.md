@@ -1,8 +1,14 @@
 # binder
-* binder on java side, it is easy because of AIDL, see demo below.
-* binder on native side
-  * 1
-  * 2
+## binder on java side
+ * class hierarchy
+
+ * call sequence
+bindService, onBind 
+
+## binder on native side
+ * class hierarchy
+
+ * call sequence
 
 # demo:
 https://github.com/cheyiliu/testBinder  
