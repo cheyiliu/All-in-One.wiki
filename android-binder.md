@@ -150,7 +150,8 @@ https://github.com/cheyiliu/testBinder
 https://github.com/cheyiliu/BinderDemo
 
 # ref:
-http://blog.csdn.net/luoshengyang/article/details/6618363
+http://blog.csdn.net/luoshengyang/article/details/6618363  
+https://thenewcircle.com/s/post/1340/Deep_Dive_Into_Binder_Presentation.htm#slide-1
 
 # question?
 why proxy has a binder VS the stub extends from the binder?
