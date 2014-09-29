@@ -76,7 +76,7 @@ public static abstract class IXXService.Stub extends android.os.Binder implement
     }
 ```
 ```
- private static class Proxy implements IXXService
+ private static class IXXService.Stub.Proxy implements IXXService
         {
             private android.os.IBinder mRemote;
 
