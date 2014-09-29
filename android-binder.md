@@ -1,8 +1,23 @@
 # binder
 ## binder on java side
+先来个类比:  
+A想联系B，于是他拿出手机拨号，电话公司获得A的请求并呼叫B的号码，B听到铃声并接通，电话公司通知A呼叫已经接通，A开始和B沟通。  
 
-* class hierarchy
+工程狮翻译:  
+client想和service沟通，于是client拿出bindService来拨号，framework(具体是谁还没看代码TODO)获得client的请求并呼叫service，service收到onBind的铃声并接通(返回binder)，framework通过onServiceConnected通知client已经接通，client和service开始通话。
+### call sequence
+```
+bindService, request to bind the target the service
+onBind, return the instance of IXXService.Stub which extends from IBinder
+onServiceConnected(ComponentName name, IBinder service), got an IBinder and to get the proxy by IXXService.Stub.asInterface(service)
+```
+注: call sequence中onServiceConnected得到的ibinder和IXXService.Stub.asInterface(service)的返回值和client/service是否是同一进程有关联。
+
+
+### class hierarchy
 ![class diagram of java side](https://github.com/cheyiliu/testBinder/blob/master/res/binder_java_side.jpg)
+
+### demo code
 ```
 public interface IXXService extends android.os.IInterface{
    // API define
@@ -124,12 +139,6 @@ public static abstract class IXXService.Stub extends android.os.Binder implement
         }
 ```
 
-* call sequence
-```
-bindService, request to bind the target the service
-onBind, return the instance of IXXService.Stub which extends from IBinder
-onServiceConnected(ComponentName name, IBinder service), got an IBinder and to get the proxy by IXXService.Stub.asInterface(service)
-```
 
 ## binder on native side
  * class hierarchy
