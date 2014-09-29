@@ -1,6 +1,7 @@
 # binder
 ## binder on java side
  * class hierarchy
+
 ```
 public interface IXXService extends android.os.IInterface{
    // API define
@@ -8,6 +9,8 @@ public interface IXXService extends android.os.IInterface{
             throws android.os.RemoteException;
 }
 ```
+
+
 ```
 public static abstract class IXXService.Stub extends android.os.Binder implements IXXService{
         private static final java.lang.String DESCRIPTOR = "your.package.IXXService";
@@ -75,6 +78,8 @@ public static abstract class IXXService.Stub extends android.os.Binder implement
 
     }
 ```
+
+
 ```
  private static class IXXService.Stub.Proxy implements IXXService
         {
