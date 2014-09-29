@@ -31,6 +31,7 @@
      * [[linux-vi-简单用法]]
      * [[linux-驱动开发小结]]
      * [[ffplay & curl]]
+     * [[linux-软硬链接]]
 
   * **db**
      * [[db backup & restore]]
