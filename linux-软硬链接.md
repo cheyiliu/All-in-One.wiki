@@ -1,0 +1,3 @@
+* 软链接，相当于快捷方式，target是一个真实的文件，其存储了source的路径。ln -s source target
+* 硬链接，相当于source的别名，target不是真实存在的另外一个文件
+* ls -i 可查看软硬链接的inode
