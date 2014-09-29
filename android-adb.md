@@ -34,6 +34,7 @@ adb shell am start -n com.pplive.androidtv/com.pplive.androidtv.FirstActivity
 # Save log to file
 see https://github.com/cheyiliu/Catlog
 
+# Usage: logcat
 ```
 Usage: logcat [options] [filterspecs]
 options include:
