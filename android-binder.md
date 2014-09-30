@@ -162,3 +162,8 @@ http://www.cnblogs.com/samchen2009/p/3316001.html
 
 # question?
 why proxy has a binder VS the stub extends from the binder?  
+
+# todo
+* java 层bindService是如何管理的
+* native srviceManager是如何管理的
+* binder 驱动
