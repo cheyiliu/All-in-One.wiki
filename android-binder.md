@@ -142,7 +142,7 @@ public static abstract class IXXService.Stub extends android.os.Binder implement
 
 ## binder on native side
  * class hierarchy
-
+![binder_native_side.jpg](https://github.com/cheyiliu/testBinder/blob/master/res/binder_native_side.jpg)
  * call sequence
 
 # demo:
