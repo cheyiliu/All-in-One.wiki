@@ -161,4 +161,4 @@ https://thenewcircle.com/s/post/1340/Deep_Dive_Into_Binder_Presentation.htm#titl
 http://www.cnblogs.com/samchen2009/p/3316001.html
 
 # question?
-why proxy has a binder VS the stub extends from the binder?
+why proxy has a binder VS the stub extends from the binder?  
