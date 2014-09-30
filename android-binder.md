@@ -144,6 +144,12 @@ public static abstract class IXXService.Stub extends android.os.Binder implement
  * class hierarchy
 ![binder_native_side.jpg](https://github.com/cheyiliu/testBinder/blob/master/res/binder_native_side.jpg)
  * call sequence
+   1. define API class IDemo: public IInterface
+   1. impl class BpDemo: public BpInterface<IDemo> , remote()->transact(PUSH, data, &reply);
+   1. impl class BnDemo: public BnInterface<IDemo> , onTransact(){ ... }
+   1. register the service, defaultServiceManager()->addService(String16("Demo"), new Demo());
+   1. client get sm->getService(String16("Demo"));
+   1. call
 
 # demo:
 https://github.com/cheyiliu/testBinder  
