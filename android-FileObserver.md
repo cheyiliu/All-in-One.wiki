@@ -56,3 +56,4 @@
   * http://blog.csdn.net/andyhuabing/article/details/9044593
   * http://blog.csdn.net/appandroid/article/details/10913119
   * https://github.com/owncloud/android/blob/master/src/com/owncloud/android/utils/RecursiveFileObserver.java
+  * http://stackoverflow.com/questions/16448002/android-fileobserver-monitors-only-top-directory
