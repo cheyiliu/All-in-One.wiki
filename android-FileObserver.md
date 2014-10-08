@@ -55,3 +55,4 @@
 * demo 
   * http://blog.csdn.net/andyhuabing/article/details/9044593
   * http://blog.csdn.net/appandroid/article/details/10913119
+  * https://github.com/owncloud/android/blob/master/src/com/owncloud/android/utils/RecursiveFileObserver.java
