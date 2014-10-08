@@ -64,53 +64,7 @@ fault, or the user pressing Ctrl-C.
   * Error Handling
 
 # CHAPTER 2 File I/O
- * Opening Files
-```
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <fcntl.h>
-int open (const char *name, int flags);
-int open (const char *name, int flags, mode_t mode);
+# CHAPTER 3 Buffered I/O
+# CHAPTER 4 Advanced File I/O
+# Chapter 5 Process Management
 
-int fd;
-fd = open ("/home/kidd/madagascar", O_RDONLY);
-if (fd == -1)
-/* error */
-
-
-```
- * The creat( ) Function
-```
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <fcntl.h>
-int creat (const char *name, mode_t mode);
-
-int fd;
-fd = creat (file, 0644);
-if (fd == -1)
-/* error */
-
-is identical to:
-int fd;
-fd = open (file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-if (fd == -1)
-/* error */
-
-```
-* Reading via read( )
-```
-#include <unistd.h>
-ssize_t read (int fd, void *buf, size_t len);
-```
-* Writing with write( )
-```
-#include <unistd.h>
-ssize_t write (int fd, const void *buf, size_t count);
-```
-
-* Synchronized I/O
-  * fsync( ) and fdatasync( )
-  * sync( )
-
-TODO
