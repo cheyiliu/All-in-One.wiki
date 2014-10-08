@@ -51,3 +51,7 @@
             | CLOSE_NOWRITE | OPEN | MOVED_FROM | MOVED_TO | DELETE | CREATE
             | DELETE_SELF | MOVE_SELF;
 ```
+
+* demo 
+  * http://blog.csdn.net/andyhuabing/article/details/9044593
+  * http://blog.csdn.net/appandroid/article/details/10913119
