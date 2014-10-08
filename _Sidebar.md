@@ -11,6 +11,7 @@
      * [[android-binder]]
      * [[android-crash-log-上报服务器]]
      * [[android-debugd]]
+     * [[android-FileObserver]]
      * [[android-log源码分析]]
      * [[android-mediaplayer源码分析]]
      * [[android NDK 交叉编译]]
