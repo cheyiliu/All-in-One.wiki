@@ -51,11 +51,12 @@ Slog.e("test", "------------------------confirm---FATAL EXCEPTION: " + t.getName
 ```
 * native, debuggerd
 
-# open source
+# ref
 * [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
 * [Android-Error-Reporter
 ](https://github.com/tomquist/Android-Error-Reporter) wrapped the Thread.setDefaultUncaughtExceptionHandler
 * http://stackoverflow.com/questions/601503/how-do-i-obtain-crash-data-from-my-android-application
+* http://stackoverflow.com/questions/4434192/dropboxmanager-use-cases
 
 # demo proj
 * https://github.com/cheyiliu/test4android/tree/master/src/test/acra
@@ -75,7 +76,7 @@ The dispatchUncaughtException method, in turn, calls the thread's getUncaughtExc
 
 # 其他线索
 ```
-  /data/local/tmp/*
+/data/local/tmp/*
 
 /data/tmp/*
 
