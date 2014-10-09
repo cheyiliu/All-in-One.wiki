@@ -7,52 +7,11 @@
 * system wide, status: ok(java + native)
 
 # the key
-* Thread.setDefaultUncaughtExceptionHandler
+* [Thread.setDefaultUncaughtExceptionHandler | RuntimeInit](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java)
 * [data/tombstones | debuggerd](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319)
 * [data/system/dropbox | DropBoxManagerService](http://androidxref.com/4.4.4_r1/search?q=data%2Fsystem%2Fdropbox&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
 * [data/anr | dalvik.vm.stack-trace-file](http://androidxref.com/4.4.4_r1/search?q=dalvik.vm.stack-trace-file&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
 * TODO any other ways?
-
-# android default behavior
-* java side, in framework/base/core/java/com/android/internal/os/RuntimeInit.java, [see full source](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java)
-```
-   /**
-     * Use this to log a message when a thread exits due to an uncaught
-     * exception.  The framework catches these for the main threads, so
-     * this should only matter for threads created by applications.
-     */
-    private static class UncaughtHandler implements Thread.UncaughtExceptionHandler {
-        public void uncaughtException(Thread t, Throwable e) {
-            try {
-                // Don't re-enter -- avoid infinite loops if crash-reporting crashes.
-                if (mCrashing) return;
-                mCrashing = true;
-
-                if (mApplicationObject == null) {
-                    Slog.e(TAG, "*** FATAL EXCEPTION IN SYSTEM PROCESS: " + t.getName(), e);
-                } else {
-                    Slog.e(TAG, "FATAL EXCEPTION: " + t.getName(), e);
-                }
-Slog.e("test", "------------------------confirm---FATAL EXCEPTION: " + t.getName(), e);
-                // Bring up crash dialog, wait for it to be dismissed
-                ActivityManagerNative.getDefault().handleApplicationCrash(
-                        mApplicationObject, new ApplicationErrorReport.CrashInfo(e));
-            } catch (Throwable t2) {
-                try {
-                    Slog.e(TAG, "Error reporting crash", t2);
-                } catch (Throwable t3) {
-                    // Even Slog.e() fails!  Oh well.
-                }
-            } finally {
-                // Try everything to make sure this process goes away.
-                Process.killProcess(Process.myPid());
-                System.exit(10);
-            }
-        }
-    }
-
-```
-* native, debuggerd
 
 # ref
 * [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
