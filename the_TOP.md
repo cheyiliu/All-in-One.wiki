@@ -21,6 +21,7 @@
  * [[阅读 Linux System Programming]] [start on 2014.09.25, status:ongoing] 
 
 ## 学习名博
+* http://blog.csdn.net/Luoshengyang/article/list/3
 * http://blog.csdn.net/sinyu890807/article/list/2
 * [更多名博](https://github.com/cheyiliu/All-in-One/wiki/%E5%90%8D%E5%8D%9A)
 
