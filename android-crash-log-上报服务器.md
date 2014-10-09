@@ -8,9 +8,9 @@
 
 # the key
 * Thread.setDefaultUncaughtExceptionHandler
-* native side, [debuggerd.c](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319)
-* [data/system/dropbox](http://androidxref.com/4.4.4_r1/search?q=data%2Fsystem%2Fdropbox&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
-* [data/anr]()
+* [data/tombstones | debuggerd](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319)
+* [data/system/dropbox | DropBoxManagerService](http://androidxref.com/4.4.4_r1/search?q=data%2Fsystem%2Fdropbox&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
+* [data/anr | ?](http://androidxref.com/4.4.4_r1/search?q=data%2Fanr&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
 * TODO any other ways?
 
 # android default behavior
