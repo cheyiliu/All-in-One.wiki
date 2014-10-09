@@ -73,3 +73,23 @@ The dispatchUncaughtException method, in turn, calls the thread's getUncaughtExc
 ```
 * [[android-debugd]]
 
+# 其他线索
+```
+  /data/local/tmp/*
+
+/data/tmp/*
+
+/data/system/usagestats/*
+
+/data/system/appusagestates/*
+
+/data/system/dropbox/*
+
+/data/tombstones/*
+
+/data/anr/*
+
+logcat的日志在
+
+/dev/log/main 
+```
