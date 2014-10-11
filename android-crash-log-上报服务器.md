@@ -56,3 +56,6 @@ logcat的日志在
 
 /dev/log/main 
 ```
+
+# 上传服务器
+* ftp
