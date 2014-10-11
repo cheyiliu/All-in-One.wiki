@@ -1,5 +1,4 @@
-### break label
-* break label, jumps to outside of the label block.
+### break label, jumps to outside of the label block.
 * example 1,
 ```
 public static void main(String[] args) {
