@@ -45,6 +45,8 @@ done:
    // Rest of the code here.
 ```
 
+### demo
+* https://github.com/cheyiliu/test4java/tree/master/src/test/breaklabel
 
 ### 个人观点
 * 若破坏了可读性那最好别用， 简单的才是好的。
