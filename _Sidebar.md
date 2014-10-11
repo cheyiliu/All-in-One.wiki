@@ -6,7 +6,7 @@
      * [[java break label]]
      * [[java JNLP]]
      * [[java 设计模式]]
-     * [[ftp upload]]
+     * [[FTP upload]]
 
   * **android**
      * [[android-aapt]]
