@@ -58,4 +58,4 @@ logcat的日志在
 ```
 
 # 上传服务器
-* ftp
+* [[ftp upload]]
