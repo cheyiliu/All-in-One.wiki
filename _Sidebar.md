@@ -4,7 +4,7 @@
   * **java**
      * [[java-Annotations]]
      * [[java break label]]
-     * [[JNLP (Java Network Launching Protocol)]]
+     * [[java JNLP]]
      * [[java 设计模式]]
      * [[ftp upload]]
 
