@@ -6,3 +6,11 @@
 
 ### demo
 * https://github.com/cheyiliu/test4java/blob/master/src/test/ftp/FTPClientExample.java
+
+### notes
+* 多级目录要一级一级地创建
+```
+ftp.makeDirectory("/to_be_deleted/");
+ftp.makeDirectory("/to_be_deleted/1013/");
+ftp.makeDirectory("/to_be_deleted/1013/123");
+```
