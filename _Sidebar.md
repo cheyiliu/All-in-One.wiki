@@ -36,6 +36,7 @@
      * [[linux-驱动开发小结]]
      * [[ffplay & curl]]
      * [[linux-软硬链接]]
+     * [[Linux统计某文件夹下文件、文件夹的个数]]
 
   * **db**
      * [[db backup & restore]]
