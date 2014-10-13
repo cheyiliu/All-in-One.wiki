@@ -59,3 +59,7 @@ logcat的日志在
 
 # 上传服务器
 * [[ftp upload]]
+
+# some note
+* /data/tombstones/ 和 /data/system/dropbox/ 及其子文件的默认权限是-rw-------，要修改
+* [TR-069](http://baike.baidu.com/view/2051755.htm)
