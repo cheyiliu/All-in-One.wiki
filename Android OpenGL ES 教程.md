@@ -17,8 +17,10 @@
 ## 基础部分 2
 * OpenGL视口（viewport）虚拟世界是没有边界的，但计算机不可能处理无限的空间，所以OpenGL需要我们定义一个可以被观察者看到的空间。
 * OpenGL ES中具有的两种不同的视口类型：正交和透视。
-  * 透视（perspective）。OpenGL可以设定的视口中的一种就是使用透视。当你这样设置视口时，物体会随着移远而越来越小，视线会在物体移离观察者时最终交汇。这是对真实视觉的模拟；人们就是以这种方式观察世界的。glFrustumf();glViewport();![t](http://www.imobilebbs.com/wordpress/wp-content/uploads/2011/07/20110702003.png http://www.imobilebbs.com/wordpress/wp-content/uploads/2011/07/20110702003.png)
+  * 透视（perspective）。OpenGL可以设定的视口中的一种就是使用透视。当你这样设置视口时，物体会随着移远而越来越小，视线会在物体移离观察者时最终交汇。这是对真实视觉的模拟；人们就是以这种方式观察世界的。glFrustumf();glViewport();
+![透视图例](http://www.imobilebbs.com/wordpress/wp-content/uploads/2011/07/20110702003.png)
   * 正交（orthogonal） 视口。这种类型的视口，视线永远不会交汇而且物体不会改变其大小。没有透视效果。对于CAD程序以及其他各种目的是十分方便的，但因为它不像人们眼睛观察的方式所以看上去是不真实的，通常也不是你所希望的。正交视口的优点是容易定义。因为线永不交汇，你只需定义一个像箱子一样的3D空间 glOrthof(); glViewport();
+![正交图例](http://bbs.tairan.com/data/attachment/portal/201109/14/232949axqyczcioqoqnqlg.jpg)
 
 
 
