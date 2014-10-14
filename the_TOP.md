@@ -18,7 +18,7 @@
 * [Android Mediaplayer框架, start on 2014.09.20, status:ongoing]
 
 ## linux c/cpp
- * [[阅读 Linux System Programming]] [start on 2014.09.25, status:ongoing] 
+ * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
 
 ## 学习名博
 * http://blog.csdn.net/Luoshengyang/article/list/3
