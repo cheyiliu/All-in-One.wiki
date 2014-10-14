@@ -165,3 +165,28 @@ monizing procedure. Normally, though, one passes 0 for both of these parameters.
 On success, the call returns 0. On failure, the call returns -1, and errno is set to a  
 valid error code from fork( ) or setsid( ).  
 
+
+# Chapter 6 Advanced Process Management
+# Chapter 7 File and Directory bManagement
+* Monitoring File Events, android java端 FileObserver就是基于这个实现的。记一笔加深印象。
+# Chapter 8 Memory Management
+# Chapter 9 Signals
+ * Signals are software interrupts that provide a mechanism for handling asynchronous
+events. These events can originate from outside the system—such as when the user
+generates the interrupt character (usually via Ctrl-C)—or from activities within the
+program or kernel, such as when the process executes code that divides by zero. As a
+primitive form of interprocess communication (IPC), one process can also send a sig-
+nal to another process.   
+* The key point is not just that the events occur asynchronously—the user, for exam-
+ple, can press Ctrl-C at any point in the program’s execution—but also that the
+program handles the signals asynchronously. The signal-handling functions are regis-
+tered with the kernel, which invokes the functions asynchronously from the rest of
+the program when the signals are delivered.
+
+# Chapter 10 Time
+* Unix systems represent absolute time as the number of elapsed seconds since the
+epoch, which is defined as 00:00:00 UTC on the morning of 1 January 1970. UTC
+(Universal Time, Coordinated) is roughly GMT (Greenwich Mean Time) or Zulu
+time. Curiously, this means that in Unix, even absolute time is, at a low level, rela-
+tive. 
+
