@@ -31,15 +31,38 @@
   * glEnable(GL_LIGHTING);通常情况下，光效只需在设定时启动一次。不需要在绘图开始前后打开和关闭。可能有些特效的情况需要在程序执行时打开或关闭，但是大部分情况下，你只需在程序启动时打开它。
   * glEnable(GL_LIGHT0);OpenGL ES允许你创建8个光源。有一个常量对应于这些光源中的一个，常量为GL_LIGHT0 到 GL_LIGHT7。可以任意组合这些光源中的五个，尽管习惯上从 GL_LIGHT0 作为第一个光源，然后是 GL_LIGHT1 等等。下面是“打开”第一个光源GL_LIGHT0的方法： glEnable(GL_LIGHT0);
 * 光效三要素
+![图例](http://bbs.tairan.com/data/attachment/portal/201109/14/233505eumommizuymyqdge.jpg)
   * 环境元素（ambient component）
+```
+    const GLfloat light0Ambient[] = {0.05, 0.05, 0.05, 1.0};
+    glLightfv(GL_LIGHT0, GL_AMBIENT, light0Ambient);
+```
   * 散射元素（diffuse component）
+```
+    const GLfloat light0Diffuse[] = {0.5, 0.5, 0.5, 1.0};
+    glLightfv(GL_LIGHT0, GL_DIFFUSE, light0Diffuse);
+```
   * 高光元素（specular component）
-
+```
+    const GLfloat light0Specular[] = {0.7, 0.7, 0.7, 1.0};
+    glLightfv(GL_LIGHT0, GL_SPECULAR, light0Specular);
+```
 * 位置
+```
+    const GLfloat light0Position[] = {10.0, 10.0, 10.0, 0.0};
+    glLightfv(GL_LIGHT0, GL_POSITION, light0Position);
+```
 * 创建点光源（聚光灯）
-* 指定光的方向
-* 指定光的角度
-* 指定顶点法线
+  * 指定光的方向
+```
+    const GLfloat light0Direction = {0.0, 0.0, -1.0};
+    glLightfv(GL_LIGHT0, GL_SPOT_DIRECTION, light0Direction);
+```
+  * 指定光的角度
+```
+    glLightf(GL_LIGHT0, GL_SPOT_CUTOFF, 45.0);
+```
+  * 指定顶点法线 TODO
 
 
 # ref
