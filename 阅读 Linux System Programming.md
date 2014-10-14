@@ -72,40 +72,40 @@ fault, or the user pressing Ctrl-C.
 # Chapter 5 Process Management
 * Daemons
 
-A daemon is a process that runs in the background, not connecting to any control-
-ling terminal. Daemons are normally started at boot time, are run as root or some
-other special user (such as apache or postfix), and handle system-level tasks. As a
-convention, the name of a daemon often ends in d (as in crond and sshd), but this is
-not required, or even universal.
-The name derives from Maxwell’s demon, an 1867 thought experiment by the physi-
-cist James Maxwell. Daemons are also supernatural beings in Greek mythology,
-existing somewhere between humans and the gods and gifted with powers and divine
-knowledge. Unlike the demons of Judeo-Christian lore, the Greek daemon need not
-be evil. Indeed, the daemons of mythology tended to be aides to the gods, performing
-tasks that the denizens of Mount Olympus found themselves unwilling to do—much
-as Unix daemons perform tasks that foreground users would rather avoid.
-A daemon has two general requirements: it must run as a child of init, and it must
-not be connected to a terminal.
-In general, a program performs the following steps to become a daemon:
-1. Call fork( ). This creates a new process, which will become the daemon.
-2. In the parent, call exit( ). This ensures that the original parent (the daemon’s
-grandparent) is satisfied that its child terminated, that the daemon’s parent is no
-longer running, and that the daemon is not a process group leader. This last
-point is a requirement for the successful completion of the next step.
-3. Call setsid( ), giving the daemon a new process group and session, both of
-which have it as leader. This also ensures that the process has no associated con-
-trolling terminal (as the process just created a new session, and will not assign
-one).
-4. Change the working directory to the root directory via chdir( ). This is done
-because the inherited working directory can be anywhere on the filesystem. Dae-
-mons tend to run for the duration of the system’s uptime, and you don’t want to
-keep some random directory open, and thus prevent an administrator from
-unmounting the filesystem containing that directory.
-5. Close all file descriptors. You do not want to inherit open file descriptors, and,
-unaware, hold them open.
-6. Open file descriptors 0, 1, and 2 (standard in, standard out, and standard error)
-and redirect them to /dev/null.
-Following these rules, here is a program that daemonizes itself:
+A daemon is a process that runs in the background, not connecting to any control-  
+ling terminal. Daemons are normally started at boot time, are run as root or some  
+other special user (such as apache or postfix), and handle system-level tasks. As a  
+convention, the name of a daemon often ends in d (as in crond and sshd), but this is  
+not required, or even universal.  
+The name derives from Maxwell’s demon, an 1867 thought experiment by the physi-  
+cist James Maxwell. Daemons are also supernatural beings in Greek mythology,  
+existing somewhere between humans and the gods and gifted with powers and divine  
+knowledge. Unlike the demons of Judeo-Christian lore, the Greek daemon need not  
+be evil. Indeed, the daemons of mythology tended to be aides to the gods, performing  
+tasks that the denizens of Mount Olympus found themselves unwilling to do—much  
+as Unix daemons perform tasks that foreground users would rather avoid.  
+A daemon has two general requirements: it must run as a child of init, and it must  
+not be connected to a terminal.  
+In general, a program performs the following steps to become a daemon:  
+1. Call fork( ). This creates a new process, which will become the daemon.  
+2. In the parent, call exit( ). This ensures that the original parent (the daemon’s  
+grandparent) is satisfied that its child terminated, that the daemon’s parent is no  
+longer running, and that the daemon is not a process group leader. This last  
+point is a requirement for the successful completion of the next step.  
+3. Call setsid( ), giving the daemon a new process group and session, both of  
+which have it as leader. This also ensures that the process has no associated con-  
+trolling terminal (as the process just created a new session, and will not assign  
+one).  
+4. Change the working directory to the root directory via chdir( ). This is done  
+because the inherited working directory can be anywhere on the filesystem. Dae-  
+mons tend to run for the duration of the system’s uptime, and you don’t want to  
+keep some random directory open, and thus prevent an administrator from  
+unmounting the filesystem containing that directory.  
+5. Close all file descriptors. You do not want to inherit open file descriptors, and,  
+unaware, hold them open.  
+6. Open file descriptors 0, 1, and 2 (standard in, standard out, and standard error)  
+and redirect them to /dev/null.  
+Following these rules, here is a program that daemonizes itself:  
 ```
 #include
 #include
@@ -152,14 +152,16 @@ return 0;
 }
 
 ```
-Most Unix systems provide a daemon( ) function in their C library that automates
-these steps, turning the cumbersome into the simple:
+Most Unix systems provide a daemon( ) function in their C library that automates  
+these steps, turning the cumbersome into the simple:  
+```
 #include <unistd.h>
 int daemon (int nochdir, int noclose);
-If nochdir is nonzero, the daemon will not change its working directory to the root
-directory. If noclose is nonzero, the daemon will not close all open file descriptors.
-These options are useful if the parent process already set up these aspects of the dae-
-monizing procedure. Normally, though, one passes 0 for both of these parameters.
-On success, the call returns 0. On failure, the call returns -1, and errno is set to a
-valid error code from fork( ) or setsid( ).
+```
+If nochdir is nonzero, the daemon will not change its working directory to the root  
+directory. If noclose is nonzero, the daemon will not close all open file descriptors.  
+These options are useful if the parent process already set up these aspects of the dae-  
+monizing procedure. Normally, though, one passes 0 for both of these parameters.  
+On success, the call returns 0. On failure, the call returns -1, and errno is set to a  
+valid error code from fork( ) or setsid( ).  
 
