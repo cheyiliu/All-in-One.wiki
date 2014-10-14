@@ -169,6 +169,8 @@ valid error code from fork( ) or setsid( ).
 # Chapter 6 Advanced Process Management
 # Chapter 7 File and Directory bManagement
 * Monitoring File Events, android java端 FileObserver就是基于这个实现的。记一笔加深印象。
+
+
 # Chapter 8 Memory Management
 # Chapter 9 Signals
  * Signals are software interrupts that provide a mechanism for handling asynchronous
