@@ -20,6 +20,9 @@
 ## linux c/cpp
  * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
 
+## openGL es
+* [[Android OpenGL ES 教程]]
+
 ## 学习名博
 * http://blog.csdn.net/Luoshengyang/article/list/3
 * http://blog.csdn.net/sinyu890807/article/list/2
