@@ -1,3 +1,6 @@
+# 写在前面
+走马观花地开了一遍，重点针对自己不熟悉的概念，同时和一些常用api混个脸熟。
+
 # Preface
 I recommend the following command to compile a source file:
 ```
