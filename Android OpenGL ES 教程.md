@@ -10,8 +10,8 @@
 * glDrawArrays(GL_TRIANGLES, 0, 9);通知OpenGL通过刚才提交的顶点数组来绘制三角形。
 * glDisableClientState(GL_VERTEX_ARRAY);禁止先前启动了的特性以保证不会被其他地方的代码弄混。
 
-### [Android OpenGL ES 教程 - by 引路蜂](http://blog.csdn.net/column/details/apidemoopengl.html?&page=3)
-* [code of this guide](https://github.com/cheyiliu/test4opengles)
-
-### [泰然教材](http://bbs.tairan.com/portal.php?mod=list&catid=3)
-### [Apk bus 教材](http://www.apkbus.com/forum.php?mod=forumdisplay&fid=251&orderby=dateline&orderby=dateline&filter=author&t=3158628&page=3)
+### ref
+* [Android OpenGL ES 教程 - by 引路蜂](http://blog.csdn.net/column/details/apidemoopengl.html?&page=3)
+  * [code of this guide](https://github.com/cheyiliu/test4opengles)
+* [泰然教材](http://bbs.tairan.com/portal.php?mod=list&catid=3)
+* [Apk bus 教材](http://www.apkbus.com/forum.php?mod=forumdisplay&fid=251&orderby=dateline&orderby=dateline&filter=author&t=3158628&page=3)
