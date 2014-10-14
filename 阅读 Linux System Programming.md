@@ -71,7 +71,7 @@ fault, or the user pressing Ctrl-C.
 # CHAPTER 4 Advanced File I/O
 # Chapter 5 Process Management
 * Daemons
-```
+
 A daemon is a process that runs in the background, not connecting to any control-
 ling terminal. Daemons are normally started at boot time, are run as root or some
 other special user (such as apache or postfix), and handle system-level tasks. As a
@@ -106,6 +106,7 @@ unaware, hold them open.
 6. Open file descriptors 0, 1, and 2 (standard in, standard out, and standard error)
 and redirect them to /dev/null.
 Following these rules, here is a program that daemonizes itself:
+```
 #include
 #include
 #include
@@ -149,6 +150,8 @@ dup (0);
 /* do its daemon thing... */
 return 0;
 }
+
+```
 Most Unix systems provide a daemon( ) function in their C library that automates
 these steps, turning the cumbersome into the simple:
 #include <unistd.h>
@@ -160,4 +163,3 @@ monizing procedure. Normally, though, one passes 0 for both of these parameters.
 On success, the call returns 0. On failure, the call returns -1, and errno is set to a
 valid error code from fork( ) or setsid( ).
 
-```
