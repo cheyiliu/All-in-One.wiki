@@ -71,3 +71,4 @@
 * [泰然教材](http://bbs.tairan.com/portal.php?mod=list&catid=3)
 * [Apk bus 教材](http://www.apkbus.com/forum.php?mod=forumdisplay&fid=251&orderby=dateline&orderby=dateline&filter=author&t=3158628&page=3)
 * [jayway opengl-es-tutorial-for-android](http://www.jayway.com/2009/12/03/opengl-es-tutorial-for-android-part-i/)
+* [khronos.org opengles docs](https://www.khronos.org/opengles/sdk/docs/)
