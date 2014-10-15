@@ -11,11 +11,11 @@
 * 阅读 Android内核剖析-柯元旦[刚开始2014.9.18] [笔记](https://github.com/cheyiliu/All-in-One/wiki/%E9%98%85%E8%AF%BB-Android%E5%86%85%E6%A0%B8%E5%89%96%E6%9E%90-%E6%9F%AF%E5%85%83%E6%97%A6), status: ongoing
 * [log: java, jni, c api, kernl driver, char device] [笔记](https://github.com/cheyiliu/All-in-One/wiki/android-log%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90), status: done
 * [logcat: log的c客户端，read, ioctl， 具体业务逻辑没细看], status: done
-* [Android默认待机行为, not started]
+* [Android默认待机行为, not started] [[android PowerManagerService]]
 * [Android input, not started][http://blog.csdn.net/doom66151/article/details/6575271]
 * [Android View, not started]
 * [Android 有线网络 网络, not started]
-* [Android Mediaplayer框架, start on 2014.09.20, status:ongoing]
+* [Android Mediaplayer框架, not started][[android mediaplayer源码分析]]
 
 ## linux c/cpp
  * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
