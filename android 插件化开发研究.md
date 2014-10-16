@@ -2,6 +2,7 @@
 * [[百度云推送]] 遇到了一个困惑，他里面用到了plugin的思路来部署jar
 * 之前在网络上看到一些关于android插件开发的帖子，但自己没深入研究，借此机会深入理解下
 
+
 # 网络上的例子-插件apk需要安装(访问资源getResourcesForApplication(packageName)，若不安装则无法获取资源)
 * 使用“插件”模式定制皮肤1 http://www.longdw.com/plugin-skin/
 * 使用“插件”模式定制皮肤2 http://www.longdw.com/plugin-skin-2/
@@ -85,10 +86,4 @@ plugin.getDrawable("icon", info.activityInfo.packageName);
 
 # 小结
 * key, DexClassLoader
-* 反射
-
-# more reading
-* http://www.alloyteam.com/2014/04/android-cha-jian-yuan-li-pou-xi/
-* http://blog.csdn.net/bboyfeiyu/article/details/11710497
-* http://blog.csdn.net/singwhatiwanna/article/details/22597587
-* http://blog.csdn.net/bboyfeiyu/article/details/11597051
+* 反
