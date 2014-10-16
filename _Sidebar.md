@@ -23,6 +23,7 @@
      * [[android-TV版-视频播放客户端]]
      * [[android-watchdog]]
      * [[android-播放器]]
+     * [[android-插件开发研究]]
      * [[android 电子书]]
      * [[android-反编译]]
      * [[android-分辨率屏幕大小密度]]
