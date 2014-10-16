@@ -8,7 +8,8 @@
 
 ## 思路
 ### 插件发现
-* 
+* activity增加internt-filter的action，同时插件里的activity的所有activity去掉默认的 ```                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />``` 这样插件apk在all app list中不可见。
 ```       
         <activity
             android:name="com.xx.xxxxx.MainActivity"
@@ -18,17 +19,40 @@
             </intent-filter>
         </activity>
 ```
-* 
+* 通过PackageManager发现插件
 ```       
         Intent intent = new Intent("com.xx.xx.plugin", null);
         pm = getPackageManager();
         pm.queryIntentActivities(intent, 0);
 ```
 ### 接口定义
+* 定义接口 (注意，在host工程里定义)
+```
+public interface IPlugin {
+
+    public void setContext(Context context);
+
+    public String getString(String packageName);
+
+    public Drawable getDrawable(String name, String packageName);
+
+}
+```
+
+* 导出接口文件到jar， 右键host->export->java, jar file->select only the interface file, mark "export generated class files and resources"->next ... done
+
+### 插件实现
+* 插件工程依赖于导出的接口jar， 实践证明，这个jar只能是通过插件工程的"java build path"方式导入，而不能放到libs目录下
+* 插件要实现发现机制， 见上面
+* 实现IPlugin接口
+* 例子见demo
 ### 加载使用插件
 
 
 # 网络上的例子-插件apk'不'需要安装
 * TODO
+
+# 商业化的插件平台
+* http://www.apkplug.com/
 
 # 小结
