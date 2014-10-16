@@ -84,6 +84,17 @@ plugin.getDrawable("icon", info.activityInfo.packageName);
 * apkplug http://www.apkplug.com/
 * apkplug的博客 http://blog.csdn.net/o1587790525?viewmode=contents
 
+# open source 
+* https://github.com/cheyiliu/dynamic-load-apk
+* https://github.com/cheyiliu/android-plugin
+* https://github.com/cheyiliu/CJFrameForAndroid
+
 # 小结
 * key, DexClassLoader
-* 反
+* 反射
+
+# ref
+* http://blog.csdn.net/bboyfeiyu/article/details/11597051
+* http://blog.csdn.net/singwhatiwanna/article/details/22597587
+* http://blog.csdn.net/bboyfeiyu/article/details/11710497
+* http://www.longdw.com/plugin-skin-2/ http://www.longdw.com/plugin-skin/
