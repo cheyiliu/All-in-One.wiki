@@ -8,7 +8,7 @@
 
 ## 思路
 ### 插件发现
-*
+* 
 ```       
         <activity
             android:name="com.xx.xxxxx.MainActivity"
@@ -18,7 +18,7 @@
             </intent-filter>
         </activity>
 ```
-*
+* 
 ```       
         Intent intent = new Intent("com.xx.xx.plugin", null);
         pm = getPackageManager();
