@@ -70,6 +70,7 @@ file.createNewFile();
 file.setReadable(true, false);
 file.setWritable(true, false);
 ```
+
       *   c
 ```
 *fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0600);
