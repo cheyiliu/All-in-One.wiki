@@ -3,7 +3,8 @@
 * 之前在网络上看到一些关于android插件开发的帖子，但自己没深入研究，借此机会深入理解下
 
 
-# 网络上的例子-插件apk需要安装(访问资源getResourcesForApplication(packageName)，若不安装则无法获取资源)
+# 网络上的例子-插件apk需要安装
+* (访问资源getResourcesForApplication(packageName)，若不安装则无法获取资源? no， 见这个框架https://github.com/cheyiliu/dynamic-load-apk)
 * 使用“插件”模式定制皮肤1 http://www.longdw.com/plugin-skin/
 * 使用“插件”模式定制皮肤2 http://www.longdw.com/plugin-skin-2/
 
@@ -77,7 +78,7 @@ public interface IPlugin {
 plugin.getDrawable("icon", info.activityInfo.packageName);
 ```
 
-# 网络上的例子-插件apk'不'需要安装(不需要访问android资源，类似纯java lib)
+# 网络上的例子-插件apk'不'需要安装
 * TODO (和上面需要访问资源的例子类似)
 
 # 商业化的插件平台
