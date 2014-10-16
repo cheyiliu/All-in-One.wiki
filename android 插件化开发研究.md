@@ -97,4 +97,5 @@ plugin.getDrawable("icon", info.activityInfo.packageName);
 * http://blog.csdn.net/bboyfeiyu/article/details/11597051
 * http://blog.csdn.net/singwhatiwanna/article/details/22597587
 * http://blog.csdn.net/bboyfeiyu/article/details/11710497
-* http://www.longdw.com/plugin-skin-2/ http://www.longdw.com/plugin-skin/
+* http://www.longdw.com/plugin-skin-2/ http://www.longdw.com/plugin-skin/ 
+* https://github.com/cheyiliu/dynamic-load-demo
