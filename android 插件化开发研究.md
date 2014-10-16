@@ -46,8 +46,35 @@ public interface IPlugin {
 * 插件要实现发现机制， 见上面
 * 实现IPlugin接口
 * 例子见demo
-### 加载使用插件
 
+### 发现加载和使用插件
+* 发现， 见上文
+* 加载， DexClassLoader loadClass()
+```
+    private IPlugin getPlugin(ResolveInfo rinfo) {
+        ActivityInfo ainfo = rinfo.activityInfo;
+
+        String packageName = ainfo.packageName;
+        String dexPath = ainfo.applicationInfo.sourceDir;
+        String dexOutputDir = getApplicationInfo().dataDir;
+        String libPath = ainfo.applicationInfo.nativeLibraryDir;
+
+        DexClassLoader cl = new DexClassLoader(dexPath, dexOutputDir, libPath,
+                this.getClass().getClassLoader());
+        try {
+            Class<?> clazz = cl.loadClass(packageName + ".SelectSkin");//hard code the interface impl name, not so good!
+            IPlugin plugin = (IPlugin) clazz.newInstance();
+            plugin.setContext(this);
+            return plugin;
+        } catch (Exception e) {
+        }
+        return null;
+    }
+```
+* 使用
+```
+plugin.getDrawable("icon", info.activityInfo.packageName);
+```
 
 # 网络上的例子-插件apk'不'需要安装
 * TODO
