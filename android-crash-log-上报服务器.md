@@ -63,17 +63,6 @@ logcat的日志在
 # some note
 * /data/tombstones/ 和 /data/system/dropbox/ 及其子文件的默认权限是-rw-------，要修改。
    * 修改方式
-      * java
-```
-File file = new File("xx");
-file.createNewFile();
-file.setReadable(true, false);
-file.setWritable(true, false);
-```   
-
-      * c
-```
-*fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0600);
-```  
-
+      * java, File file = new File("xx");file.createNewFile();file.setReadable(true, false);file.setWritable(true, false);   
+      * c, fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0600);
 * [TR-069](http://baike.baidu.com/view/2051755.htm)
