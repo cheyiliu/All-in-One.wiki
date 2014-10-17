@@ -89,6 +89,7 @@ plugin.getDrawable("icon", info.activityInfo.packageName);
 * https://github.com/cheyiliu/dynamic-load-apk
 * https://github.com/cheyiliu/android-plugin
 * https://github.com/cheyiliu/CJFrameForAndroid
+* https://github.com/mmin18/AndroidDynamicLoader/fork
 
 # 小结
 * key, DexClassLoader
