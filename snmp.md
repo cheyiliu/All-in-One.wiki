@@ -4,3 +4,4 @@
    * Snmp学习笔记 [使用snmp4j实现Snmp功能](http://blog.csdn.net/clearwater21cn/article/details/1667614)
    * 开源demo [Android-SNMP](https://github.com/cheyiliu/Android-SNMP)
       * usage, 1.install agent to android device, 2. java -jar Android_SNMP_Manager.jar
+   * SNMP4J-CLT 2.0 (User License) ， 适合在服务器跑cmd，但是收费的
