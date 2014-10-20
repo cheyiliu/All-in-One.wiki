@@ -56,6 +56,10 @@
   * **git & repo**
      * [[git & repo cmd]]
 
+  * **网络管理协议**
+     * [[tr069]]
+     * [[snmp]]
+
   * **读书笔记**
      * [[阅读 Android内核剖析 柯元旦]]
      * [[阅读 Linux System Programming]]
