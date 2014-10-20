@@ -1,5 +1,6 @@
 ### resource
 * [net-snmp](http://www.net-snmp.org/)
+   * 我没编译通过，好jiong。
 * [snmp4j](http://www.snmp4j.org/html/download.html)
    * Snmp学习笔记 [使用snmp4j实现Snmp功能](http://blog.csdn.net/clearwater21cn/article/details/1667614)
    * 开源demo [Android-SNMP](https://github.com/cheyiliu/Android-SNMP)
