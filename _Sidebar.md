@@ -60,6 +60,10 @@
      * [[tr069]]
      * [[snmp]]
 
+  * **三屏互动** 
+     * [[dlna]]
+     * [[airPlay]]
+
   * **读书笔记**
      * [[阅读 Android内核剖析 柯元旦]]
      * [[阅读 Linux System Programming]]
