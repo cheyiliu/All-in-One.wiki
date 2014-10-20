@@ -1,6 +1,7 @@
 # Table of Contents
   * [[the_TOP]]
 
+
   * **java**
      * [[java-Annotations]]
      * [[java break label]]
@@ -9,6 +10,18 @@
      * [[java NIO Netty]]
      * [[java 设计模式]]
      * [[FTP upload]]
+
+
+  * **linux c/cpp**
+     * [[linux api ioctl]]
+     * [[linux cmd apt-get]]
+     * [[linux-mmap]]
+     * [[linux-vi-简单用法]]
+     * [[linux-驱动开发小结]]
+     * [[ffplay & curl]]
+     * [[linux-软硬链接]]
+     * [[Linux统计某文件夹下文件、文件夹的个数]]
+
 
   * **android**
      * [[android-aapt]]
@@ -36,38 +49,34 @@
      * [[android-源码在线查看]]
      * [[android-做一个懒惰高效的Android程序员-系列]]
 
-  * **linux c/cpp**
-     * [[linux api ioctl]]
-     * [[linux cmd apt-get]]
-     * [[linux-mmap]]
-     * [[linux-vi-简单用法]]
-     * [[linux-驱动开发小结]]
-     * [[ffplay & curl]]
-     * [[linux-软硬链接]]
-     * [[Linux统计某文件夹下文件、文件夹的个数]]
 
   * **db**
      * [[db backup & restore]]
      * [[db SQLite full-text searches FTS3 and FTS4]]
      * [[db-upgrade-in-android]]
 
+
+  * **网络**
+     * **网络管理协议**
+       * [[tr069]]
+       * [[snmp]]
+     * **多屏互动** 
+       * [[dlna]]
+       * [[airPlay]]
+
+
   * **OpenGL ES**
      * [[Android OpenGL ES 教程]]
+
 
   * **git & repo**
      * [[git & repo cmd]]
 
-  * **网络管理协议**
-     * [[tr069]]
-     * [[snmp]]
-
-  * **三屏互动** 
-     * [[dlna]]
-     * [[airPlay]]
 
   * **读书笔记**
      * [[阅读 Android内核剖析 柯元旦]]
      * [[阅读 Linux System Programming]]
+
 
   * **TODO**
      * [[note]]
