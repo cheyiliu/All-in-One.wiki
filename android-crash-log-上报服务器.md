@@ -65,5 +65,5 @@ logcat的日志在
    * 修改方式
       * java, File file = new File("xx");file.createNewFile();file.setReadable(true, false);file.setWritable(true, false);   
       * c, fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0600);
-* [TR-069](http://baike.baidu.com/view/2051755.htm)
-* [SNMP](http://baike.baidu.com/view/2899.htm)
+* [[snmp]]
+* [[tr069]]
