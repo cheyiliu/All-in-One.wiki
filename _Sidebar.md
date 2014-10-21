@@ -32,6 +32,7 @@
      * [[android-FileObserver]]
      * [[android-log源码分析]]
      * [[android-mediaplayer源码分析]]
+     * [[android-messager]]
      * [[android NDK 交叉编译]]
      * [[android-PowerManagerService]]
      * [[android tcpdump & Wireshark]]
