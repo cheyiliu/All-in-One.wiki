@@ -1,7 +1,5 @@
 ### definitions
 ```
-The following definitions are used in the SNMP User's Guide.
-
 MIB
     The conceptual repository for management information is called the Management Information Base (MIB). It does not hold any data, merely a definition of what data can be accessed. A definition of an MIB is a description of a collection of managed objects. 
 SMI
