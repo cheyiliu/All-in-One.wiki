@@ -1,5 +1,29 @@
-### key word
-* MIB: 管理信息库MIB指明了网络元素所维持的变量（即能够被管理进程查询和设置的信息）。MIB给出了一个网络中所有可能的被管理对象的集合的数据结构。 是树型结构。[相关链接](http://network.51cto.com/art/201006/208297.htm)。
+### definitions
+```
+The following definitions are used in the SNMP User's Guide.
+
+MIB
+    The conceptual repository for management information is called the Management Information Base (MIB). It does not hold any data, merely a definition of what data can be accessed. A definition of an MIB is a description of a collection of managed objects. 
+SMI
+    The MIB is specified in an adapted subset of the Abstract Syntax Notation One (ASN.1) language. This adapted subset is called the Structure of Management Information (SMI). 
+ASN.1
+    ASN.1 is used in two different ways in SNMP. The SMI is based on ASN.1, and the messages in the protocol are defined by using ASN.1. 
+Managed object
+    A resource to be managed is represented by a managed object, which resides in the MIB. In an SNMP MIB, the managed objects are either:
+
+        scalar variables, which have only one instance per context. They have single values, not multiple values like vectors or structures.
+        tables, which can grow dynamically.
+        a table element, which is a special type of scalar variable.
+
+Operations
+    SNMP relies on the three basic operations: get (object), set (object, value) and get-next (object). 
+Instrumentation function
+    An instrumentation function is associated with each managed object. This is the function, which actually implements the operations and will be called by the agent when it receives a request from the management station. 
+Manager
+    A manager generates commands and receives notifications from agents. There usually are only a few managers in a system. 
+Agent
+    An agent responds to commands from the manager, and sends notification to the manager. There are potentially many agents in a systrem. 
+```
 
 
 ### resource
