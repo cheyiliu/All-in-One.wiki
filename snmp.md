@@ -3,6 +3,7 @@
 
 
 ### resource
+* [SNMP User's Guide](http://www-rohan.sdsu.edu/doc/R12B/lib/snmp-4.11/doc/html/part_frame.html)
 * [net-snmp](http://www.net-snmp.org/)
    * 我没编译通过，好jiong。
 * [ObjectSNMP]()
