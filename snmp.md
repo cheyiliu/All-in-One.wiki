@@ -1,3 +1,7 @@
+### key word
+* MIB: 管理信息库MIB指明了网络元素所维持的变量（即能够被管理进程查询和设置的信息）。MIB给出了一个网络中所有可能的被管理对象的集合的数据结构。 是树型结构。[相关链接](http://wenku.baidu.com/link?url=S0tmvFAUJChI-Ef-PfSuYR6I4qZqPCmlS53gCh3H74ssGJxLvPpu-ktJaQatdBvxABz3GA7um6_XJnD2hB8o_15-KyVlguzA7O594G4hxj_)。
+
+
 ### resource
 * [net-snmp](http://www.net-snmp.org/)
    * 我没编译通过，好jiong。
