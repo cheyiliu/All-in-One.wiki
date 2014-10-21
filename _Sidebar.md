@@ -50,6 +50,10 @@
      * [[android-做一个懒惰高效的Android程序员-系列]]
 
 
+  * **算法**
+     * TODO
+
+
   * **db**
      * [[db backup & restore]]
      * [[db SQLite full-text searches FTS3 and FTS4]]
@@ -66,7 +70,8 @@
 
 
   * **多媒体**
-     
+     * TODO
+
 
   * **OpenGL ES**
      * [[Android OpenGL ES 教程]]
