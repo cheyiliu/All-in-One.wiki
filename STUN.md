@@ -5,4 +5,4 @@
       1. sudo apt-get install libboost-dev
       1. make clean && make
 
-* [pjnath/c](http://www.pjsip.org/)
+* [pjnath/c](http://www.pjsip.org/pjnath/docs/html/)
