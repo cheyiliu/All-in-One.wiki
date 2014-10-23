@@ -15,8 +15,8 @@
         1. ./configure
         1. make dep && make clean && make
       * usage
-        1. ~/pjproject-2.3/pjnath/bin$ ./pjturn-srv-x86_64-unknown-linux-gnu
-        1. ~/pjproject-2.3/pjnath/bin$ ./pjturn-client-x86_64-unknown-linux-gnu 192.168.6.72:3478 
+        1. ./pjturn-srv-x86_64-unknown-linux-gnu
+        1. ./pjturn-client-x86_64-unknown-linux-gnu 192.168.6.72:3478 
 
 ### Binding Lifetime Discovery
 * http://tools.ietf.org/html/rfc3489#section-10.2
