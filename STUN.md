@@ -36,5 +36,4 @@
 * http://en.wikipedia.org/wiki/STUN
 * http://www.jdrosen.net/uploads/1/5/0/0/15008848/stun_tutorial.pptx
 * http://www.h3c.com.cn/MiniSite/Technology_Circle/Net_Reptile/The_Five/Home/Catalog/201206/747038_97665_0.htm
-* http://www.h3c.com.cn/MiniSite/Technology_Circle/Net_Reptile/The_Five/Home/Catalog/201206/747037_97665_0.htm
 * http://www.h3c.com.cn/MiniSite/Technology_Circle/Net_Reptile/The_Five/
