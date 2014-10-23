@@ -21,7 +21,7 @@
      * [[ffplay & curl]]
      * [[linux-软硬链接]]
      * [[Linux统计某文件夹下文件、文件夹的个数]]
-
+     * [[linux-strace]]
 
   * **android**
      * [[android-aapt]]
