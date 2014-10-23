@@ -7,3 +7,7 @@
 
 ### Binding Lifetime Discovery
 * http://tools.ietf.org/html/rfc3489#section-10.2
+
+### res
+* http://en.wikipedia.org/wiki/STUN
+* http://www.jdrosen.net/uploads/1/5/0/0/15008848/stun_tutorial.pptx
