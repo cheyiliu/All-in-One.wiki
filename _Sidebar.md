@@ -13,6 +13,7 @@
 
 
   * **linux c/cpp**
+     * [[linux下的c语言开发]]
      * [[linux api ioctl]]
      * [[linux cmd apt-get]]
      * [[linux-mmap]]
