@@ -72,7 +72,7 @@ logcat的日志在
 3 存储时要考虑stb是否有心跳
 
 
-OR without stun
+OR without stun???保持许多长链接？？
 1 stb 将sn + ip socket发送到业务服务器
 2 业务服务器存储key value, sn ip:port并回复
 3 控制服务器从业务服务器取的sn对应的映射ip
