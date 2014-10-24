@@ -70,6 +70,17 @@ logcat的日志在
 
 1 2 3需要循环进行，保持穿透畅通
 3 存储时要考虑stb是否有心跳
+
+
+OR without stun
+1 stb 将sn + ip socket发送到业务服务器
+2 业务服务器存储key value, sn ip:port并回复
+3 控制服务器从业务服务器取的sn对应的映射ip
+4 控制服务器send cmd到机顶盒
+5 机顶盒响应
+
+1 2 需要循环进行，保持穿透畅通
+2 存储时要考虑stb是否有心跳
 ```
 
 # some note
