@@ -1,3 +1,6 @@
+### target
+* 由这个引起[[android-crash-log-上报服务器]]，想实现后台可主动控制stb来，比如抓log
+
 ### open source 
 * [STUNTMAN/c++](http://www.stunprotocol.org/)
    * compile
