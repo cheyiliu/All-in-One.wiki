@@ -59,7 +59,7 @@ logcat的日志在
 
 # 上传服务器
 * [[ftp upload]]
-* 
+* 终端设备监控
 ```
 1 stb 向stun server发起bind请求；
 2 stun server回复，stb得到映射的nat出口地址ip
