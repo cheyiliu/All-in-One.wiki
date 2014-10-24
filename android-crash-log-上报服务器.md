@@ -59,6 +59,18 @@ logcat的日志在
 
 # 上传服务器
 * [[ftp upload]]
+* 
+```
+1 stb 向stun server发起bind请求；
+2 stun server回复，stb得到映射的nat出口地址ip
+3 stb 将sn + ip 发送到业务服务器，存储
+4 控制服务器从业务服务器取的sn对应的映射ip
+5 控制服务器send cmd到机顶盒
+6 机顶盒响应
+
+1 2 3需要循环进行，保持穿透畅通
+3 存储时要考虑stb是否有心跳
+```
 
 # some note
 * /data/tombstones/ 和 /data/system/dropbox/ 及其子文件的默认权限是-rw-------，要修改。
