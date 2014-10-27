@@ -11,16 +11,6 @@
       1. ./stunserver
       1. ./stunclient stun.ekiga.net
 
-* [PJSIP/c](http://www.pjsip.org/)
-   * [PJNATH - Open Source ICE, STUN, and TURN Library](http://www.pjsip.org/pjnath/docs/html/)
-      * compile
-        1. download souce from http://www.pjsip.org/
-        1. ./configure
-        1. make dep && make clean && make
-      * usage
-        1. ./pjturn-srv-x86_64-unknown-linux-gnu
-        1. ./pjturn-client-x86_64-unknown-linux-gnu 192.168.6.72:3478 
-
 ### Binding Lifetime Discovery
 * http://tools.ietf.org/html/rfc3489#section-10.2
 
