@@ -82,6 +82,7 @@ OR without stun??
 1 2 需要循环进行，保持穿透畅通
 2 存储时要考虑stb是否有心跳
 ```
+![remote_device_control](https://github.com/cheyiliu/All-in-One/blob/master/res/remote_device_control.jpg)
 
 # some note
 * /data/tombstones/ 和 /data/system/dropbox/ 及其子文件的默认权限是-rw-------，要修改。
