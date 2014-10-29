@@ -38,6 +38,7 @@ http://developer.samsung.com/android/technical-docs/Building-a-Chat-Application
 
 
 相关链接：
+http://topmanopensource.iteye.com/category/64327
 http://developer.samsung.com/android/technical-docs/Building-a-Chat-Application
 https://community.igniterealtime.org/thread/38850
 https://igniterealtime.org/downloads/index.jsp
