@@ -1,17 +1,6 @@
 # Table of Contents
   * [[TOP]]
 
-
-  * **java**
-     * [[java-Annotations]]
-     * [[java break label]]
-     * [[java jar]] 
-     * [[java JNLP]]
-     * [[java NIO Netty]]
-     * [[java 设计模式]]
-     * [[FTP upload]]
-
-
   * **linux c/cpp**
      * [[c语言和设计模式]]
      * [[linux下的c语言开发]]
@@ -24,6 +13,17 @@
      * [[linux-软硬链接]]
      * [[Linux统计某文件夹下文件、文件夹的个数]]
      * [[linux-strace]]
+
+
+  * **java**
+     * [[java-Annotations]]
+     * [[java break label]]
+     * [[java jar]] 
+     * [[java JNLP]]
+     * [[java NIO Netty]]
+     * [[java 设计模式]]
+     * [[FTP upload]]
+
 
   * **android**
      * [[android-aapt]]
