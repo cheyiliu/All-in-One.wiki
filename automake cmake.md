@@ -55,6 +55,7 @@ AM_INIT_AUTOMAKE(hello, 0.1) ---comment, or just add AM_INIT_AUTOMAKE
 
 ### other related
 * cmake
+* cmake-tutorial http://www.cmake.org/cmake-tutorial/
 
 ### ref
 * http://blog.csdn.net/feixiaoxing/article/details/7211487
