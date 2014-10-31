@@ -23,10 +23,10 @@
 （3）直接输入autoscan，生成文件configure.scan，再改名为configure.in。
 
 修改脚本AC_INIT(FULL-PACKAGE-NAME, VERSION, BUG-REPORT-ADDRESS)
-为AC_INIT(hello, 1.0, feixiaoxing@163.com)
+为AC_INIT(hello, 1.0, feixiaoxing@163.com) ---comment, optional
 
 同时，在AC_CONFIG_HEADER([config.h])后面添加
-AM_INIT_AUTOMAKE(hello, 0.1)
+AM_INIT_AUTOMAKE(hello, 0.1) ---comment, or just add AM_INIT_AUTOMAKE
 
 （4）依次输入aclocal命令、autoheader命令
 
