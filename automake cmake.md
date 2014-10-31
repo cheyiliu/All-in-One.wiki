@@ -53,7 +53,7 @@ AM_INIT_AUTOMAKE(hello, 0.1) ---comment, or just add AM_INIT_AUTOMAKE
 4.make
 
 
-### other related
+### cmake
 * cmake
 * cmake-tutorial 
    * http://www.cmake.org/cmake-tutorial/
