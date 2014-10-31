@@ -1,4 +1,4 @@
-### usage
+### automake usage
 （1）首先，编写源文件hello.c。
 
 [cpp] view plaincopy
@@ -55,11 +55,12 @@ AM_INIT_AUTOMAKE(hello, 0.1) ---comment, or just add AM_INIT_AUTOMAKE
 
 ### other related
 * cmake
-* cmake-tutorial http://www.cmake.org/cmake-tutorial/
+* cmake-tutorial 
+   * http://www.cmake.org/cmake-tutorial/
+   * http://www.cs.swarthmore.edu/~adanner/tips/cmake.php
 
 ### ref
 * http://blog.csdn.net/feixiaoxing/article/details/7211487
 * http://blog.csdn.net/cnsword/article/details/7542696
 * http://mogoweb.net/archives/126
 * https://github.com/taka-no-me/android-cmake
-* http://www.cs.swarthmore.edu/~adanner/tips/cmake.php
