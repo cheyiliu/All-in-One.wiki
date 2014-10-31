@@ -59,3 +59,6 @@ AM_INIT_AUTOMAKE(hello, 0.1) ---comment, or just add AM_INIT_AUTOMAKE
 ### ref
 * http://blog.csdn.net/feixiaoxing/article/details/7211487
 * http://blog.csdn.net/cnsword/article/details/7542696
+* http://mogoweb.net/archives/126
+* https://github.com/taka-no-me/android-cmake
+* 
