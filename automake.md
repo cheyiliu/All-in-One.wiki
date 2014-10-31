@@ -52,5 +52,10 @@ AM_INIT_AUTOMAKE(hello, 0.1) ---comment, or just add AM_INIT_AUTOMAKE
 
 4.make
 
+
+### other related
+* cmake
+
 ### ref
 * http://blog.csdn.net/feixiaoxing/article/details/7211487
+* http://blog.csdn.net/cnsword/article/details/7542696
