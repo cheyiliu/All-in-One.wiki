@@ -1,5 +1,8 @@
 # 学习计划 (Started on ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿2014.7.15)
 
+## linux c/cpp
+ * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
+
 ## java进阶
 * API http://docs.oracle.com/javase/8/docs/api/
 * 阅读 java7高级进阶pdf [优先看高级部分，高级io, 线程，concurrent包等][done on 2014.8.8]
@@ -16,9 +19,6 @@
 * [Android View, not started]
 * [Android 有线网络 网络, not started]
 * [Android Mediaplayer框架, not started][[android mediaplayer源码分析]]
-
-## linux c/cpp
- * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
 
 ## openGL es
 * [[Android OpenGL ES 教程]]
