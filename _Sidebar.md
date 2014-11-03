@@ -28,6 +28,7 @@
 
 
   * **android**
+     * [[android.jar]]
      * [android official training](http://developer.android.com/training/index.html)
      * [[android-aapt]]
      * [[android-adb]]
