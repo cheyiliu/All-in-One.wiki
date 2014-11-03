@@ -17,7 +17,7 @@
      * [[linux-strace]]
 
 
-  * **java**
+  * **android/java**
      * [[java-Annotations]]
      * [[java break label]]
      * [[java jar]] 
@@ -25,9 +25,6 @@
      * [[java NIO Netty]]
      * [[java 设计模式]]
      * [[FTP upload]]
-
-
-  * **android**
      * [[android.jar]]
      * [android official training](http://developer.android.com/training/index.html)
      * [[android-aapt]]
