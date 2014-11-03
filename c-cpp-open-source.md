@@ -5,3 +5,5 @@
 * boost asio c++
 * lighttpd
 * nginx
+* git (TODO, 如此神器值得研究)
+* linux
