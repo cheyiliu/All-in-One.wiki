@@ -7,3 +7,5 @@ VST
 
 
 更多，见当贝 http://down.znds.com/apk/tv/
+
+一种实现思路  https://github.com/XiaoMi/android_tv_metro
