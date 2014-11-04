@@ -6,7 +6,7 @@
 ## android ndk compile
 * libevent cross compile for android
    2. export PATH=/home/housy/ndk-cross/bin/:$PATH ,  see [[android-NDK-交叉编译]]
-   2. ~/桌面/libevent-2.0.21-stable$ ./configure CC=arm-linux-androideabi-gcc --host=arm-linux --prefix=/home/housy/opt/libevent_android_compile/
+   2. ./configure CC=arm-linux-androideabi-gcc --host=arm-linux --prefix=/home/housy/opt/libevent_android_compile/
    2. make clean && make && make install
 
 * app (based on libevent) cross compile for android
