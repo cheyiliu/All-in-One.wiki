@@ -2,10 +2,8 @@
    * http://www.felix021.com/blog/read.php?2068
    * http://www.wangafu.net/~nickm/libevent-book/ 
    * android ndk compile
-      1. 
-      1. 
-      1. 
-      1. 
+      1. libevent cross compile
+      1. app (link libevent) cross compile
 * poco c++
 * boost asio c++
 * lighttpd
