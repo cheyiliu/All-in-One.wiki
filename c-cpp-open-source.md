@@ -3,7 +3,7 @@
 * http://www.felix021.com/blog/read.php?2068
 * http://www.wangafu.net/~nickm/libevent-book/ 
 
-## android ndk compile
+## android ndk compile, libevent-2.0.21-stable
 * libevent cross compile for android
    2. export PATH=/home/housy/ndk-cross/bin/:$PATH ,  see [[android-NDK-交叉编译]]
    2. ./configure CC=arm-linux-androideabi-gcc --host=arm-linux --prefix=/home/housy/opt/libevent_android_compile/
