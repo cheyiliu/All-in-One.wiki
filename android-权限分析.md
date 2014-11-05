@@ -29,6 +29,8 @@ allowed for that group.
         <group gid="log" />
     </permission>
    ```
+* http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/res/AndroidManifest.xml
+* /data/system/packages.xml
 
 ### 映射
 * TODO
