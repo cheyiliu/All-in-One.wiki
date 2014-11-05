@@ -21,7 +21,8 @@ permission names.  By specifying such a mapping, you are saying
 that any application process granted the given permission will   
 also be running with the given group ID attached to its process,   
 so it can perform any filesystem (read, write, execute) operations   
-allowed for that group.
+allowed for that group.    
+(译： 如果apk申请READ_LOGS权限，则会在安装apk时，给此进程增加一个组，组名为log，使用的接口为setgid())
    * eg. 
    ```
     <permission name="android.permission.READ_LOGS" >
