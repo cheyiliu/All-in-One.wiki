@@ -34,6 +34,7 @@
      * [[android-debugd]]
      * [[android-FileObserver]]
      * [[android-log源码分析]]
+     * [[android-localSocket]]
      * [[android-mediaplayer源码分析]]
      * [[android-messager]]
      * [[android NDK 交叉编译]]
@@ -66,6 +67,7 @@
 
 
   * **网络**
+     * [[socket]]
      * [[NAT]]
      * **NAT穿透**
        * [[STUN]]
