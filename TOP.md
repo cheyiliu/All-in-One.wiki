@@ -2,11 +2,13 @@
 
 ## linux c/cpp
  * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
+ * [[linux下的c语言开发]] [start on 2014.11.01]
+ * [[c语言和设计模式]] [start on 2014.11.01]
 
 ## java进阶
 * API http://docs.oracle.com/javase/8/docs/api/
 * 阅读 java7高级进阶pdf [优先看高级部分，高级io, 线程，concurrent包等][done on 2014.8.8]
-* 阅读 Effective java 第二版 中文版 pdf [刚开始2014.8.8]
+* 阅读 Effective java 第二版 中文版 pdf [start on 2014.8.8, status:done on 2014.11.5]
 * 阅读 java加密解密的艺术 pdf [刚开始2014.8.8] [相关代码](https://github.com/cheyiliu/test4java/tree/master/src/test/javax/crypto/Cipher)
 
 ## android进阶
