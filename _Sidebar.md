@@ -26,6 +26,7 @@
      * [[java 设计模式]]
      * [[FTP upload]]
      * [[android.jar]]
+     * [[android-权限分析]]
      * [android official training](http://developer.android.com/training/index.html)
      * [[android-aapt]]
      * [[android-adb]]
