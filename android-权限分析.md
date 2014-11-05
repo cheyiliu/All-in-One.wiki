@@ -1,6 +1,5 @@
-
 ### TODO
-* android java permission 如何映射成 linux group的？
+* android java permission， 签名 如何映射成 linux user+group的？
 * 同一个apk(申请一个system级别的read logs权限)， cat /proc/28218/status的差异在groups
 ```
 /system/app, 
