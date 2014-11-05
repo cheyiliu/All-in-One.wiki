@@ -1,6 +1,10 @@
-### TODO
-* android java permission， 签名 如何映射成 linux user+group的？
-* 同一个apk(申请一个system级别的read logs权限)， cat /proc/28218/status的差异在groups
+### android permission
+* 权限模型
+   * 在用户端看到的权限是： permission+签名
+   * 在linux端看到的权限是： uid+gid
+* permission+签名如何被映射成uid+gid的？
+   * TODO
+* 例子：同一个apk(申请一个system级别的read logs权限)， cat /proc/28218/status的差异在groups
 ```
 /system/app, 
 u0_a49    28218 1159  483984 23932 ffffffff 40046ee4 S com.ccdt.crashreport
