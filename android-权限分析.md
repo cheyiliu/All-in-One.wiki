@@ -5,7 +5,7 @@
 
 ## permission+签名如何被映射成uid+gid的？
 ### 常量定义
-* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h
+* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h  在java解析platform.xml时通过jni调用涉及到
    * This is the master Users and Groups config for the platform. DO NOT EVER RENUMBER.
    * eg. 
    ```
@@ -15,7 +15,7 @@
    { "log",           AID_LOG, },
    // some other
    ```
-* http://androidxref.com/4.4.4_r1/xref/frameworks/base/data/etc/platform.xml
+* http://androidxref.com/4.4.4_r1/xref/frameworks/base/data/etc/platform.xml  这个文件将会被拷贝到android系统的/etc/permissions目录下，供映射时解析
    * The following tags are associating low-level group IDs with   
 permission names.  By specifying such a mapping, you are saying   
 that any application process granted the given permission will   
@@ -29,7 +29,7 @@ allowed for that group.
         <group gid="log" />
     </permission>
    ```
-* http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/res/AndroidManifest.xml
+* http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/res/AndroidManifest.xml，该文件负责系统所有权限的定义
 * /data/system/packages.xml, created by http://androidxref.com/4.4.4_r1/xref/frameworks/base/services/java/com/android/server/pm/Settings.java#205
 
 ### 映射
