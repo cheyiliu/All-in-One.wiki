@@ -5,11 +5,9 @@
 
 ## permission+签名如何被映射成uid+gid的？
 ### 常量定义
-* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h  在java解析platform.xml时通过jni调用涉及到(http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/android/os/Process.java 709   
-public static final native int getGidForName(String name);   
-http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/jni/android_util_Process.cpp
-android_os_Process_getGidForName
-?再确认下)
+* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h  在java解析platform.xml时通过jni调用涉及到(?再确认下http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/android/os/Process.java  public static final native int getGidForName(String name);   
+http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/jni/android_util_Process.cpp android_os_Process_getGidForName
+)
    * This is the master Users and Groups config for the platform. DO NOT EVER RENUMBER.
    * eg. 
    ```
