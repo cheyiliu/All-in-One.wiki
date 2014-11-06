@@ -33,6 +33,7 @@ allowed for that group.
 * /data/system/packages.xml, created by http://androidxref.com/4.4.4_r1/xref/frameworks/base/services/java/com/android/server/pm/Settings.java#205
 
 ### 映射
+* see this for more info http://blog.csdn.net/yangwen123/article/details/9464779
 * TODO
 
 ## 例子
