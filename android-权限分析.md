@@ -5,7 +5,11 @@
 
 ## permission+签名如何被映射成uid+gid的？
 ### 常量定义
-* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h  在java解析platform.xml时通过jni调用涉及到
+* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h  在java解析platform.xml时通过jni调用涉及到(http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/android/os/Process.java 709   
+public static final native int getGidForName(String name);   
+http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/jni/android_util_Process.cpp
+android_os_Process_getGidForName
+?再确认下)
    * This is the master Users and Groups config for the platform. DO NOT EVER RENUMBER.
    * eg. 
    ```
@@ -29,8 +33,10 @@ allowed for that group.
         <group gid="log" />
     </permission>
    ```
-* http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/res/AndroidManifest.xml，该文件负责系统所有权限的定义
-* /data/system/packages.xml, created by http://androidxref.com/4.4.4_r1/xref/frameworks/base/services/java/com/android/server/pm/Settings.java#205
+* http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/res/AndroidManifest.xml 该文件负责系统所有权限的定义
+* /data/system/packages.xml, created by http://androidxref.com/4.4.4_r1/xref/frameworks/base/services/java/com/android/server/pm/Settings.java#205 其他相关信息：  /data/system/packages.xml文件用于记录系统中所安装的Package信息；/data/system/packages-backup.xml文件是/data/packages.xml文件的备份。在PackageManagerService扫描完目标文件夹后会创建该文件，当系统进行程序安装卸载时会更新该文件。/data/system/packages-stopped.xml文件用于记录系统中强制停止运行的Package信息。/data/system/packages-stopped-backup.xml是/data/packages-stopped.xml文件的备份。在强制停止某个应用时，会将应用相关信息记录到该文件中。
+/data/system/packages.list保存系统中存在的所有非系统自带的APK信息，即UID大于1000的apk。当系统第一次开机时，这些文件并不存在，而在以后的开机中，扫描到的这些XML文件是上一次运行过程中创建的。
+
 
 ### 映射
 * see this for more info http://blog.csdn.net/yangwen123/article/details/9464779
@@ -82,3 +88,4 @@ Groups:	1028 3003 50049
 * Linux下/proc目录简介 http://blog.csdn.net/zdwzzu2006/article/details/7747977
 * /proc/pid/status解释 http://blog.chinaunix.net/uid-24347760-id-2943156.html
 * http://stackoverflow.com/questions/4264981/android-system-app-101
+* PackageManagerService启动源码分析 http://blog.csdn.net/yangwen123/article/details/9464779
