@@ -92,7 +92,7 @@ FDSize:	256
 Groups:	1028 3003 50049 
   ```
 
-* 例子2， app申请了android.permission.WRITE_EXTERNAL_STORAGE权限，该权限的保护等级是dangerous仅用来提醒用户。应用获得该权限，并根据platform.xml中的定义，对应的gid是“sdcard_rw”， 在android_filesystem_config.h中查找到int型值是1015。故当app运行时，cat /proc/app_pid/status 查看groups项得知Groups:1015。 
+* 例子2， app申请了android.permission.WRITE_EXTERNAL_STORAGE权限，该权限的保护等级是dangerous仅用来提醒用户。应用获得该权限，并根据platform.xml中的定义，对应的gid是“sdcard_rw”， 在android_filesystem_config.h中查找到int型值是1015。故当app运行时，cat /proc/app_pid/status 查看groups项得知Groups:1015。 进入android设备查看sdcard文件夹权限，d---rwxr-x system   sdcard_rw          1970-01-01 08:00 sdcard，可知sdcard_rw组有rwx的权限，故次app能读写sdcard了。
 
 * 例子验证完毕
 
