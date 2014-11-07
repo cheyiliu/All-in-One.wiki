@@ -5,7 +5,7 @@
 
 ## 权限如何生效
 * 在framework层检测屏蔽
-   * 权限级别normal, dangerous等仅用于安装时提醒用户；签名级别会对比签名；系统级别会对比系统属性；有的权限定义的有gid属性，满足权限要求后(PackageManagerService.java grantPermissionsLPw())，在运行时app进程会被设置相应的gid, cat /proc/pid/status可查看。
+   * 权限级别normal, dangerous等仅用于安装时提醒用户，让用户决定；签名级别会对比签名；系统级别会对比系统属性；有的权限定义的有gid属性，满足权限要求后(PackageManagerService.java grantPermissionsLPw())，在运行时app进程会被设置相应的gid, cat /proc/pid/status可查看。
 * 在linux层利用uid+gid等权限机制
 
 ## permission+签名如何被映射成uid+gid的？
@@ -60,7 +60,7 @@ allowed for that group.
    ```
 
 ## 例子
-* 同一个apk(申请一个system级别的read logs权限)分别安装到/data/app和/system/app/下， cat /proc/pid/status的差异在groups
+* 同一个apk(申请一个system级别的android.permission.READ_LOGS权限)分别安装到/data/app和/system/app/下， cat /proc/pid/status的差异在groups
   ```
 /system/app, 
 u0_a49    28218 1159  483984 23932 ffffffff 40046ee4 S com.ccdt.crashreport
@@ -91,6 +91,10 @@ Gid:	10049	10049	10049	10049
 FDSize:	256
 Groups:	1028 3003 50049 
   ```
+
+* 例子2， app申请了android.permission.WRITE_EXTERNAL_STORAGE权限，该权限的保护等级是dangerous仅用来提醒用户。应用获得该权限，并根据platform.xml中的定义，对应的gid是“sdcard_rw”， 在android_filesystem_config.h中查找到int型值是1015。故当app运行时，cat /proc/app_pid/status 查看groups项得知Groups:1015。 
+
+* 例子验证完毕
 
 
 # system app vs 3rd part app
