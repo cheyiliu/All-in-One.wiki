@@ -4,16 +4,15 @@
  * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
  * [[linux下的c语言开发]] [start on 2014.11.01]
  * [[c语言和设计模式]] [start on 2014.11.01]
+ * http://www.gnu.org/software/libc/manual/ [start on 2014.11.07]
 
-## java进阶
+## android java
 * API http://docs.oracle.com/javase/8/docs/api/
+* 源码在线查看 ﻿http://androidxref.com/
 * 阅读 java7高级进阶pdf [优先看高级部分，高级io, 线程，concurrent包等][done on 2014.8.8]
 * 阅读 Effective java 第二版 中文版 pdf [start on 2014.8.8, status:done on 2014.11.5]
-* 阅读 java加密解密的艺术 pdf [刚开始2014.8.8] [相关代码](https://github.com/cheyiliu/test4java/tree/master/src/test/javax/crypto/Cipher)
-
-## android进阶
-* 源码在线查看 ﻿http://androidxref.com/
-* 阅读 Android内核剖析-柯元旦[刚开始2014.9.18] [笔记](https://github.com/cheyiliu/All-in-One/wiki/%E9%98%85%E8%AF%BB-Android%E5%86%85%E6%A0%B8%E5%89%96%E6%9E%90-%E6%9F%AF%E5%85%83%E6%97%A6), status: ongoing
+* 阅读 java加密解密的艺术 pdf [刚开始2014.8.8, status:pending 201411107] [相关代码](https://github.com/cheyiliu/test4java/tree/master/src/test/javax/crypto/Cipher)
+* 阅读 Android内核剖析-柯元旦[刚开始2014.9.18] [笔记](https://github.com/cheyiliu/All-in-One/wiki/%E9%98%85%E8%AF%BB-Android%E5%86%85%E6%A0%B8%E5%89%96%E6%9E%90-%E6%9F%AF%E5%85%83%E6%97%A6), status: pending 201411107
 * [log: java, jni, c api, kernl driver, char device] [笔记](https://github.com/cheyiliu/All-in-One/wiki/android-log%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90), status: done
 * [logcat: log的c客户端，read, ioctl， 具体业务逻辑没细看], status: done
 * [Android默认待机行为, not started] [[android PowerManagerService]]
@@ -21,6 +20,12 @@
 * [Android View, not started]
 * [Android 有线网络 网络, not started]
 * [Android Mediaplayer框架, not started][[android mediaplayer源码分析]]
+
+## 算法
+* 
+
+## network
+* 
 
 ## openGL es
 * [[Android OpenGL ES 教程]]
