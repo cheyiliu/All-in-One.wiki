@@ -5,6 +5,7 @@
 
 ## 权限如何生效
 * 在framework层检测屏蔽
+   * 权限级别normal, dangerous等仅用于安装时提醒用户；签名级别会对比签名；系统级别会对比系统属性；有的权限定义的有gid属性，满足权限要求后，在运行时app进程会被设置相应的gid, cat /proc/pid/status可查看
 * 在linux层利用uid+gid等权限机制
 
 ## permission+签名如何被映射成uid+gid的？
@@ -38,7 +39,7 @@ allowed for that group.
 /data/system/packages.list保存系统中存在的所有非系统自带的APK信息，即UID大于1000的apk。当系统第一次开机时，这些文件并不存在，而在以后的开机中，扫描到的这些XML文件是上一次运行过程中创建的。
 
 
-### 映射
+### 从应用端经过framework到linux的映射过程
 * see this for more info http://blog.csdn.net/yangwen123/article/details/9464779 or http://blog.csdn.net/andyhuabing/article/details/7464680
 * call stack (粗略分析)
    ```
@@ -47,14 +48,13 @@ allowed for that group.
   PackageManagerService.java， grantPermissionsLP()//获得权限对应的group_id
   
   // start app
-  ActivityManagerService.java， startProcessLocked()//会去获取gid, mContext.getPackageManager().getPackageGids(           app.info.packageName);
+  ActivityManagerService.java， startProcessLocked()//会去获取gid, mContext.getPackageManager().getPackageGids(        app.info.packageName);
   int pid = Process.start("android.app.ActivityThread",
           mSimpleProcessManagement ? app.processName : null, uid, uid,
           gids, debugFlags, null);  
 
   dalvik_system_Zygote.cpp, forkAndSpecializeCommon()//gid等传递过来 fork, setgid(gid)
    ```
-
 
 ## 例子
 * 同一个apk(申请一个system级别的read logs权限)分别安装到/data/app和/system/app/下， cat /proc/pid/status的差异在groups
@@ -92,7 +92,6 @@ Groups:	1028 3003 50049
 
 # system app vs 3rd part app
 * The only thing special about a system application beyond this is that there are a handful of signature permissions that can also be granted to any app on the system image. 
-
 
 
 # ref
