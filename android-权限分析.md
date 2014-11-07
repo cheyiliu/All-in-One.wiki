@@ -3,11 +3,13 @@
 * 在用户端看到的权限是： permission+签名
 * 在linux端看到的权限是： uid+gid
 
+## 权限如何生效
+* 在framework层检测屏蔽
+* 在linux层利用uid+gid等权限机制
+
 ## permission+签名如何被映射成uid+gid的？
 ### 常量定义
-* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h  在java解析platform.xml时通过jni调用涉及到(?再确认下http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/android/os/Process.java  public static final native int getGidForName(String name);   
-http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/jni/android_util_Process.cpp android_os_Process_getGidForName
-)
+* http://androidxref.com/4.4.4_r1/xref/system/core/include/private/android_filesystem_config.h  在java解析platform.xml时通过jni调用涉及到
    * This is the master Users and Groups config for the platform. DO NOT EVER RENUMBER.
    * eg. 
    ```
@@ -37,8 +39,22 @@ allowed for that group.
 
 
 ### 映射
-* see this for more info http://blog.csdn.net/yangwen123/article/details/9464779
-* TODO
+* see this for more info http://blog.csdn.net/yangwen123/article/details/9464779 or http://blog.csdn.net/andyhuabing/article/details/7464680
+* call stack (粗略分析)
+   ```
+  // 安装apk时解析
+  PackageParser.java, parsePackage()//解析tag "uses-permission"等
+  PackageManagerService.java， grantPermissionsLP()//获得权限对应的group_id
+  
+  // start app
+  ActivityManagerService.java， startProcessLocked()//会去获取gid, mContext.getPackageManager().getPackageGids(           app.info.packageName);
+  int pid = Process.start("android.app.ActivityThread",
+          mSimpleProcessManagement ? app.processName : null, uid, uid,
+          gids, debugFlags, null);  
+
+  dalvik_system_Zygote.cpp, forkAndSpecializeCommon()//gid等传递过来 fork, setgid(gid)
+   ```
+
 
 ## 例子
 * 同一个apk(申请一个system级别的read logs权限)分别安装到/data/app和/system/app/下， cat /proc/pid/status的差异在groups
@@ -87,3 +103,5 @@ Groups:	1028 3003 50049
 * /proc/pid/status解释 http://blog.chinaunix.net/uid-24347760-id-2943156.html
 * http://stackoverflow.com/questions/4264981/android-system-app-101
 * PackageManagerService启动源码分析 http://blog.csdn.net/yangwen123/article/details/9464779
+* android权限 http://blog.csdn.net/andyhuabing/article/details/7030212
+* android权限 http://blog.csdn.net/andyhuabing/article/details/7464680
