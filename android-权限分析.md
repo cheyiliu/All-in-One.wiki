@@ -5,7 +5,7 @@
 
 ## 权限如何生效
 * 在framework层检测屏蔽
-   * 权限级别normal, dangerous等仅用于安装时提醒用户；签名级别会对比签名；系统级别会对比系统属性；有的权限定义的有gid属性，满足权限要求后，在运行时app进程会被设置相应的gid, cat /proc/pid/status可查看
+   * 权限级别normal, dangerous等仅用于安装时提醒用户；签名级别会对比签名；系统级别会对比系统属性；有的权限定义的有gid属性，满足权限要求后(PackageManagerService.java grantPermissionsLPw())，在运行时app进程会被设置相应的gid, cat /proc/pid/status可查看。
 * 在linux层利用uid+gid等权限机制
 
 ## permission+签名如何被映射成uid+gid的？
@@ -20,7 +20,7 @@
    { "log",           AID_LOG, },
    // some other
    ```
-* http://androidxref.com/4.4.4_r1/xref/frameworks/base/data/etc/platform.xml  这个文件将会被拷贝到android系统的/etc/permissions目录下，供映射时解析
+* http://androidxref.com/4.4.4_r1/xref/frameworks/base/data/etc/platform.xml  这个文件将会被拷贝到android系统的/etc/permissions目录下，供映射时解析，形成BasePermission。
    * The following tags are associating low-level group IDs with   
 permission names.  By specifying such a mapping, you are saying   
 that any application process granted the given permission will   
@@ -43,6 +43,9 @@ allowed for that group.
 * see this for more info http://blog.csdn.net/yangwen123/article/details/9464779 or http://blog.csdn.net/andyhuabing/article/details/7464680
 * call stack (粗略分析)
    ```
+  // 系统开机后  解析/etc/permissions目录下的配置，包括platform.xml，形成BasePermission
+  see http://blog.csdn.net/yangwen123/article/details/9464779
+
   // 安装apk时解析
   PackageParser.java, parsePackage()//解析tag "uses-permission"等
   PackageManagerService.java， grantPermissionsLP()//获得权限对应的group_id
