@@ -61,7 +61,7 @@ allowed for that group.
 * see this for more info http://blog.csdn.net/yangwen123/article/details/9464779 or http://blog.csdn.net/andyhuabing/article/details/7464680
 
 ## 例子
-* 例子1， app申请了android.permission.WRITE_EXTERNAL_STORAGE权限，该权限的保护等级是dangerous仅用来提醒用户。应用获得该权限，并根据platform.xml中的定义，对应的gid是“sdcard_rw”， 在android_filesystem_config.h中查找到int型值是1015。故当app运行时，cat /proc/app_pid/status 查看groups项得知Groups:1015。 进入android设备查看sdcard文件夹权限，d---rwxr-x system   sdcard_rw          1970-01-01 08:00 sdcard，可知sdcard_rw组有rwx的权限，故次app能读写sdcard了。
+* 例子1， app申请了android.permission.WRITE_EXTERNAL_STORAGE权限，该权限的保护等级是dangerous仅用来提醒用户。应用获得该权限，并根据platform.xml中的定义，对应的gid是“sdcard_rw”， 在android_filesystem_config.h中查找到int型值是1015。故当app运行时，cat /proc/app_pid/status 查看groups项得知Groups:1015。 进入android设备查看sdcard文件夹权限，d---rwxr-x system   sdcard_rw          1970-01-01 08:00 sdcard，可知sdcard_rw组有rwx的权限，故此app能读写sdcard了。
 
 * 例子2，同一个apk(申请一个system级别的android.permission.READ_LOGS权限)分别安装到/data/app和/system/app/下， cat /proc/pid/status的差异在groups。 用例1的步骤验证即可。
   ```
