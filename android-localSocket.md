@@ -130,7 +130,7 @@ int send_remote_request(char *msg) {
     private void writeSocket(String message) throws IOException {
         Log.i(TAG, "writeSocket, " + message);
         LocalSocket sender = new LocalSocket();
-        sender.connect(new LocalSocketAddress(SOCKET_ADDRESS));
+        sender.connect(new LocalSocketAddress("/data/data/com.example.testvv/tmp.serversocket",LocalSocketAddress.Namespace.FILESYSTEM ));
         sender.getOutputStream().write(message.getBytes());
         sender.getOutputStream().close();
         sender.close();
