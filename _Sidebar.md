@@ -9,6 +9,7 @@
      * [[linux api ioctl]]
      * [[linux cmd apt-get]]
      * [[linux-mmap]]
+     * [[linux-fork&exec]]
      * [[linux-vi-简单用法]]
      * [[linux-驱动开发小结]]
      * [[ffplay & curl]]
