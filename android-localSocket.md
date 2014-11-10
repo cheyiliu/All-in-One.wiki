@@ -139,5 +139,6 @@ int send_remote_request(char *msg) {
 ```
 
 ```
-TODO
+cross compile this, it works.
+https://github.com/cheyiliu/test4c/blob/master/socket/local_socket_srv.c
 ```
