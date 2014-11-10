@@ -11,6 +11,12 @@
       1. ./stunserver
       1. ./stunclient stun.ekiga.net
 
+
+* JSTUN: http://jstun.javawi.de/
+* STUN: http://java.net/projects/stun
+* http://code.google.com/p/openwonderland-jvoicebridge/source/browse/branches/jp/stun/src/com/?r=345#com%2Fsun%2Fstun
+
+
 ### Binding Lifetime Discovery
 * http://tools.ietf.org/html/rfc3489#section-10.2
 
