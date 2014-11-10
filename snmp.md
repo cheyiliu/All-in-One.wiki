@@ -1,5 +1,5 @@
 ### 方向
-* SNMP是内网设备控制外网设备的协议。
+* SNMP是内网设备控制外网设备的协议。(right?)
 * http://en.wikipedia.org/wiki/Simple_Network_Management_Protocol
 
 ### concept
