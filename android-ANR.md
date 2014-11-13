@@ -94,11 +94,15 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    ```
 
 ## ActivityManagerService.java, inputDispatchingTimedOut [public]
-* TODO
-
-## ActivityRecord.java, keyDispatchingTimedOut [public]
-* TODO
    ```
-. ActivityRecord的内部类static class Token extends IApplicationToken.Stub， 
+. TODO
+. InputMonitor, notifyANR->ActivityManagerNative.getDefault().inputDispatchingTimedOut(
+                        windowState.mSession.mPid, aboveSystem);
+   ```
+## ActivityRecord.java, keyDispatchingTimedOut [public]
+   ```
+1. InputMonitor, notifyANR->appWindowToken.appToken.keyDispatchingTimedOut();
+2. ActivityRecord的内部类static class Token extends IApplicationToken.Stub， 
      keyDispatchingTimedOut->activity.keyDispatchingTimedOut();
+3. NOTE, 难怪有这样一个comment, // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
    ```
