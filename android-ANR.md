@@ -23,7 +23,7 @@ services/java/com/android/server/am/BroadcastQueue.java
 161:            mService.appNotResponding(mApp, null, null, false, mAnnotation);
 
    ```
-* http://stackoverflow.com/questions/17613709/application-not-responding-aosp
+* http://stackoverflow.com/questions/17613709/application-not-responding-aosp   
    ```
 // Default input dispatching timeout if there is no focused application or paused window
 // from which to determine an appropriate dispatching timeout.
