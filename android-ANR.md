@@ -23,14 +23,25 @@ services/java/com/android/server/am/BroadcastQueue.java
 161:            mService.appNotResponding(mApp, null, null, false, mAnnotation);
 
    ```
+
 * http://stackoverflow.com/questions/17613709/application-not-responding-aosp   
    ```
 // Default input dispatching timeout if there is no focused application or paused window
 // from which to determine an appropriate dispatching timeout.
 const nsecs_t DEFAULT_INPUT_DISPATCHING_TIMEOUT = 5000 * 1000000LL; // 5 sec
    ```
+
 * http://blog.csdn.net/itachi85/article/details/6918761   
    ```
     // How long we wait until we timeout on key dispatching.
     static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
+   ```
+
+* http://blog.csdn.net/ameyume/article/details/7038265
+   ```
+// How long we allow a receiver to run before giving up on it.  
+static final int BROADCAST_TIMEOUT = 10*1000; 
+
+// How long we wait until we timeout on key dispatching.  
+static final int KEY_DISPATCHING_TIMEOUT = 5*1000; 
    ```
