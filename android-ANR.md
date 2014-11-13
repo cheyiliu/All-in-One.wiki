@@ -1,3 +1,6 @@
+# 本问内容
+* 由一个问题，引起对ANR相关code的学习。 对ANR形成一个全面的认识。
+
 # 问题
 * 由于xx问题想改平台ANR的时间实验， 但在哪里改呢？ 于是吭哧吭哧走起。。。
 
@@ -61,7 +64,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 
 # 初步分析-2 (基于初步分析-1中的结论)
-### ActiveServices.java, serviceTimeout [包级可见]
+## ActiveServices.java, serviceTimeout [包级可见]
    ```
 1. 在执行service生命周期相关函数时调用并发送延迟消息， bumpServiceExecutingLocked
       ->mAm.mHandler.sendMessageAtTime(msg, now+SERVICE_TIMEOUT);
@@ -74,7 +77,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
    ```  
 
-### BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
+## BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
 * see http://blog.csdn.net/hehui1860/article/details/30727537 or http://blog.csdn.net/luoshengyang/article/details/6744448
    ```
 . 开始处理广播 scheduleBroadcastsLocked->processNextBroadcast//BROADCAST_INTENT_MSG
@@ -90,6 +93,12 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
      //从comment看应该是个special case
    ```
 
-### ActivityManagerService.java, inputDispatchingTimedOut [public]
+## ActivityManagerService.java, inputDispatchingTimedOut [public]
+* TODO
 
-### ActivityRecord.java, keyDispatchingTimedOut [public]
+## ActivityRecord.java, keyDispatchingTimedOut [public]
+* TODO
+   ```
+. ActivityRecord的内部类static class Token extends IApplicationToken.Stub， 
+     keyDispatchingTimedOut->activity.keyDispatchingTimedOut();
+   ```
