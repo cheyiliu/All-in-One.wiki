@@ -64,17 +64,29 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 ### ActiveServices.java, serviceTimeout [包级可见]
    ```
 1. 在执行service生命周期相关函数时调用并发送延迟消息， bumpServiceExecutingLocked
-   ->mAm.mHandler.sendMessageAtTime(msg, now+SERVICE_TIMEOUT);
+      ->mAm.mHandler.sendMessageAtTime(msg, now+SERVICE_TIMEOUT);
 2. service相关函数调用结束调用并remove消息， serviceDoneExecutingLocked
-   ->mAm.mHandler.removeMessages(ActivityManagerService.SERVICE_TIMEOUT_MSG, r.app);
+      ->mAm.mHandler.removeMessages(ActivityManagerService.SERVICE_TIMEOUT_MSG, r.app);
 3. 若调用timeout了，则ActivityManagerService收到消息并调用ActiveServices的serviceTimeout，
-   最终调到appNotResponding
+      最终调到appNotResponding
 4. bumpServiceExecutingLocked，serviceDoneExecutingLocked粗粗看了下，
-   应该是和生命函数开始结束相关的，留作TODO吧
+      应该是和生命函数开始结束相关的，留作TODO吧
 
    ```  
 
 ### BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
+* see http://blog.csdn.net/hehui1860/article/details/30727537 or http://blog.csdn.net/luoshengyang/article/details/6744448
+   ```
+. 开始处理广播 scheduleBroadcastsLocked->processNextBroadcast//BROADCAST_INTENT_MSG
+. 设置timeout processNextBroadcast->setBroadcastTimeoutLocked->mHandler.sendMessageAtTime(msg, timeoutTime);
+     ->broadcastTimeoutLocked(true);
+. 取消timeout processNextBroadcast->cancelBroadcastTimeoutLocked->mHandler.removeMessages(BROADCAST_TIMEOUT_MSG, this);
+. timeout broadcastTimeoutLocked->mHandler.post(new AppNotResponding(app, anrMessage));
+     //AppNotResponding会掉用mService.appNotResponding(mApp, null, null, false, mAnnotation);
+
+. processNextBroadcast->broadcastTimeoutLocked(false);// forcibly finish this broadcast, 
+     if now > r.dispatchTime + (2*mTimeoutPeriod*numReceivers), 从comment看应该是个special case
+   ```
 
 ### ActivityManagerService.java, inputDispatchingTimedOut [public]
 
