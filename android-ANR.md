@@ -1,3 +1,6 @@
+### 问题
+* 由于xx问题想改平台ANR的时间实验， 但在哪里改呢？ 于是吭哧吭哧走起。。。
+
 ### 先找google得到some clue
 * appNotResponding
    ```
@@ -46,9 +49,9 @@ static final int BROADCAST_TIMEOUT = 10*1000;
 static final int KEY_DISPATCHING_TIMEOUT = 5*1000; 
    ```
 
-* http://blog.csdn.net/duzc309/article/details/9363465
+* ANR分析和实例  http://blog.csdn.net/duzc309/article/details/9363465
 
-### 初步分析 (基于android-4.3.1-r2的代码)
+### 初步分析-1 (基于android-4.3.1-r2的代码)
 1. appNotResponding of ActivityManagerService， 这个函数调用时代表ANR已经发生，这个函数主要作了：输出Log，dump trace，发消息给主线程弹ANR对话框。
 1. appNotResponding的可见性是包级的，那谁调用的他？ 查找结果如下：
    * ActiveServices.java, serviceTimeout [包级可见]
@@ -57,4 +60,4 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    * ActivityRecord.java, keyDispatchingTimedOut [public]
 
 
-### 初步分析
+### 初步分析-2
