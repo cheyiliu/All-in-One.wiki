@@ -1,6 +1,6 @@
 ### some clue
 * frameworks/base$ gedit services/java/com/android/server/am/ActivityManagerService.java,     final void appNotResponding() {}
-```
+   ```
 housy@housy-desktop:~/android-4.3.1-r2/frameworks/base$ ack appNotResponding
 core/java/android/app/IActivityController.aidl
 60:    int appNotResponding(String processName, int pid, String processStats);
@@ -22,5 +22,5 @@ services/java/com/android/server/am/ActiveServices.java
 services/java/com/android/server/am/BroadcastQueue.java
 161:            mService.appNotResponding(mApp, null, null, false, mAnnotation);
 
-```
+   ```
 * http://stackoverflow.com/questions/17613709/application-not-responding-aosp
