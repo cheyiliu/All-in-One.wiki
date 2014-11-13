@@ -1,7 +1,7 @@
-### 问题
+# 问题
 * 由于xx问题想改平台ANR的时间实验， 但在哪里改呢？ 于是吭哧吭哧走起。。。
 
-### 先找google得到some clue
+# 先找google得到some clue
 * appNotResponding
    ```
 housy@housy-desktop:~/android-4.3.1-r2/frameworks/base$ ack appNotResponding
@@ -51,7 +51,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 * ANR分析和实例  http://blog.csdn.net/duzc309/article/details/9363465
 
-### 初步分析-1 (基于android-4.3.1-r2的代码)
+# 初步分析-1 (基于android-4.3.1-r2的代码)
 1. appNotResponding of ActivityManagerService， 这个函数调用时代表ANR已经发生，这个函数主要作了：输出Log，dump trace，发消息给主线程弹ANR对话框。
 1. appNotResponding的可见性是包级的，那谁调用的他？ 查找结果如下：
    * ActiveServices.java, serviceTimeout [包级可见]
@@ -60,4 +60,20 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    * ActivityRecord.java, keyDispatchingTimedOut [public]
 
 
-### 初步分析-2
+# 初步分析-2 (基于初步分析-1中的结论)
+### ActiveServices.java, serviceTimeout [包级可见]
+   ```
+1. 在执行service生命周期相关函数时调用并发送延迟消息， bumpServiceExecutingLocked->mAm.mHandler.sendMessageAtTime(msg, now+SERVICE_TIMEOUT);
+2. service相关函数调用结束调用并remove消息， serviceDoneExecutingLocked->mAm.mHandler.removeMessages(ActivityManagerService.SERVICE_TIMEOUT_MSG, r.app);
+3. 若调用timeout了，则ActivityManagerService收到消息并调用ActiveServices的serviceTimeout，
+   最终调到appNotResponding
+4. bumpServiceExecutingLocked，serviceDoneExecutingLocked粗粗看了下，
+   应该是和生命函数开始结束相关的，留着TODO吧
+
+   ```  
+
+### BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
+
+### ActivityManagerService.java, inputDispatchingTimedOut [public]
+
+### ActivityRecord.java, keyDispatchingTimedOut [public]
