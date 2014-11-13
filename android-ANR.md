@@ -1,5 +1,5 @@
 ### some clue
-* frameworks/base$ gedit services/java/com/android/server/am/ActivityManagerService.java,     final void appNotResponding() {}
+* appNotResponding
    ```
 housy@housy-desktop:~/android-4.3.1-r2/frameworks/base$ ack appNotResponding
 core/java/android/app/IActivityController.aidl
