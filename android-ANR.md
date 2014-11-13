@@ -63,8 +63,10 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 # 初步分析-2 (基于初步分析-1中的结论)
 ### ActiveServices.java, serviceTimeout [包级可见]
    ```
-1. 在执行service生命周期相关函数时调用并发送延迟消息， bumpServiceExecutingLocked->mAm.mHandler.sendMessageAtTime(msg, now+SERVICE_TIMEOUT);
-2. service相关函数调用结束调用并remove消息， serviceDoneExecutingLocked->mAm.mHandler.removeMessages(ActivityManagerService.SERVICE_TIMEOUT_MSG, r.app);
+1. 在执行service生命周期相关函数时调用并发送延迟消息， bumpServiceExecutingLocked
+   ->mAm.mHandler.sendMessageAtTime(msg, now+SERVICE_TIMEOUT);
+2. service相关函数调用结束调用并remove消息， serviceDoneExecutingLocked
+   ->mAm.mHandler.removeMessages(ActivityManagerService.SERVICE_TIMEOUT_MSG, r.app);
 3. 若调用timeout了，则ActivityManagerService收到消息并调用ActiveServices的serviceTimeout，
    最终调到appNotResponding
 4. bumpServiceExecutingLocked，serviceDoneExecutingLocked粗粗看了下，
