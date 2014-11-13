@@ -1,3 +1,26 @@
 ### some clue
 * frameworks/base$ gedit services/java/com/android/server/am/ActivityManagerService.java,     final void appNotResponding() {}
+```
+housy@housy-desktop:~/android-4.3.1-r2/frameworks/base$ ack appNotResponding
+core/java/android/app/IActivityController.aidl
+60:    int appNotResponding(String processName, int pid, String processStats);
+
+cmds/am/src/com/android/commands/am/Am.java
+961:        public int appNotResponding(String processName, int pid, String processStats)
+
+services/java/com/android/server/am/ActivityRecord.java
+888:            service.appNotResponding(anrApp, r, this, false, "keyDispatchingTimedOut");
+
+services/java/com/android/server/am/ActivityManagerService.java
+3251:    final void appNotResponding(ProcessRecord app, ActivityRecord activity,
+3359:                int res = mController.appNotResponding(app.processName, app.pid, info.toString());
+7388:            appNotResponding(proc, null, null, aboveSystem, "keyDispatchingTimedOut");
+
+services/java/com/android/server/am/ActiveServices.java
+1856:            mAm.appNotResponding(proc, null, null, false, anrMessage);
+
+services/java/com/android/server/am/BroadcastQueue.java
+161:            mService.appNotResponding(mApp, null, null, false, mAnnotation);
+
+```
 * http://stackoverflow.com/questions/17613709/application-not-responding-aosp
