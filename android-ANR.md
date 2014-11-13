@@ -29,3 +29,4 @@ services/java/com/android/server/am/BroadcastQueue.java
 // from which to determine an appropriate dispatching timeout.
 const nsecs_t DEFAULT_INPUT_DISPATCHING_TIMEOUT = 5000 * 1000000LL; // 5 sec
    ```
+* http://blog.csdn.net/itachi85/article/details/6918761
