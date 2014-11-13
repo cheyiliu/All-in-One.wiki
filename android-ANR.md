@@ -52,7 +52,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 1. appNotResponding of ActivityManagerService， 这个函数调用时代表ANR已经发生，这个函数主要作了：输出Log，dump trace，发消息给主线程弹ANR对话框。
 1. appNotResponding的可见性是包级的，那谁调用的他？ 查找结果如下：
    * ActiveServices.java, serviceTimeout
-   * BroadcastQueue.java, broadcastTimeoutLocked， 并最终在其内部类 private final class AppNotResponding， run方法中调用
+   * BroadcastQueue.java, broadcastTimeoutLocked
    * ActivityManagerService.java, inputDispatchingTimedOut
    * ActivityRecord.java, keyDispatchingTimedOut
 
