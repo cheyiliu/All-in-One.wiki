@@ -24,3 +24,8 @@ services/java/com/android/server/am/BroadcastQueue.java
 
    ```
 * http://stackoverflow.com/questions/17613709/application-not-responding-aosp
+   ```
+// Default input dispatching timeout if there is no focused application or paused window
+// from which to determine an appropriate dispatching timeout.
+const nsecs_t DEFAULT_INPUT_DISPATCHING_TIMEOUT = 5000 * 1000000LL; // 5 sec
+   ```
