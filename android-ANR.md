@@ -51,7 +51,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 * ANR分析和实例  http://blog.csdn.net/duzc309/article/details/9363465
 
-# 初步分析-1 (基于android-4.3.1-r2的代码)
+# 初步分析-1 (基于android-4.3.1-r2)
 1. appNotResponding of ActivityManagerService， 这个函数调用时代表ANR已经发生，这个函数主要作了：输出Log，dump trace，发消息给主线程弹ANR对话框。
 1. appNotResponding的可见性是包级的，那谁调用的他？ 查找结果如下：
    * ActiveServices.java, serviceTimeout [包级可见]
@@ -70,7 +70,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 3. 若调用timeout了，则ActivityManagerService收到消息并调用ActiveServices的serviceTimeout，
    最终调到appNotResponding
 4. bumpServiceExecutingLocked，serviceDoneExecutingLocked粗粗看了下，
-   应该是和生命函数开始结束相关的，留着TODO吧
+   应该是和生命函数开始结束相关的，留作TODO吧
 
    ```  
 
