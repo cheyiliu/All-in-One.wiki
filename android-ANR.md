@@ -80,15 +80,15 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 ## BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
 * see http://blog.csdn.net/hehui1860/article/details/30727537 or http://blog.csdn.net/luoshengyang/article/details/6744448
    ```
-. 开始处理广播 scheduleBroadcastsLocked->processNextBroadcast//BROADCAST_INTENT_MSG
-. 设置timeout processNextBroadcast->setBroadcastTimeoutLocked
+1. 开始处理广播 scheduleBroadcastsLocked->processNextBroadcast//BROADCAST_INTENT_MSG
+2. 设置timeout processNextBroadcast->setBroadcastTimeoutLocked
      ->mHandler.sendMessageAtTime(msg, timeoutTime);
      ->broadcastTimeoutLocked(true);
-. 取消timeout processNextBroadcast->cancelBroadcastTimeoutLocked->mHandler.removeMessages(BROADCAST_TIMEOUT_MSG, this);
-. timeout broadcastTimeoutLocked->mHandler.post(new AppNotResponding(app, anrMessage));
+3. 取消timeout processNextBroadcast->cancelBroadcastTimeoutLocked->mHandler.removeMessages(BROADCAST_TIMEOUT_MSG, this);
+4. timeout broadcastTimeoutLocked->mHandler.post(new AppNotResponding(app, anrMessage));
      //AppNotResponding会掉用mService.appNotResponding(mApp, null, null, false, mAnnotation);
 
-. processNextBroadcast->broadcastTimeoutLocked(false);// forcibly finish this broadcast, 
+5. processNextBroadcast->broadcastTimeoutLocked(false);// forcibly finish this broadcast, 
      //if now > r.dispatchTime + (2*mTimeoutPeriod*numReceivers), 
      //从comment看应该是个special case
    ```
