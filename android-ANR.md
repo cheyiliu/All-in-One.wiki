@@ -97,7 +97,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    ```
 . TODO
 . InputMonitor, notifyANR->ActivityManagerNative.getDefault().inputDispatchingTimedOut(
-                        windowState.mSession.mPid, aboveSystem);
+                        windowState.mSession.mPid, aboveSystem); // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
    ```
 ## ActivityRecord.java, keyDispatchingTimedOut [public]
    ```
