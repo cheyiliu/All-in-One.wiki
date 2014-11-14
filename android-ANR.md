@@ -95,16 +95,28 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 ## ActivityManagerService.java, inputDispatchingTimedOut [public]
    ```
-. InputDispatcher.cpp, handleTargetsNotReadyLocked->onANRLocked// if currentTime >= mInputTargetWaitTimeoutTime
-. InputDispatcher.cpp, onANRLocked->doNotifyANRLockedInterruptible
-. InputDispatcher.cpp, doNotifyANRLockedInterruptible->nsecs_t newTimeout = mPolicy->notifyANR
+1. InputDispatcher.cpp, handleTargetsNotReadyLocked中mInputTargetWaitTimeoutTime的取值详见代码
+            nsecs_t timeout;
+            if (windowHandle != NULL) {
+                timeout = windowHandle->getDispatchingTimeout(DEFAULT_INPUT_DISPATCHING_TIMEOUT);
+            } else if (applicationHandle != NULL) {
+                timeout = applicationHandle->getDispatchingTimeout(
+                        DEFAULT_INPUT_DISPATCHING_TIMEOUT);
+            } else {
+                timeout = DEFAULT_INPUT_DISPATCHING_TIMEOUT;
+            }
+          
+            mInputTargetWaitTimeoutTime = currentTime + timeout;
+2. InputDispatcher.cpp, handleTargetsNotReadyLocked->onANRLocked// if currentTime >= mInputTargetWaitTimeoutTime
+3. InputDispatcher.cpp, onANRLocked->doNotifyANRLockedInterruptible
+4. InputDispatcher.cpp, doNotifyANRLockedInterruptible->nsecs_t newTimeout = mPolicy->notifyANR
      //mPolicy->notifyANR就是com_android_server_input_InputManagerService.cpp, notifyANR
-. com_android_server_input_InputManagerService.cpp, notifyANR-> env->CallLongMethod(mServiceObj,
+5. com_android_server_input_InputManagerService.cpp, notifyANR-> env->CallLongMethod(mServiceObj,
                 gServiceClassInfo.notifyANR, inputApplicationHandleObj, inputWindowHandleObj);
                 //本步骤完成从native callback to java layer
-. InputManagerService.java, notifyANR->mWindowManagerCallbacks.notifyANR(inputApplicationHandle, inputWindowHandle);
+6. InputManagerService.java, notifyANR->mWindowManagerCallbacks.notifyANR(inputApplicationHandle, inputWindowHandle);
      //InputManagerService.java, notifyANR是一个native callback
-. InputMonitor, notifyANR->ActivityManagerNative.getDefault().inputDispatchingTimedOut(
+7. InputMonitor, notifyANR->ActivityManagerNative.getDefault().inputDispatchingTimedOut(
                         windowState.mSession.mPid, aboveSystem); // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
    ```
 ## ActivityRecord.java, keyDispatchingTimedOut [public]
