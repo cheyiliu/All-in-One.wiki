@@ -78,7 +78,6 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    ```  
 
 ## BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
-* see http://blog.csdn.net/hehui1860/article/details/30727537 or http://blog.csdn.net/luoshengyang/article/details/6744448
    ```
 1. 开始处理广播 scheduleBroadcastsLocked->processNextBroadcast//BROADCAST_INTENT_MSG
 2. 设置timeout processNextBroadcast->setBroadcastTimeoutLocked
@@ -92,6 +91,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
      //if now > r.dispatchTime + (2*mTimeoutPeriod*numReceivers), 
      //从comment看应该是个special case
    ```
+* for more info, see http://blog.csdn.net/hehui1860/article/details/30727537 or http://blog.csdn.net/luoshengyang/article/details/6744448
 
 ## ActivityManagerService.java, inputDispatchingTimedOut [public]
    ```
