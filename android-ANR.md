@@ -95,7 +95,15 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 ## ActivityManagerService.java, inputDispatchingTimedOut [public]
    ```
-. TODO
+. InputDispatcher.cpp, handleTargetsNotReadyLocked->onANRLocked// if currentTime >= mInputTargetWaitTimeoutTime
+. InputDispatcher.cpp, onANRLocked->doNotifyANRLockedInterruptible
+. InputDispatcher.cpp, doNotifyANRLockedInterruptible->nsecs_t newTimeout = mPolicy->notifyANR
+     //mPolicy->notifyANR就是com_android_server_input_InputManagerService.cpp, notifyANR
+. com_android_server_input_InputManagerService.cpp, notifyANR-> env->CallLongMethod(mServiceObj,
+                gServiceClassInfo.notifyANR, inputApplicationHandleObj, inputWindowHandleObj);
+                //本步骤完成从native callback to java layer
+. InputManagerService.java, notifyANR->mWindowManagerCallbacks.notifyANR(inputApplicationHandle, inputWindowHandle);
+     //InputManagerService.java, notifyANR是一个native callback
 . InputMonitor, notifyANR->ActivityManagerNative.getDefault().inputDispatchingTimedOut(
                         windowState.mSession.mPid, aboveSystem); // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
    ```
@@ -104,5 +112,6 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 1. InputMonitor, notifyANR->appWindowToken.appToken.keyDispatchingTimedOut();
 2. ActivityRecord的内部类static class Token extends IApplicationToken.Stub， 
      keyDispatchingTimedOut->activity.keyDispatchingTimedOut();
-3. NOTE, 难怪有这样一个comment, // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
+3. NOTE 1, 难怪有这样一个comment, // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
+   NOTE 2, 步骤1之前的流程同上一节 ActivityManagerService.java, inputDispatchingTimedOut [public]
    ```
