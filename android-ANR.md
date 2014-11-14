@@ -107,6 +107,8 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
             }
           
             mInputTargetWaitTimeoutTime = currentTime + timeout;
+     
+            上面涉及的getDispatchingTimeout函数见本文最后。
 2. InputDispatcher.cpp, handleTargetsNotReadyLocked->onANRLocked// if currentTime >= mInputTargetWaitTimeoutTime
 3. InputDispatcher.cpp, onANRLocked->doNotifyANRLockedInterruptible
 4. InputDispatcher.cpp, doNotifyANRLockedInterruptible->nsecs_t newTimeout = mPolicy->notifyANR
@@ -127,3 +129,143 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 3. NOTE 1, 难怪有这样一个comment, // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
    NOTE 2, 步骤1之前的流程同上一节 ActivityManagerService.java, inputDispatchingTimedOut [public]
    ```
+
+
+# getDispatchingTimeout
+```
+ 
+getDispatchingTimeout
+	xref: /frameworks/base/services/input/InputApplication.h 
+	    inline nsecs_t getDispatchingTimeout(nsecs_t defaultValue) const {
+	54        return mInfo ? mInfo->dispatchingTimeout : defaultValue;
+	55    }
+
+	 xref: /frameworks/base/services/input/InputWindow.h 
+	175    inline nsecs_t getDispatchingTimeout(nsecs_t defaultValue) const {
+	176        return mInfo ? mInfo->dispatchingTimeout : defaultValue;
+	177    }
+	178
+
+
+前两者归结为一个关键字1
+	dispatchingTimeout
+		H A D	com_android_server_input_InputApplicationHandle.cpp	75 mInfo->dispatchingTimeout = env->GetLongField(obj, gInputApplicationHandleClassInfo.dispatchingTimeoutNanos);
+				int register_android_server_InputApplicationHandle(JNIEnv* env) {
+				138    int res = jniRegisterNativeMethods(env, "com/android/server/input/InputApplicationHandle",
+				139            gInputApplicationHandleMethods, NELEM(gInputApplicationHandleMethods));
+				140    LOG_FATAL_IF(res < 0, "Unable to register native methods.");
+				141
+				142    jclass clazz;
+				143    FIND_CLASS(clazz, "com/android/server/input/InputApplicationHandle");
+				144
+				145    GET_FIELD_ID(gInputApplicationHandleClassInfo.ptr, clazz,
+				146            "ptr", "I");
+				147
+				148    GET_FIELD_ID(gInputApplicationHandleClassInfo.name, clazz,
+				149            "name", "Ljava/lang/String;");
+				150
+				151    GET_FIELD_ID(gInputApplicationHandleClassInfo.dispatchingTimeoutNanos,
+				152            clazz,
+				153            "dispatchingTimeoutNanos", "J");
+				154
+				155    return 0;
+				156}
+
+						
+						InputApplicationHandle.java, dispatchingTimeoutNanos
+
+
+
+		H A D	com_android_server_input_InputWindowHandle.cpp	114 mInfo->dispatchingTimeout = env->GetLongField(obj,
+				int register_android_server_InputWindowHandle(JNIEnv* env) {
+				224    int res = jniRegisterNativeMethods(env, "com/android/server/input/InputWindowHandle",
+				225            gInputWindowHandleMethods, NELEM(gInputWindowHandleMethods));
+				226    LOG_FATAL_IF(res < 0, "Unable to register native methods.");
+				227
+				228    jclass clazz;
+				229    FIND_CLASS(clazz, "com/android/server/input/InputWindowHandle");
+				230
+				231    GET_FIELD_ID(gInputWindowHandleClassInfo.ptr, clazz,
+				232            "ptr", "I");
+				233
+				234    GET_FIELD_ID(gInputWindowHandleClassInfo.inputApplicationHandle,
+				235            clazz,
+				236            "inputApplicationHandle", "Lcom/android/server/input/InputApplicationHandle;");
+				237
+				238    GET_FIELD_ID(gInputWindowHandleClassInfo.inputChannel, clazz,
+				239            "inputChannel", "Landroid/view/InputChannel;");
+				240
+				241    GET_FIELD_ID(gInputWindowHandleClassInfo.name, clazz,
+				242            "name", "Ljava/lang/String;");
+				243
+				244    GET_FIELD_ID(gInputWindowHandleClassInfo.layoutParamsFlags, clazz,
+				245            "layoutParamsFlags", "I");
+				246
+				247    GET_FIELD_ID(gInputWindowHandleClassInfo.layoutParamsType, clazz,
+				248            "layoutParamsType", "I");
+				249
+				250    GET_FIELD_ID(gInputWindowHandleClassInfo.dispatchingTimeoutNanos, clazz,
+				251            "dispatchingTimeoutNanos", "J");
+
+
+						InputWindowHandle.java dispatchingTimeoutNanos
+
+
+
+
+前两者归结为一个关键字2
+	dispatchingTimeoutNanos
+		H A D	FakeWindowImpl.java	57 mApplicationHandle.dispatchingTimeoutNanos = WindowManagerService.DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS;
+		67 mWindowHandle.dispatchingTimeoutNanos = WindowManagerService.DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS;
+		H A D	DragState.java	109 mDragApplicationHandle.dispatchingTimeoutNanos = WindowManagerService.DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS
+		119 mDragWindowHandle.dispatchingTimeoutNanos = WindowManagerService.DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS;
+
+			WindowManagerService.java 
+				    // Default input dispatching timeout in nanoseconds.
+				    static final long DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS = 5000 * 1000000L;	
+				
+				!!! [this is DONE] !!!
+
+
+		H A D	InputMonitor.java	170 inputWindowHandle.dispatchingTimeoutNanos = child.getInputDispatchingTimeoutNanos();
+			H A D	WindowState.java	685 public long getInputDispatchingTimeoutNanos() { method in class:WindowState 
+				    public long getInputDispatchingTimeoutNanos() {
+					return mAppToken != null
+						? mAppToken.inputDispatchingTimeoutNanos
+						: WindowManagerService.DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS;
+				    }
+				!!! [this is DONE] !!!
+
+
+		403 handle.dispatchingTimeoutNanos = newApp.inputDispatchingTimeoutNanos;
+			H A D	WindowManagerService.java	3332 long inputDispatchingTimeoutNanos;
+			3334 inputDispatchingTimeoutNanos = token.getKeyDispatchingTimeout() * 1000000L;
+			3337 inputDispatchingTimeoutNanos = DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS;
+			3347 atoken.inputDispatchingTimeoutNanos = inputDispatchingTimeoutNanos;
+
+				WindowManagerService.java 
+					    // Default input dispatching timeout in nanoseconds.
+					    static final long DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS = 5000 * 1000000L;
+					!!! [this is DONE] !!!
+				
+
+				getKeyDispatchingTimeout					
+					H A D	ActivityRecord.java	301 @Override public long getKeyDispatchingTimeout() throws RemoteException { method in class:ActivityRecord.Token
+					304 return activity.getKeyDispatchingTimeout();
+					880 public long getKeyDispatchingTimeout() { method in class:ActivityRecord 
+						    /** Returns the key dispatching timeout for this application token. */
+						    public long getKeyDispatchingTimeout() {
+							synchronized(service) {
+							    ActivityRecord r = getWaitingHistoryRecordLocked();
+							    if (r != null && r.app != null
+								    && (r.app.instrumentationClass != null || r.app.usingWrapper)) {
+								return ActivityManagerService.INSTRUMENTATION_KEY_DISPATCHING_TIMEOUT;
+							    }
+
+							    return ActivityManagerService.KEY_DISPATCHING_TIMEOUT;
+							}
+						    }
+						!!! [this is DONE] !!!
+
+
+```
