@@ -68,7 +68,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 
 # 初步分析-2 (基于初步分析-1中的结论)
-## ActiveServices.java, serviceTimeout [包级可见]
+### ActiveServices.java, serviceTimeout [包级可见]
    ```
 1. 在执行service生命周期相关函数时调用并发送延迟消息， bumpServiceExecutingLocked
       ->mAm.mHandler.sendMessageAtTime(msg, now+SERVICE_TIMEOUT);
@@ -83,7 +83,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 
 
-## BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
+### BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
    ```
 1. 开始处理广播 scheduleBroadcastsLocked->processNextBroadcast//BROADCAST_INTENT_MSG
 2. 设置timeout processNextBroadcast->setBroadcastTimeoutLocked
@@ -99,7 +99,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    ```
 * for more info, see http://blog.csdn.net/hehui1860/article/details/30727537 or http://blog.csdn.net/luoshengyang/article/details/6744448
 
-## ActivityManagerService.java, inputDispatchingTimedOut [public]
+### ActivityManagerService.java, inputDispatchingTimedOut [public]
    ```
 1. InputDispatcher.cpp, handleTargetsNotReadyLocked中mInputTargetWaitTimeoutTime的取值详见代码
             nsecs_t timeout;
@@ -127,7 +127,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 7. InputMonitor, notifyANR->ActivityManagerNative.getDefault().inputDispatchingTimedOut(
                         windowState.mSession.mPid, aboveSystem); // TODO: Unify this code with ActivityRecord.keyDispatchingTimedOut().
    ```
-## ActivityRecord.java, keyDispatchingTimedOut [public]
+### ActivityRecord.java, keyDispatchingTimedOut [public]
    ```
 1. InputMonitor, notifyANR->appWindowToken.appToken.keyDispatchingTimedOut();
 2. ActivityRecord的内部类static class Token extends IApplicationToken.Stub， 
@@ -138,6 +138,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 
 # 到此学到了什么
+* 检测timeout可以在action前发送一个延迟消息，action按时处理完后则remove该消息，否则延迟的消息被收到视为timeout
 * appNotResponding of ActivityManagerService 是处理ANR弹框的地方
 * ANR有三种， service，broadcast 和 input dispatch
 * service ANR发生在相关的生命周期函数中，timeout值在ActiveServices.java 
@@ -166,7 +167,7 @@ used in   http://androidxref.com/4.3_r2.1/xref/frameworks/base/services/java/com
 257    static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 259    // How long we wait until we timeout on key dispatching during instrumentation.
-260    static final int INSTRUMENTATION_KEY_DISPATCHING_TIMEOUT = 60*1000; //这个是小黑 一看就不想 有木有
+260    static final int INSTRUMENTATION_KEY_DISPATCHING_TIMEOUT = 60*1000; //这个是小黑 一看就不像 有木有
 
 2. WindowManagerService.java 
   // Default input dispatching timeout in nanoseconds.
