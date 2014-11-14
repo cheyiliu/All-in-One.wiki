@@ -54,6 +54,9 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
 
 * ANR分析和实例  http://blog.csdn.net/duzc309/article/details/9363465
 
+
+
+
 # 初步分析-1 (基于android-4.3.1-r2)
 1. appNotResponding of ActivityManagerService， 这个函数调用时代表ANR已经发生，这个函数主要作了：输出Log，dump trace，发消息给主线程弹ANR对话框。
 1. appNotResponding的可见性是包级的，那谁调用的他？ 查找结果如下：
@@ -61,6 +64,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    * BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
    * ActivityManagerService.java, inputDispatchingTimedOut [public]
    * ActivityRecord.java, keyDispatchingTimedOut [public]
+
 
 
 # 初步分析-2 (基于初步分析-1中的结论)
@@ -76,6 +80,8 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
       应该是和生命函数开始结束相关的，留作TODO吧
 
    ```  
+
+
 
 ## BroadcastQueue.java, broadcastTimeoutLocked [包级可见]
    ```
@@ -108,7 +114,7 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
           
             mInputTargetWaitTimeoutTime = currentTime + timeout;
      
-            上面涉及的getDispatchingTimeout函数见本文最后。
+            上面涉及的getDispatchingTimeout函数见本文最后 附录1 getDispatchingTimeout。
 2. InputDispatcher.cpp, handleTargetsNotReadyLocked->onANRLocked// if currentTime >= mInputTargetWaitTimeoutTime
 3. InputDispatcher.cpp, onANRLocked->doNotifyANRLockedInterruptible
 4. InputDispatcher.cpp, doNotifyANRLockedInterruptible->nsecs_t newTimeout = mPolicy->notifyANR
@@ -131,7 +137,50 @@ static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
    ```
 
 
-# getDispatchingTimeout
+# 到此学到了什么
+* appNotResponding of ActivityManagerService 是处理ANR弹框的地方
+* ANR有三种， service，broadcast 和 input dispatch
+* service ANR发生在相关的生命周期函数中，timeout值在ActiveServices.java 
+  ```
+// How long we wait for a service to finish executing.   
+static final int SERVICE_TIMEOUT = 20*1000;
+  ```
+* broadcast timeout的值在 ActivityManagerService.java
+  ```
+// How long we allow a receiver to run before giving up on it
+static final int BROADCAST_FG_TIMEOUT = 10*1000;   
+static final int BROADCAST_BG_TIMEOUT = 60*1000;   
+used in   http://androidxref.com/4.3_r2.1/xref/frameworks/base/services/java/com/android/server/am/ActivityManagerService.java#1634   
+1634        mFgBroadcastQueue = new BroadcastQueue(this, "foreground", BROADCAST_FG_TIMEOUT);   
+1635        mBgBroadcastQueue = new BroadcastQueue(this, "background", BROADCAST_BG_TIMEOUT);   
+  ```
+* keyDispatchingTimedOut 的可能的取值范围是[附录1 可以进一步验证]
+  ```
+0. InputDispatcher.cpp
+65// Default input dispatching timeout if there is no focused application or paused window
+66// from which to determine an appropriate dispatching timeout.
+67const nsecs_t DEFAULT_INPUT_DISPATCHING_TIMEOUT = 5000 * 1000000LL; // 5 sec
+
+1. ActivityManagerService.java  
+256    // How long we wait until we timeout on key dispatching.
+257    static final int KEY_DISPATCHING_TIMEOUT = 5*1000;
+
+259    // How long we wait until we timeout on key dispatching during instrumentation.
+260    static final int INSTRUMENTATION_KEY_DISPATCHING_TIMEOUT = 60*1000; //这个是小黑 一看就不想 有木有
+
+2. WindowManagerService.java 
+  // Default input dispatching timeout in nanoseconds.
+  static final long DEFAULT_INPUT_DISPATCHING_TIMEOUT_NANOS = 5000 * 1000000L;
+  ```
+
+
+
+# 扩展阅读
+* input manager, activity mangager, window manager，找度娘和谷歌+http://androidxref.com
+
+
+
+# 附录1 getDispatchingTimeout
 ```
  
 getDispatchingTimeout
