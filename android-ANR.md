@@ -178,7 +178,7 @@ used in   http://androidxref.com/4.3_r2.1/xref/frameworks/base/services/java/com
 
 # 扩展
 * 如何分析ANR问题
-* input manager, activity mangager, window manager，找度娘和谷歌+http://androidxref.com，android发展到现在相信有很多人在分析
+* input manager, activity mangager, window manager，找度娘和谷歌+http://androidxref.com   ，android发展到现在相信有很多人在分析
 * 互联网时代要快速学习，也要分享
 
 
