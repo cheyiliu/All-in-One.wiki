@@ -6,3 +6,5 @@
 * http://akaedu.github.io/book/
 
 * 如何学好C语言 http://coolshell.cn/articles/4102.html
+
+### 学习http://akaedu.github.io/book/ 记录
