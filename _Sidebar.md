@@ -62,8 +62,9 @@
 
 
   * **算法**
-     * [[KMP]]
-
+     * 模式匹配
+        * [[KMP]]
+        * [[Brute-Force]]
 
   * **db**
      * [[db backup & restore]]
