@@ -58,4 +58,8 @@ int main(void)
 
 * gcc -g, gdb 单步调试 http://akaedu.github.io/book/ch10s01.html
 
-* 排序算法
+* 算法 算法的时间复杂度分析 http://akaedu.github.io/book/ch11s03.html
+   * 几种常见的时间复杂度函数按数量级从小到大的顺序依次是：Θ(lgn)，Θ(sqrt(n))，Θ(n)，Θ(nlgn)，Θ(n2)，Θ(n3)，Θ(2n)，Θ(n!)。
+
+* 
+
