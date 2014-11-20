@@ -72,10 +72,9 @@
         * [[KMP]]
         * [[Brute-Force]]
 
-  * **db**
-     * [[db backup & restore]]
-     * [[db SQLite full-text searches FTS3 and FTS4]]
-     * [[db-upgrade-in-android]]
+ 
+  * **多媒体**
+     * [[ffmpeg]]
 
 
   * **网络**
@@ -96,8 +95,10 @@
        * [[snmp]] 
 
 
-  * **多媒体**
-     * [[ffmpeg]]
+ * **db**
+     * [[db backup & restore]]
+     * [[db SQLite full-text searches FTS3 and FTS4]]
+     * [[db-upgrade-in-android]]
 
 
   * **OpenGL ES**
