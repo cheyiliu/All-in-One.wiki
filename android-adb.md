@@ -21,8 +21,11 @@
 ## 过滤tag test 并查找关键字， 且显示关键字行的前后几行
 `adb logcat -s test | grep -i "EXCEPTION" -B 5 -A 15`
 
+## 过滤所有警告及以上log
+`adb logcat *:W`
 
-#命令行启动activity and service
+
+# 命令行启动activity and service
 adb shell am startservice --user 0 com.ccdt.clingupnp.dmr/com.ccdt.clingupnp.dmr.service.dlnashare.UPnPService
 
 adb shell am start --user 0 com.ccdt.clingupnp.dmr/com.ccdt.clingupnp.dmr.service.dlnashare.UPnPActivity
