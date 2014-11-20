@@ -1,4 +1,4 @@
-### ref 
+# ref 
 * http://www.gnu.org/software/libc/manual/
 * http://blog.csdn.net/feixiaoxing/article/details/7271937
    * see [code](https://github.com/cheyiliu/test4c)
@@ -6,7 +6,8 @@
 
 * 如何学好C语言 http://coolshell.cn/articles/4102.html
 
-### 学习http://akaedu.github.io/book/ 记录
+# 学习http://akaedu.github.io/book/ 记录
+### 部分 I. C语言入门
 * 编写程序可以说就是这样一个过程：把复杂的任务分解成子任务，把子任务再分解成更简单的任务，层层分解，直到最后简单得可以用以上指令来完成。
 
 * 程序由语句或指令组成，计算机只能执行低级语言中的指令（汇编语言的指令要先转成机器码才能执行），高级语言要执行就必须先翻译成低级语言，翻译的方法有两种－－编译和解释，虽然有这样的不便，但高级语言有一个好处是平台无关性。什么是平台？一种平台，就是一种体系结构，就是一种指令集，就是一种机器语言，这些都可看作是一一对应的，上文并没有用“一一对应”这个词，但读者应该能推理出这个结论，而高级语言和它们不是一一对应的，因此高级语言是平台无关的，概念之间像这样的数量对应关系尤其重要。
@@ -61,5 +62,6 @@ int main(void)
 * 算法 算法的时间复杂度分析 http://akaedu.github.io/book/ch11s03.html
    * 几种常见的时间复杂度函数按数量级从小到大的顺序依次是：Θ(lgn)，Θ(sqrt(n))，Θ(n)，Θ(nlgn)，Θ(n2)，Θ(n3)，Θ(2n)，Θ(n!)。
 
-* 
+* 数据结构， 队列 栈 环形队列
 
+### 部分 II. C语言本质
