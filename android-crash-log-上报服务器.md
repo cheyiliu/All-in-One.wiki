@@ -1,3 +1,65 @@
+
+# 概述
+该系统可收集android设备错误日志信息和主动响应远程命令抓取log。没有root权限的设备只能收集apk自身的log，有root权限的设备可以收集系统范围的log。
+工作方式分设备主动周期性上报和远程服务器触发上报。前者适合于Crash和ANR类信息，设备直接向服务器地址上传即可，
+后者适合正常log，需要服务器通过NAT穿越技术(STUN)触发设备发送。
+
+
+# 原理
+## 日志从哪里来
+1.java层错误日志捕获：java本身提供了接口Thread.setDefaultUncaughtExceptionHandler，apk或android系统可利用该接口实现错误日志存储。
+2.native层错误日志捕获：android在这种情况下会保存系统日志到/data/tombstones。
+3.其他系统日志：/data/system/dropbox  /data/anr
+
+## 如何动态抓log
+android自身提供了logcat工具，在java代码中也能调用来抓取log。有root权限能抓系统范围内的log。没root权限则只能抓取自身进程相关log。
+
+## 如何从外网访问内网的机顶盒
+stun协议，实现ANT穿透
+
+## 如何上传
+demo中利用了ftp来实现上传
+
+
+# 总体流程
+1 stb 向stun server发起bind请求；
+2 stun server回复，stb得到映射的nat出口地址ip
+3 stb 将sn + ip 发送到业务服务器，存储
+4 控制服务器从业务服务器取的sn对应的映射ip
+5 控制服务器send cmd到机顶盒
+6 机顶盒响应
+备注：
+1 2 3需要循环进行，保持穿透畅通
+3 存储时要考虑stb是否有心跳
+
+
+# 机顶盒端的接口
+需要在/system/build.prop要包含：
+ro.sn=sn123456
+
+ro.remotelog.ipsaver.ip=110.1.56.50
+ro.remotelog.ipsaver.port=56677
+
+ro.remotelog.stunsrv.ip=218.205.58.251
+ro.remotelog.stunsrv.port=37026
+
+(ftp相关ip,port,username,pwd)
+
+TODO (手机端实现目前没深入考虑，后期会综合统一)
+
+# 注意事项
+1.网络环境有线，wifi均可。移动网络2g/3g/4g未验证。
+2.日志来源中提到的一些系统目录默认是没有访问权限的。
+3.java层错误日志捕获目前的默认实现是输出到log，有必要的话要重实现将其输出到文件。
+
+
+
+# 开源项目
+ACRA wrapped the Thread.setDefaultUncaughtExceptionHandler
+
+
+# -----华丽分割线--以下为过程点滴记录---
+
 # 明确下需求，crash log上报的范围
 * app side
   * java, status: ok
@@ -93,3 +155,7 @@ OR without stun??
 * [[snmp]]
 * [[tr069]]
 * 在内网环境中遇到过udp socket通信大概率不成功(50%, linux pc 和android机顶盒通讯时，而同样的代码linux pc和pc之间通讯确正常)， 原因是stb的mac地址冲突导致的。
+
+
+
+
