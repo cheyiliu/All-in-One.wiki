@@ -34,7 +34,8 @@ adb shell am start -n com.pplive.androidtv/com.pplive.androidtv.FirstActivity
 # Save log to file
 see https://github.com/cheyiliu/Catlog
 
-# Usage: logcat
+#  附录
+### Usage: logcat
 ```
 Usage: logcat [options] [filterspecs]
 options include:
@@ -78,7 +79,7 @@ or defaults to "brief"
 
 ```
 
-# adb usage
+### adb usage
 ```
 ndroid Debug Bridge version 1.0.31
 
@@ -192,7 +193,7 @@ environmental variables:
 
 ```
 
-# am
+### am
 ```
 root@android:/ # am 
 usage: am [subcommand] [options]
