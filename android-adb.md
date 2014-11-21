@@ -25,25 +25,7 @@
 `adb logcat *:W`
 
 ### 过滤指定package进程的log
-执行`adb shell ps |grep your.package`   
-输出`u0_a46    22954 1157  484320 25496 ffffffff 40067ee4 S your.package`   
-执行`adb logcat -v process -v time |grep -E "22954"`   
-(TODO, 受https://github.com/JakeWharton/pidcat 启发， 写一个shell脚本自动化完成上述步骤， 对shell不熟悉，先记下自己的思路，再查资料)
-   ```
-#过滤指定package进程的log
-
-#1.执行，需要参数化your.package
-adb shell ps |grep your.package
-
-#输出
-#u0_a46 22954 1157 484320 25496 ffffffff 40067ee4 S your.package
-
-#2.解析出pid 22954
-
-#3.执行，需要参数化22954
-adb logcat -v process -v time |grep -E "22954"
-
-   ```
+* see https://github.com/cheyiliu/logpkg
 
 # 命令行启动activity and service
 adb shell am startservice --user 0 com.ccdt.clingupnp.dmr/com.ccdt.clingupnp.dmr.service.dlnashare.UPnPService
