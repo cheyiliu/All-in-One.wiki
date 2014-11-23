@@ -75,6 +75,7 @@ ACRA wrapped the Thread.setDefaultUncaughtExceptionHandler
 * [data/system/dropbox | DropBoxManagerService](http://androidxref.com/4.4.4_r1/search?q=data%2Fsystem%2Fdropbox&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
 * [data/anr | dalvik.vm.stack-trace-file](http://androidxref.com/4.4.4_r1/search?q=dalvik.vm.stack-trace-file&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
 * TODO any other ways?
+   * http://xiaocong.github.io/blog/2012/11/21/to-introduce-android-dropboxmanager-service/
 
 # ref
 * [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
@@ -155,7 +156,6 @@ OR without stun??
 * [[snmp]]
 * [[tr069]]
 * 在内网环境中遇到过udp socket通信大概率不成功(50%, linux pc 和android机顶盒通讯时，而同样的代码linux pc和pc之间通讯确正常)， 原因是stb的mac地址冲突导致的。
-
 
 
 
