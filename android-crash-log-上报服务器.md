@@ -73,9 +73,10 @@ ACRA wrapped the Thread.setDefaultUncaughtExceptionHandler
 * [Thread.setDefaultUncaughtExceptionHandler | RuntimeInit](http://androidxref.com/4.4.4_r1/xref/frameworks/base/core/java/com/android/internal/os/RuntimeInit.java)
 * [data/tombstones | debuggerd](http://androidxref.com/4.4.4_r1/xref/system/core/debuggerd/debuggerd.c#319)
 * [data/system/dropbox | DropBoxManagerService](http://androidxref.com/4.4.4_r1/search?q=data%2Fsystem%2Fdropbox&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
+   * http://xiaocong.github.io/blog/2012/11/21/to-introduce-android-dropboxmanager-service/
 * [data/anr | dalvik.vm.stack-trace-file](http://androidxref.com/4.4.4_r1/search?q=dalvik.vm.stack-trace-file&defs=&refs=&path=&hist=&project=abi&project=art&project=bionic&project=bootable&project=build&project=cts&project=dalvik&project=developers&project=development&project=device&project=docs&project=external&project=frameworks&project=hardware&project=libcore&project=libnativehelper&project=ndk&project=packages&project=pdk&project=prebuilts&project=sdk&project=system&project=tools)
 * TODO any other ways?
-   * http://xiaocong.github.io/blog/2012/11/21/to-introduce-android-dropboxmanager-service/
+
 
 # ref
 * [ACRA](https://github.com/ACRA/acra) wrapped the Thread.setDefaultUncaughtExceptionHandler
