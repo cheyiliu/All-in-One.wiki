@@ -20,7 +20,7 @@
      * [[linux-常用命令]] 
 
 
-  * **android/java**
+  * **android java**
      * [[java-Annotations]]
      * [[java break label]]
      * [[java jar]] 
