@@ -74,5 +74,6 @@ int main(void)
 3÷2=1...12
 1÷2=0...13
    ```
-
+* Side Effect与Sequence Point
+   * see https://github.com/cheyiliu/All-in-One/wiki/Side-Effect-&-Sequence-Point
 ### 部分 III. Linux系统编程
