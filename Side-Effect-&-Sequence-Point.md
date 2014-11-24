@@ -69,6 +69,7 @@ int a3 = ++a;
 int a4 = ++a;
 a = a1+a2+a3+a4;
       ```
+* 编译时，gcc -Wsequence-point 或者gcc -Wall
 
 # ref
 * Side_effect, http://en.wikipedia.org/wiki/Side_effect_%28computer_science%29
