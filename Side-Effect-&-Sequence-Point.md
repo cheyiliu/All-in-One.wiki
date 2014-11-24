@@ -30,6 +30,8 @@ called sequence points, all side effects of previous evaluations shall be
 计算表达式也会引起副作用。执行序列中某些特定的点被称为序列点。在序列点上，该点之前所有运   
 算的副作用都应该结束，并且后继运算的副作用还没发生。
    ```
+
+* 在同一个序列点中，如果对某个变量或对象做了多次修改，那么这多次修改产生side effect的执行顺序是不能保证的
    ```
 
     Sequence points also come into play when the same variable is modified more than   
@@ -44,10 +46,12 @@ undefined behavior.
 这段话的含义是，在同一个序列点中，如果对某个变量或对象做了多次修改，那么这多次修改   
 产生side effect的执行顺序是不能保证的，那么i = i++这个语句就不能保证是i++这条语句先把   
 值写入到内存中，还是i =这条赋值语句先把值写入到内存中。
+   ```
+
 * 问题原因：标准规定，在两个序列点之间，一个对象所保存的值最多只能被修改一次。但是   
 我们清楚可以看到，上面这个例子中，变量的值在两个序列点之间被修改了多次。这显然是错误的！   
-这段代码在不同的编译器上编译可能会导致变量的值有所不同。
-   ```
+这段代码在不同的编译器上编译可能会导致变量的值有所不同。or simply say the behavior is undefined.
+
 
 # best practice
 * 在两个Sequence Point之间，同一个变量的值只允许被改变一次。
@@ -55,7 +59,9 @@ undefined behavior.
 * 如果在两个Sequence Point之间既要读一个变量的值又要改它的值，只有在读写顺序确定的情况下才可以这么写。
 
 # ref
+* Side_effect, http://en.wikipedia.org/wiki/Side_effect_%28computer_science%29
+* Sequence_point, http://en.wikipedia.org/wiki/Sequence_point
 * http://akaedu.github.io/book/ch16s03.html
 * http://www.oserror.com/language/317.html
-* http://blog.csdn.net/bnufq/article/details/8953465
 * http://www.cnblogs.com/dong008259/archive/2011/12/14/2288068.html
+* http://blog.csdn.net/bnufq/article/details/8953465
