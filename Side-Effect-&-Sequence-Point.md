@@ -57,6 +57,7 @@ undefined behavior.
 * 在两个Sequence Point之间，同一个变量的值只允许被改变一次。
    * 仅有这一条原则还不够，例如a[i++] = i;的变量i只改变了一次，但结果仍是Undefined，因为等号左边改i的值，等号右边读i的值，到底是先改还是先读？这个读写顺序是不确定的。但为什么i = i + 1;就没有歧义呢？虽然也是等号左边改i的值，等号右边读i的值，但你不读出i的值就没法计算i + 1，那拿什么去改i的值呢？所以这个读写顺序是确定的。
 * 如果在两个Sequence Point之间既要读一个变量的值又要改它的值，只有在读写顺序确定的情况下才可以这么写。
+* Adding more sequence points is sometimes necessary to make an expression defined and to ensure a single valid order of evaluation.
 
 # ref
 * Side_effect, http://en.wikipedia.org/wiki/Side_effect_%28computer_science%29
