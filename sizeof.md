@@ -15,6 +15,10 @@
 
 struct Test2 { int i ; double d ; };
 
+# other note
+* 带虚函数的类，有一个指针指向虚函数表
+* 数组传递给函数作为参数，弱化为指针
+* 结构体位域，以一个大B为单位，不超过一个大B，不够分配时从下一个大B分配
 
 # test 
 * https://github.com/cheyiliu/test4c/blob/master/sizeof
