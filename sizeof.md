@@ -23,4 +23,4 @@ struct Test2 { int i ; double d ; };
 # ref
 * http://blog.csdn.net/zhongkeli/article/details/7002371
 * http://blog.sina.com.cn/s/blog_74a271040100u15p.html
-
+* http://www.cnblogs.com/bigrabbit/archive/2012/09/20/2695543.html
