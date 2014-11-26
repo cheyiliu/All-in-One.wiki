@@ -7,6 +7,7 @@
      * [[linux下的c语言开发]]
      * [[Side Effect & Sequence Point]]
      * [[automake cmake]]
+     * [[sizeof]]
      * [[linux api ioctl]]
      * [[linux cmd apt-get]]
      * [[linux-mmap]]
