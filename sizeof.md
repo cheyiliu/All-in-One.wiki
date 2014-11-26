@@ -17,7 +17,7 @@ struct Test2 { int i ; double d ; };
 
 
 # test 
-* https://github.com/cheyiliu/test4c/blob/master/sizeof/main.cpp
+* https://github.com/cheyiliu/test4c/blob/master/sizeof
 
 
 # ref
