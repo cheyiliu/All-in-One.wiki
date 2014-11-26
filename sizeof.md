@@ -18,7 +18,22 @@ struct Test2 { int i ; double d ; };
 # other note
 * 带虚函数的类，有一个指针指向虚函数表
 * 数组传递给函数作为参数，弱化为指针
-* 结构体位域
+* 结构体位域，不能超过对应类型的总位数，分配对齐以大B为单位，不够分配时从下一个大B开始
+   ```
+struct s4 {
+	int i :30;
+	int j :30;
+	int a :2;//刚好能继续分配
+	double b;
+};//64位机，sizeof(s4) = 16 (B)
+
+struct s4 {
+	int i :30;
+	int j :31;//不够分配，从下一个B开始分
+	int a :2;//不够分配，从下一个B开始分
+	double b;
+};//64位机，sizeof(s4) = 24 (B)
+   ```
 
 # test 
 * https://github.com/cheyiliu/test4c/blob/master/sizeof
