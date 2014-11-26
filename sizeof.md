@@ -33,7 +33,10 @@ struct s4 {
 	int a :2;//不够分配，从下一个B开始分
 	double b;
 };//64位机，sizeof(s4) = 24 (B)
-   ```
+   ```   
+* 与strlen()比较
+   * strlen()计算字符数组的字符数，以"\0"为结束判断，不计算为'\0'的数组元素。
+   * 而sizeof计算数据（包括数组、变量、类型、结构体等）所占内存空间，用字节数表示。
 
 # test 
 * https://github.com/cheyiliu/test4c/blob/master/sizeof
@@ -43,3 +46,4 @@ struct s4 {
 * http://blog.csdn.net/zhongkeli/article/details/7002371
 * http://blog.sina.com.cn/s/blog_74a271040100u15p.html
 * http://www.cnblogs.com/bigrabbit/archive/2012/09/20/2695543.html
+* http://www.cnblogs.com/chengxin1982/archive/2009/01/13/1374575.html
