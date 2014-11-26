@@ -77,5 +77,68 @@ int main(void)
 * Side Effect与Sequence Point
    * see https://github.com/cheyiliu/All-in-One/wiki/Side-Effect-&-Sequence-Point
 
+* 段错误我们已经遇到过很多次了，它是这样产生的：
+
+    用户程序要访问的一个VA，经MMU检查无权访问。
+
+    MMU产生一个异常，CPU从用户模式切换到特权模式，跳转到内核代码中执行异常服务程序。
+
+    内核把这个异常解释为段错误，把引发异常的进程终止掉。
+
+
+* 第 18 章 x86汇编程序基础
+
+   `as hello.s -o hello.o` `ld hello.o -o hello`
+
+* ELF, readelf
+
+    ELF文件格式是一个开放标准，各种UNIX系统的可执行文件都采用ELF格式，它有三种不同的类型：
+
+    可重定位的目标文件（Relocatable，或者Object File）
+
+    可执行文件（Executable）
+
+    共享库（Shared Object，或者Shared Library）
+
+* 反汇编 $ gcc main.c -g $ objdump -dS a.out。  gcc -S main.c，这样只生成汇编代码main.s
+  
+* gcc main.c -o main命令编译一个程序，其实也可以分三步做，第一步生成汇编代码，第二步生成目标文件，第三步生成可执行文件
+   $ gcc -S main.c   
+   $ gcc -c main.s   
+   $ gcc main.o   
+
+* 我们只关心符号表，如果只看符号表，可以用readelf命令的-s选项，也可以用nm命令$ nm /usr/lib/crt1.o 
+
+* 用gcc的-v选项可以了解详细的编译过程 $ gcc -v main.c -o main
+
+* 按照惯例，退出状态为0表示程序执行成功，退出状态非0表示出错。
+
+* 标识符的链接属性
+   ```
+标识符的链接属性（Linkage）有三种：
+
+    外部链接（External Linkage），如果最终的可执行文件由多个程序文件链接而成，一个标识符在任意程序文件中即使声明多次也都代表同一个变量或函数，则这个标识符具有External Linkage。具有External Linkage的标识符编译后在符号表中是GLOBAL的符号。例如上例中main函数外面的a和c，main和printf也算。
+
+    内部链接（Internal Linkage），如果一个标识符在某个程序文件中即使声明多次也都代表同一个变量或函数，则这个标识符具有Internal Linkage。例如上例中main函数外面的b。如果有另一个foo.c程序和main.c链接在一起，在foo.c中也声明一个static int b;，则那个b和这个b不代表同一个变量。具有Internal Linkage的标识符编译后在符号表中是LOCAL的符号，但main函数里面那个a不能算Internal Linkage的，因为即使在同一个程序文件中，在不同的函数中声明多次，也不代表同一个变量。
+
+    无链接（No Linkage）。除以上情况之外的标识符都属于No Linkage的，例如函数的局部变量，以及不表示变量和函数的其它标识符。
+   ```   
+
+* 存储类修饰符
+   ```
+存储类修饰符（Storage Class Specifier）有以下几种关键字，可以修饰变量或函数声明：
+
+    static，用它修饰的变量的存储空间是静态分配的，用它修饰的文件作用域的变量或函数具有Internal Linkage。
+
+    auto，用它修饰的变量在函数调用时自动在栈上分配存储空间，函数返回时自动释放，例如上例中main函数里的b其实就是用auto修饰的，只不过auto可以省略不写，auto不能修饰文件作用域的变量。
+
+    register，编译器对于用register修饰的变量会尽可能分配一个专门的寄存器来存储，但如果实在分配不开寄存器，编译器就把它当auto变量处理了，register不能修饰文件作用域的变量。现在一般编译器的优化都做得很好了，它自己会想办法有效地利用CPU的寄存器，所以现在register关键字也用得比较少了。
+
+    extern，上面讲过，链接属性是根据一个标识符多次声明时是不是代表同一个变量或函数来分类的，extern关键字就用于多次声明同一个标识符，下一章再详细介绍它的用法。
+
+    typedef，在第 2.4 节 “sizeof运算符与typedef类型声明”讲过这个关键字，它并不是用来修饰变量的，而是定义一个类型名。在那一节也讲过，看typedef声明怎么看呢，首先去掉typedef把它看成变量声明，看这个变量是什么类型的，那么typedef就定义了一个什么类型，也就是说，typedef在语法结构中出现的位置和前面几个关键字一样，也是修饰变量声明的，所以从语法（而不是语义）的角度把它和前面几个关键字归类到一起。
+   ```   
+
+
 
 ### 部分 III. Linux系统编程
