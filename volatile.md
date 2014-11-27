@@ -44,6 +44,11 @@ public class CheesyCounter {
    ```
 
 
+# summary
+* for c/c++, There appear to be three classes of volatile use that are actually portable. Though such uses appear relatively rare, they would be slowed down on some platforms if we adopted stronger semantics. See Existing portable uses for more info http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2016.html
+* for java, Volatile variables are a simpler -- but weaker -- form of synchronization than locking, which in some cases offers better performance or scalability than intrinsic locking. If you follow the conditions for using volatile safely -- that the variable is truly independent of both other variables and its own prior values -- you can sometimes simplify code by using volatile instead of synchronized. However, code using volatile is often more fragile than code using locking. 
+
+
 # ref
 * the key for c/c++, http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2016.html
 * the key for java, https://www.ibm.com/developerworks/java/library/j-jtp06197/
