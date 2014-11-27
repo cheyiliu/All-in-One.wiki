@@ -1,5 +1,6 @@
 # libevent c http://libevent.org/
 ## res
+* http://coolshell.cn/articles/2474.html
 * http://www.felix021.com/blog/read.php?2068
 * http://www.wangafu.net/~nickm/libevent-book/ 
 
