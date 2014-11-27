@@ -16,6 +16,15 @@ So volatile alone is not strong enough to implement a counter, a mutex,
 or any class that has invariants that relate multiple variables (such as "start <=end"). 
    ```
 
+* Conditions for correct use of volatile
+   ```
+You can use volatile variables instead of locks only under a restricted set of circumstances. 
+Both of the following criteria must be met for volatile variables to provide the desired thread-safety:
+
+    Writes to the variable do not depend on its current value.
+    The variable does not participate in invariants with other variables.
+   ```
+
 * sample from ref: the key for java
    ```
 Listing 6. Combining volatile and synchronized to form a "cheap read-write lock"
