@@ -22,6 +22,7 @@
 
 
   * **android java**
+     * [[android official res]]
      * [[java-Annotations]]
      * [[java break label]]
      * [[java jar]] 
@@ -32,7 +33,6 @@
      * [[FTP upload]]
      * [[android.jar]]
      * [[android-权限分析]]
-     * [android official training](http://developer.android.com/training/index.html)
      * [[android-ANR]]
      * [[android-aapt]]
      * [[android-adb]]
