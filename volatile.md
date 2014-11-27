@@ -4,7 +4,19 @@
 
 
 # volatile in java
-* 
+* Volatile variables
+   ```
+Volatile variables share the visibility features of synchronized, 
+but none of the atomicity features. 
+This means that threads will automatically see the most up-to-date value for volatile variables. 
+They can be used to provide thread safety, 
+but only in a very restricted set of cases: those that do not 
+impose constraints between multiple variables 
+or between a variable's current value and its future values. 
+So volatile alone is not strong enough to implement a counter, a mutex, 
+or any class that has invariants that relate multiple variables (such as "start <=end"). 
+   ```
+
 * sample from ref: the key for java
    ```
 Listing 6. Combining volatile and synchronized to form a "cheap read-write lock"
