@@ -36,6 +36,7 @@ git commit –amend –author=<user-email>
 # ref
 * http://git-scm.com/book/zh/
 * http://git-scm.com/docs
+* http://www.txthinking.com/slides/
 
 ```
 http://zengrong.net/post/1746.htm
