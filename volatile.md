@@ -36,6 +36,7 @@ public class CheesyCounter {
 
 
 # ref
+* the key for c/c++, http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2016.html
 * the key for java, https://www.ibm.com/developerworks/java/library/j-jtp06197/
 * http://zh.wikipedia.org/zh-cn/Volatile%E5%8F%98%E9%87%8F
 * http://akaedu.github.io/book/ch19s06.html
