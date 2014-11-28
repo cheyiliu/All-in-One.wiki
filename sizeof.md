@@ -18,6 +18,30 @@ struct Test2 { int i ; double d ; };
 # other note
 * 带虚函数的类，有一个指针指向虚函数表
    * 上一句“有一个指针指向虚函数表”是不对的。 应该是  v-table指针的个数=有v-table指针的父类个数， [还是不正确，得看是多重继承还是单继承， 参考后面的链接]。 空类的sizeof = 1, 静态成员变量的size不算在类的sizeof上。 see, http://blog.csdn.net/haoel/article/details/1948051 , http://blog.csdn.net/pathuang68/article/details/4101999 系列。
+   ```
+//TODO, do more verify
+d和bn，n取[1，N]的定义如下：
+class d: public b1, b2, , , bN
+
+求sum_vptr(d)的过程如下：
+d的v-ptr数量sum_vptr(d)等于：
+	如果，N = 0
+		如果d没virtual函数，sum_vptr(d) = 0;
+		如果d有virtual函数，sum_vptr(d) = 1;
+	如果，N > 0
+		x = sum_vptr(b1) + sum_vptr(b2) + ... + sum_vptr(bN);
+		如果 x = 0
+			如果d没virtual函数，sum_vptr(d) = 0;
+			如果d有virtual函数，sum_vptr(d) = 1;
+		如果 x > 0
+			sum_vptr(d) = x;
+		
+
+sum_vptr(bn)(n取[1,N]，的算法同上
+
+
+
+   ```
 * 数组传递给函数作为参数，弱化为指针
 * 结构体位域，不能超过对应类型的总位数，分配对齐以大B为单位，不够分配时从下一个大B开始
    ```
