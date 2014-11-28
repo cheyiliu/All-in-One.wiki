@@ -49,6 +49,6 @@ struct s4 {
 * http://www.cnblogs.com/bigrabbit/archive/2012/09/20/2695543.html
 * http://www.cnblogs.com/chengxin1982/archive/2009/01/13/1374575.html
 
-# 对象内存布局
+# 对象内存布局ref
 * http://blog.csdn.net/pathuang68/article/details/4101999
 * http://blog.csdn.net/bluedog/article/details/4711169
