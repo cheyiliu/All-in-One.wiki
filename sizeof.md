@@ -43,8 +43,12 @@ struct s4 {
 * https://github.com/cheyiliu/test4c/blob/master/sizeof
 
 
-# ref
+# 结构体对齐ref
 * http://blog.csdn.net/zhongkeli/article/details/7002371
 * http://blog.sina.com.cn/s/blog_74a271040100u15p.html
 * http://www.cnblogs.com/bigrabbit/archive/2012/09/20/2695543.html
 * http://www.cnblogs.com/chengxin1982/archive/2009/01/13/1374575.html
+
+# 对象内存布局
+* http://blog.csdn.net/pathuang68/article/details/4101999
+* http://blog.csdn.net/bluedog/article/details/4711169
