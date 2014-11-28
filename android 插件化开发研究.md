@@ -86,6 +86,7 @@ plugin.getDrawable("icon", info.activityInfo.packageName);
 * apkplug的博客 http://blog.csdn.net/o1587790525?viewmode=contents
 
 # open source 
+* https://github.com/umeng/apf
 * https://github.com/cheyiliu/dynamic-load-apk
 * https://github.com/cheyiliu/android-plugin
 * https://github.com/cheyiliu/CJFrameForAndroid
