@@ -81,7 +81,7 @@ service.add(a, b);
 
 
 # 绕过签名验证，让apf跑起来
-* see TODO
+* see https://github.com/cheyiliu/dynamic-load-demo2
 
 
 # 结论
