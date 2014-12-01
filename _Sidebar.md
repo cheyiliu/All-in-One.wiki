@@ -5,6 +5,7 @@
      * [[c/cpp open source]]
      * [[c语言和设计模式]]
      * [[linux下的c语言开发]]
+     * [[c++对象内存布局]]
      * [[Side Effect & Sequence Point]]
      * [[automake cmake]]
      * [[sizeof]]
