@@ -5,6 +5,7 @@
  * [[linux下的c语言开发]] [start on 2014.11.01]
  * [[c语言和设计模式]] [start on 2014.11.01]
  * http://www.gnu.org/software/libc/manual/ [start on 2014.11.07]
+ * c++
 
 ## android java
 * API http://docs.oracle.com/javase/8/docs/api/
