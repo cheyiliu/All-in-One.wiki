@@ -76,8 +76,16 @@ service.add(a, b);
 ```
 
 ### apf-framework.jar， 核心都在这里了
-* 从宿主工程调用的api开始分析
-* registerPlugin
-```
+* 从宿主工程调用的api开始分析，文字不好描述了，上图
+![PluginManager API](https://github.com/cheyiliu/All-in-One/blob/master/res/umeng-apf.jpg)
 
-```
+
+# 绕过签名验证，让apf跑起来
+* see TODO
+
+
+# 结论
+* 还是反射+DexClassLoader
+
+# 相关链接
+* [[android-插件化开发研究]]
