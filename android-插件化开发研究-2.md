@@ -69,7 +69,15 @@ public class ExampleApfServiceImpl implements
 ```
 PluginManager.registerPlugin("com.example.plugin1");
 PluginManager.loadPlugins(getApplicationContext());
-ExampleApfService service = (ExampleApfService) PluginManager.newInstance("com.example.plugin1.ExampleApfServiceImpl");
+ExampleApfService service = (ExampleApfService) PluginManager
+      .newInstance("com.example.plugin1.ExampleApfServiceImpl");
 
 service.add(a, b);
+```
+
+### apf-framework.jar， 核心都在这里了
+* 从宿主工程调用的api开始分析
+* registerPlugin
+```
+
 ```
