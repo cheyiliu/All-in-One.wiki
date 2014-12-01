@@ -140,5 +140,46 @@ int main(void)
    ```   
 
 
+* 多目标文件的链接 
+   ```
+$ gcc main.c stack.c -o main
+OR
+$ gcc -c main.c
+$ gcc -c stack.c
+$ gcc main.o stack.o -o main
+   ```
+
+* static关键字声明具有Internal Linkage的函数也是出于这个目的, 封装。
+
+* gcc -I, 对于用角括号包含的头文件，gcc首先查找-I选项指定的目录，然后查找系统的头文件目录（通常是/usr/include，在我的系统上还包括/usr/lib/gcc/i486-linux-gnu/4.3.2/include）；而对于用引号包含的头文件，gcc首先查找包含头文件的.c文件所在的目录，然后查找-I选项指定的目录，然后查找系统的头文件目录。
+
+* 重复包含头文件有以下问题：
+   ```
+    一是使预处理的速度变慢了，要处理很多本来不需要处理的头文件。
+
+    二是如果有foo.h包含bar.h，bar.h又包含foo.h的情况，预处理器就陷入死循环了（其实编译器都会规定一个包含层数的上限）。
+
+    三是头文件里有些代码不允许重复出现，虽然变量和函数允许多次声明（只要不是多次定义就行），但头文件里有些代码是不允许多次出现的，比如typedef类型定义和结构体Tag定义等，在一个程序文件中只允许出现一次。
+
+还有一个问题，既然要#include头文件，那我不如直接在main.c中#include "stack.c"得了。这样把stack.c和main.c合并为同一个程序文件，相当于又回到最初的例 12.1 “用堆栈实现倒序打印”了。当然这样也能编译通过，但是在一个规模较大的项目中不能这么做，假如又有一个foo.c也要使用stack.c这个模块怎么办呢？如果在foo.c里面也#include "stack.c"，就相当于push、pop、is_empty这三个函数在main.c和foo.c中都有定义，那么main.c和foo.c就不能链接在一起了。
+   ```
+
+* static lib, $ gcc -c stack/stack.c stack/push.c stack/pop.c stack/is_empty.c, ar rs libstack.a stack.o push.o pop.o is_empty.o 选项r表示将后面的文件列表添加到文件包，如果文件包不存在就创建它，如果文件包中已有同名文件就替换成新的。s是专用于生成静态库的，表示为静态库创建索引，这个索引被链接器使用。然后我们把libstack.a和main.c编译链接在一起：$ gcc main.c -L. -lstack -Istack -o main   -L选项告诉编译器去哪里找需要的库文件，-L.表示在当前目录找。-lstack告诉编译器要链接libstack库，-I选项告诉编译器去哪里找头文件。注意，即使库文件就在当前目录，编译器默认也不会去找的，所以-L.选项不能少。编译器默认会找的目录可以用-print-search-dirs选项查看。 编译器会在这些搜索路径以及-L选项指定的路径中查找用-l选项指定的库，比如-lstack，编译器会首先找有没有共享库libstack.so，如果有就链接它，如果没有就找有没有静态库libstack.a，如果有就链接它。所以编译器是优先考虑共享库的，如果希望编译器只链接静态库，可以指定-static选项。
+
+
+* 共享库 $ gcc -shared -fPIC -o libtest.so test.c,  gcc main.c -L. -lstack -o main (gcc hello.c -o  hello ./libtest.so)
+* ldd ldd命令查看可执行文件依赖于哪些共享库
+* 共享库路径的搜索顺序：
+   ```
+    首先在环境变量LD_LIBRARY_PATH所记录的路径中查找。
+
+    然后从缓存文件/etc/ld.so.cache中查找。这个缓存文件由ldconfig命令读取配置文件/etc/ld.so.conf之后生成，稍后详细解释。
+
+    如果上述步骤都找不到，则到默认的系统路径中查找，先是/usr/lib然后是/lib。
+
+   ```
+
+* 按照共享库的命名惯例，每个共享库有三个文件名：real name、soname和linker name。
+
 
 ### 部分 III. Linux系统编程
