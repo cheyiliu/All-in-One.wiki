@@ -51,6 +51,7 @@
 * http://developer.android.com/guide/topics/media/camera.html 
 * camera This class was deprecated in API level 21. http://developer.android.com/reference/android/hardware/Camera.html
 * camera2 Added in API level 21 http://developer.android.com/reference/android/hardware/camera2/package-summary.html
+* demo use exist app to take photo or video developer.android.com/shareables/training/PhotoIntentActivity.zip
 * demo mediaRecorder 
    * http://www.cnblogs.com/plokmju/p/android_mediarecorder.html
    * http://androidcookbook.com/Recipe.seam;jsessionid=40151FCD26222877E151C3EEFB406EED?recipeId=1375&recipeFrom=ViewTOC
