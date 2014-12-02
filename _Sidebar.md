@@ -25,6 +25,7 @@
 
   * **android java**
      * [[一键root原理]]
+     * [[camera]]
      * [[android official res]]
      * [[java-Annotations]]
      * [[java break label]]
