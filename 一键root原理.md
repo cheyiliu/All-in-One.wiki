@@ -5,7 +5,7 @@
    * live root,其原理是利用系统的漏洞提权，在*inux系统里，有了root权限，就可以对整个系统为所欲为了。 普通程序想获得root权限，不是那么容易的，需要漏洞。
 
 # live root原理
-* 利用漏洞让shell获取root权限
+* 利用漏洞暂时获取root权限
 * 使/system/bin/ 目录可写，并拷贝su到/system/bin/
 * 将授权管理的标准Android软件包(Superuser.apk)复制到手机并安装
 
