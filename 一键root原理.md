@@ -9,7 +9,7 @@
 * 使/system/bin/ 目录可写，并拷贝su到/system/bin/
 * 将授权管理的标准Android软件包(Superuser.apk)复制到手机并安装
 
-# z4root破解过程
+# z4root root过程
 * 未验证，TODO
 ```
 下面以SuperOneClick为例介绍这个过程。
@@ -73,11 +73,61 @@ su如果只放在/data/local/tmp目录下，是没有权限运行的。
 所以需要把su放在/system/bin目录下。以供以后的手机应用程序使用。
 ```
 
+
+# SparkyRoot root过程
+* 未验证
+```
+以下是其操作过程：
+adb remount
+adb push su /system/bin/su
+adb shell chown 0.0 /system/bin/su
+adb shell chmod 06755 /system/bin/su
+adb push busybox /system/bin/busybox
+adb shell chown 0.0 /system/bin/busybox
+adb shell chmod 0755 /system/bin/busybox
+adb push Superuser.apk /system/app/Superuser.apk
+adb shell chown 0.0 /system/app/Superuser.apk
+adb shell chmod 0644 /system/app/Superuser.apk
+adb push RootExplorer.apk /system/app/RootExplorer.apk
+adb shell chown 0.0 /system/app/RootExplorer.apk
+adb shell chmod 0644 /system/app/RootExplorer.apk
+adb shell rm /data/local.prop
+adb shell rm /data/local/tmp
+adb shell mv /data/local/tmp.bak /data/local/tmp
+adb reboot
+```
+
+# android su 源码
+* /android-4.3.1-r2/system/extras/su/su.c
+
+# root过的手机， app以root权限运行命令
+* 类似linux 上sudo + 命令
+   ```
+	Process process = Runtime.getRuntime().exec("su");
+
+			PrintStream outputStream = null;
+			try {
+				outputStream = new PrintStream(new BufferedOutputStream(
+						process.getOutputStream(), 8192));
+				outputStream.println(TextUtils.join(" ", args));//args some other command
+				outputStream.flush();
+			} finally {
+				if (outputStream != null) {
+					outputStream.close();
+				}
+			}
+   ```
+
+* more example
+   * https://github.com/cheyiliu/Catlog/blob/master/Catlog/src/com/nolanlawson/logcat/helper/RuntimeHelper.java
+   * https://github.com/cheyiliu/Catlog/blob/master/Catlog/src/com/nolanlawson/logcat/helper/SuperUserHelper.java
+
 # 相关工具
 * 360一键root
 * z4root
 
 # ref
+* http://zh.wikipedia.org/zh-cn/Root_%28Android%E7%B3%BB%E7%BB%9F%29
 * http://www.hacker.com.cn/uploadfile/2013/0412/20130412050602807.pdf
 * http://bbs.360safe.com/forum.php?mod=viewthread&tid=41587&extra=page%3D2
 * http://bbs.360safe.com/thread-41617-1-1.html
