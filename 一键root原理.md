@@ -130,7 +130,8 @@ adb reboot
 # ref
 * http://zh.wikipedia.org/zh-cn/Root_%28Android%E7%B3%BB%E7%BB%9F%29
 * http://www.hacker.com.cn/uploadfile/2013/0412/20130412050602807.pdf
-* 推荐!! http://luckytcl.blog.163.com/blog/static/14258648320121142359512/
+* http://blog.csdn.net/liwei_cmg/article/details/6313944
+* http://luckytcl.blog.163.com/blog/static/14258648320121142359512/
 * http://bbs.360safe.com/forum.php?mod=viewthread&tid=41587&extra=page%3D2
 * http://bbs.360safe.com/thread-41617-1-1.html
 * http://www.360rootw.com/root/yuanli/
