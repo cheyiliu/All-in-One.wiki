@@ -4,7 +4,7 @@
 * 最后一种很牛x，就是live root，360一键root就是一个典型例子。连上usb线，windows机器里的360一键root运行一会，就通过usb把su和root权限管理器给安装到/system/{bin,app}下了。这是何等的简单粗暴。一个普通应用程序做到了只有root权限才能做到的事情。
    * live root,其原理是利用系统的漏洞提权，在*inux系统里，有了root权限，就可以对整个系统为所欲为了。 普通程序想获得root权限，不是那么容易的，需要漏洞。
 
-# 原理
+# live root原理
 * 利用漏洞让shell获取root权限
 * 使/system/bin/ 目录可写，并拷贝su到/system/bin/
 * 将授权管理的标准Android软件包(Superuser.apk)复制到手机并安装
