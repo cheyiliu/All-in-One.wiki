@@ -36,7 +36,7 @@
 
 
 
-# demo
+# demo TODO
 ### 调用系统自带相机拍照或录像
 * camera_photobyintent (拍照 录像)
 
