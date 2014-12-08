@@ -318,3 +318,4 @@ SUID虽然很好了解决了一些问题，但是同时也会带来一些安全�
 
 # ref
 * http://blog.csdn.net/jiean/article/details/3686207
+* http://bbs.chinaunix.net/thread-1941912-1-1.html
