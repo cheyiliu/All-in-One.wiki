@@ -24,6 +24,7 @@
 
 
   * **android java**
+     * [[transient]]
      * [[一键root原理]]
      * [[camera]]
      * [[android official res]]
