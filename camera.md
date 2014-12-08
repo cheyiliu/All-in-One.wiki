@@ -36,13 +36,13 @@
 
 
 
-# demo TODO
+# demo
 ### 调用系统自带相机拍照或录像
-* camera_photobyintent (拍照 录像)
+* https://github.com/cheyiliu/camera/tree/master/camera_photobyintent (拍照 录像)
 
 ### 调用API自己实现
-* camera_photobycamera (拍照)
-* camera_MediaRecorder_video_audio (录像+录音)
+* https://github.com/cheyiliu/camera/tree/master/camera_photobycamera (拍照)
+* https://github.com/cheyiliu/camera/tree/master/camera_MediaRecorderDemo (录像+录音)
 
 
 
