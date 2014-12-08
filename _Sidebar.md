@@ -2,6 +2,7 @@
   * [[TOP]]
 
   * **linux c/cpp**
+     * [[uid gid euid egid]]
      * [[c/cpp open source]]
      * [[c语言和设计模式]]
      * [[linux下的c语言开发]]
