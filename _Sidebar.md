@@ -118,8 +118,10 @@
      * [[db-upgrade-in-android]]
 
 
-  * **OpenGL ES**
+  * **Graphics**
      * [[Android OpenGL ES 教程]]
+     * [[Cocos2d-x]]
+   
 
 
   * **git & repo**
