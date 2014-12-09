@@ -97,6 +97,7 @@ plugin.getDrawable("icon", info.activityInfo.packageName);
 * 反射
 
 # ref
+* https://github.com/mmin18/AndroidDynamicLoader
 * http://blog.csdn.net/bboyfeiyu/article/details/11597051
 * http://blog.csdn.net/singwhatiwanna/article/details/22597587
 * http://blog.csdn.net/bboyfeiyu/article/details/11710497
