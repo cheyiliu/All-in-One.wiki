@@ -54,7 +54,7 @@ AM_INIT_AUTOMAKE(hello, 0.1) ---comment, or just add AM_INIT_AUTOMAKE
 
 
 ### cmake
-* cmake
+* cmake used in cocos2d https://github.com/cocos2d/cocos2d-x/blob/v3/cmake/android.toolchain.cmake
 * cmake-tutorial 
    * http://www.cmake.org/cmake-tutorial/
    * http://www.cs.swarthmore.edu/~adanner/tips/cmake.php
