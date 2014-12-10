@@ -1,4 +1,4 @@
-# run run testCpp
+# run testCpp
 * pc:      xp + vs2010 + ***cocos2d-x-2.2.5***
    * 由于我pc上按的是vs2010，所以我跑的2.2.5，过程很顺利。
 * android: ubuntu10.04 + android(adt-bundle-linux-x86_64-20140702 /home/housy/android-ndk-r10c) + ***cocos2d-x-3.3rc2***
