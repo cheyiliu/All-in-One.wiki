@@ -93,7 +93,7 @@
      * [[视频编辑]]
 
 
-  * **Graphics**
+  * **graphics**
      * [[Android OpenGL ES 教程]]
      * [[Cocos2d-x]]
    
