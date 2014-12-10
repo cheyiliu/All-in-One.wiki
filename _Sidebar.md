@@ -93,6 +93,11 @@
      * [[视频编辑]]
 
 
+  * **Graphics**
+     * [[Android OpenGL ES 教程]]
+     * [[Cocos2d-x]]
+   
+
   * **网络**
      * [[socket]]
      * [[NAT]]
@@ -116,12 +121,6 @@
      * [[db backup & restore]]
      * [[db SQLite full-text searches FTS3 and FTS4]]
      * [[db-upgrade-in-android]]
-
-
-  * **Graphics**
-     * [[Android OpenGL ES 教程]]
-     * [[Cocos2d-x]]
-   
 
 
   * **git & repo**
