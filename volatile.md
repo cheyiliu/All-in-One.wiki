@@ -43,6 +43,8 @@ public class CheesyCounter {
 }
    ```
 
+# demo for java
+* https://github.com/cheyiliu/test4java/blob/master/src/test/Volatile/Test.java
 
 # summary
 * for c/c++, There appear to be three classes of volatile use that are actually portable. Though such uses appear relatively rare, they would be slowed down on some platforms if we adopted stronger semantics. See Existing portable uses for more info http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n2016.html
