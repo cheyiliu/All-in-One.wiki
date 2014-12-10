@@ -14,3 +14,7 @@ ftp.makeDirectory("/to_be_deleted/");
 ftp.makeDirectory("/to_be_deleted/1013/");
 ftp.makeDirectory("/to_be_deleted/1013/123");
 ```
+* 上传mp4文件后，在下载下来却不能播放了
+```
+原因是FTPClient的setFileType(FTP.BINARY_FILE_TYPE); file type要设置正确
+```
