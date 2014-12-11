@@ -1,4 +1,5 @@
 # Camera
+* 来自官方的资料 https://github.com/cheyiliu/All-in-One/tree/master/res/android_camera
    1. Considerations
    1. The Basics
    1. Manifest Declarations
