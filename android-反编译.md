@@ -9,7 +9,11 @@
 1. 或者用jdgui命令'save all sources'另存源代码，解压导入eclipse查看。
 
 # 获取资源步骤
-运行 `apktool.bat  d  -f   xxx.apk   xxx_res`
+* 运行 `apktool.bat  d  -f   xxx.apk   xxx_res`
 
-### ref
-﻿http://blog.csdn.net/sunboy_2050/article/details/6727581
+# 修改smali并重新打包apk
+* 工具ApkTools.zip， 用法见下面ref
+
+# ref
+﻿* http://blog.csdn.net/sunboy_2050/article/details/6727581
+* http://blog.csdn.net/jiangwei0910410003/article/details/25805453
