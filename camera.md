@@ -1,41 +1,6 @@
 # Camera
 * 来自官方的资料 https://github.com/cheyiliu/All-in-One/tree/master/res/android_camera
-   1. Considerations
-   1. The Basics
-   1. Manifest Declarations
-   1. Using Existing Camera Apps
-       * Image capture intent
-       * Video capture intent
-       * Receiving camera intent result
-   1. Building a Camera App
-       * Detecting camera hardware
-       * Accessing cameras
-       * Checking camera features
-       * Creating a preview class
-       * Placing preview in a layout
-       * Capturing pictures
-       * Capturing videos
-       * Releasing the camera
-   1. Saving Media Files
-   1. Camera Features
-       * Checking feature availability
-       * Using camera features
-       * Metering and focus areas
-       * Face detection
-       * Time lapse video
-
-
-
-# Controlling the Camera
-   1. Open the Camera Object
-   1. Create the Camera Preview
-   1. Modify Camera Settings
-   1. Set the Preview Orientation
-   1. Take a Picture
-   1. Restart the Preview
-   1. Stop the Preview and Release the Camera
-
-
+ 
 
 # demo
 ### 调用系统自带相机拍照或录像
