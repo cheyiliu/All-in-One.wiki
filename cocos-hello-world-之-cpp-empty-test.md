@@ -23,7 +23,7 @@ cpp-empty-test
    * 游戏场景的某层-layer，包括一个label, sprite和menu
    * 这个类中用到了一个宏， CREATE_FUNC(HelloWorld);
    ```
-定义在cocos2d-x-3.3rc2/cocos/platform/CCPlatformMacros.h 看了定义就很明白了
+定义在cocos2d-x-3.3rc2/cocos/platform/CCPlatformMacros.h 看了定义就很明白了， 两段构造
 /**
  * define a create function for a specific type, such as Layer
  * @param \__TYPE__  class type to add create(), such as Layer
