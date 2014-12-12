@@ -12,10 +12,13 @@ cpp-empty-test
 	Resources  // 资源
 	CMakeLists.txt // cmake配置文件
 ```
+
+
 # 类
 * class  AppDelegate : private cocos2d::Application
    * 负责app启动后游戏场景的加载
    * 负责app前后切换的相关业务逻辑， 如停止后台音乐
+
 * class HelloWorld : public cocos2d::Layer
    * 游戏场景的某层-layer，包括一个label, sprite和menu
    * 这个类中用到了一个宏， CREATE_FUNC(HelloWorld);
@@ -42,6 +45,7 @@ static __TYPE__* create() \
     } \
 }
       ```
+
 * AppMacros.h
    * 相关宏定义
 
