@@ -76,6 +76,7 @@ static __TYPE__* create() \
 # 拓展
 * cpp-tests工程本质和cpp-empty-test没区别， 只不过多了很多场景用于各种test。 提供了接口(class BaseTest : public cocos2d::Layer    class TestScene : public Scene )用于统一协调各种测试场景
 * proj.android， cocos作了不少封装， 待分析TODO
+* 如何加log, http://blog.sina.com.cn/s/blog_62b2318d0101h9q7.html , http://www.cocos2d-x.org/wiki/How_to_use_CCLOG
 
 # 小结
 * 对coco工程的各部分有大概了解
