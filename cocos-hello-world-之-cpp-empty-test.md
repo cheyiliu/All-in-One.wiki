@@ -77,6 +77,7 @@ static __TYPE__* create() \
 * cpp-tests工程本质和cpp-empty-test没区别， 只不过多了很多场景用于各种test。 提供了接口(class BaseTest : public cocos2d::Layer    class TestScene : public Scene )用于统一协调各种测试场景
 * proj.android， cocos作了不少封装， 待分析TODO
 * 如何加log, 按照这个guide, 打开debug宏， 添加log， 重新编译apk， 验证成功， http://www.cocos2d-x.org/wiki/How_to_use_CCLOG
+
    ```
 D/cocos2d-x debug info(31281): AppDelegate::applicationDidFinishLaunching():         28
 D/cocos2d-x debug info(31281): HelloWorld::scene():          9
