@@ -3,6 +3,7 @@
 
   * **linux c/cpp**
      * [[linux c/cpp 点点滴滴]]
+     * [[inline]]
      * [[uid gid euid egid]]
      * [[c/cpp open source]]
      * [[c语言和设计模式]]
