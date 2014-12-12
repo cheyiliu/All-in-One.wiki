@@ -2,6 +2,7 @@
   * [[TOP]]
 
   * **linux c/cpp**
+     * [[linux c/cpp 点点滴滴]]
      * [[uid gid euid egid]]
      * [[c/cpp open source]]
      * [[c语言和设计模式]]
@@ -25,6 +26,7 @@
 
 
   * **android java**
+     * [[android java 点点滴滴]]
      * [[transient]]
      * [[一键root原理]]
      * [[camera]]
