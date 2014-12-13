@@ -1,14 +1,31 @@
 # 官网
 * http://cn.cocos2d-x.org/
 * https://github.com/cocos2d/cocos2d-x
-* http://www.cocos2d-x.org/programmersguide/
 
-# 我的cocos2d之旅, based on ***cocos2d-x-3.3rc2***
+
+# 官方文档
+* http://cn.cocos2d-x.org/article
+   * 粗略的包含了方方面面，从cocos2d到工具到c++等都有介绍
+* programmersguide　http://www.cocos2d-x.org/programmersguide/
+*　***貌似下面的　开发者指南　是上面的　programmersguide　英文文档的翻译***
+* 【开发者指南】第一章：什么是Cocos2d-x http://cn.cocos2d-x.org/tutorial/show?id=1925
+* 【开发者指南】第二章：Cocos2d-x中的基础概念 http://cn.cocos2d-x.org/tutorial/show?id=1926
+* 【开发者指南】第三章：精灵 http://cn.cocos2d-x.org/tutorial/show?id=1989
+* 【开发者指南】第四章：动作 http://cn.cocos2d-x.org/tutorial/show?id=2035
+* 【开发者指南】附录（1） http://cn.cocos2d-x.org/tutorial/show?id=1888
+* 暂无更新 2014.12.13， 这系列不错，期待更新。。。
+
+
+# 我的cocos2d之旅, based ***cocos2d-x-3.3rc2***
 1. [[cocos run testCpp]]
 2. [[cocos hello world 之 cpp-empty-test]] proj.linux
+   *  两阶段构造器及静态create()函数的说明( http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/easy-to-learn-api-style/zh.md )  
+TODO
 3. [[cocos hello world 之 cpp-empty-test]] proj.android
 4. cocos autorelease 内存管理
+   * 引用计数和自动释放池的说明(  http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v2/memory/refcount-autoreleasepool/zh.md )
 5. cpp-tests代码学习
+
 
 # 他山之石
 * [[cocos红孩儿篇]]
