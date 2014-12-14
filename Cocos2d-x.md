@@ -31,4 +31,4 @@
 # 他山之石
 * [[cocos红孩儿篇]]
 * [[cocos李华明Himi篇]]
-* [[cocos笨木头篇]] http://blog.csdn.net/musicvs?viewmode=contents
+* [[cocos笨木头篇]]
