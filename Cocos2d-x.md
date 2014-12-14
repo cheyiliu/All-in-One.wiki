@@ -28,4 +28,6 @@ TODO
 
 
 # 他山之石
-* [[cocos红孩儿篇]]
+* [[cocos红孩儿篇]] http://blog.csdn.net/honghaier?viewmode=contents
+* [[李华明Himi篇]] http://blog.csdn.net/xiaominghimi?viewmode=contents
+* [[cocos笨木头篇]] http://blog.csdn.net/musicvs?viewmode=contents
