@@ -20,7 +20,7 @@
 1. [[cocos run testCpp]]
 2. [[cocos hello world 之 cpp-empty-test]] proj.linux
    *  两阶段构造器及静态create()函数的说明( http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/easy-to-learn-api-style/zh.md )  
-1. 以下是TODO
+1. 以下是 ***TODO***
 1. [[cocos hello world 之 cpp-empty-test]] proj.android
 1. cocos autorelease 内存管理
    * 引用计数和自动释放池的说明(  http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v2/memory/refcount-autoreleasepool/zh.md )
@@ -29,6 +29,6 @@
 
 
 # 他山之石
-* [[cocos红孩儿篇]] http://blog.csdn.net/honghaier?viewmode=contents
+* [[cocos红孩儿篇]]
 * [[李华明Himi篇]] http://blog.csdn.net/xiaominghimi?viewmode=contents
 * [[cocos笨木头篇]] http://blog.csdn.net/musicvs?viewmode=contents
