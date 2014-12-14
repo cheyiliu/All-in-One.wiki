@@ -19,13 +19,23 @@
 
 
 
-# 其他教程
+# 其他网站教程
 * ***泰然网教程*** http://www.tairan.com/
 * ***游戏蛮牛教程*** http://www.unitymanual.com/forum.php?gid=103
 
 
 
-# 我的cocos2d之旅, based ***cocos2d-x-3.3rc2***
+# csdn博客
+* [[cocos star特530篇]]
+* [[cocos沈大海篇]]
+* [[cocos红孩儿篇]]
+* [[cocos李华明Himi篇]]
+* [[cocos笨木头篇]]
+
+
+
+
+# 我的cocos2d-x-3.3rc2之旅
 1. [[cocos run testCpp]]
 2. [[cocos hello world 之 cpp-empty-test]] proj.linux
    *  两阶段构造器及静态create()函数的说明( http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/easy-to-learn-api-style/zh.md )  
@@ -37,9 +47,3 @@
 1. cpp-tests代码学习
 
 
-# 他山之石 csdn博客
-* [[cocos star特530篇]]
-* [[cocos沈大海篇]]
-* [[cocos红孩儿篇]]
-* [[cocos李华明Himi篇]]
-* [[cocos笨木头篇]]
