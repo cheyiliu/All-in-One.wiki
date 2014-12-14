@@ -5,7 +5,7 @@
 
 # 官方文档
 * ***触控科技cocos文档 很全 强烈推荐*** https://github.com/chukong/cocos-docs
-* ***泰然网也有很教程*** http://www.tairan.com/
+
 * http://cn.cocos2d-x.org/article
    * 粗略的包含了方方面面，从cocos2d到工具到c++等都有介绍
 * programmersguide　http://www.cocos2d-x.org/programmersguide/
@@ -16,6 +16,13 @@
 * 【开发者指南】第四章：动作 http://cn.cocos2d-x.org/tutorial/show?id=2035
 * 【开发者指南】附录（1） http://cn.cocos2d-x.org/tutorial/show?id=1888
 * 暂无更新 2014.12.13， 这系列不错，期待更新。。。
+
+
+
+# 其他教程
+* ***泰然网教程*** http://www.tairan.com/
+* ***游戏蛮牛教程*** http://www.unitymanual.com/forum.php?gid=103
+
 
 
 # 我的cocos2d之旅, based ***cocos2d-x-3.3rc2***
@@ -30,7 +37,7 @@
 1. cpp-tests代码学习
 
 
-# 他山之石
+# 他山之石 csdn博客
 * [[cocos star特530篇]]
 * [[cocos沈大海篇]]
 * [[cocos红孩儿篇]]
