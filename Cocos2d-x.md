@@ -5,7 +5,6 @@
 
 # 官方文档
 * ***触控科技cocos文档 很全 强烈推荐*** https://github.com/chukong/cocos-docs
-
 * http://cn.cocos2d-x.org/article
    * 粗略的包含了方方面面，从cocos2d到工具到c++等都有介绍
 * programmersguide　http://www.cocos2d-x.org/programmersguide/
