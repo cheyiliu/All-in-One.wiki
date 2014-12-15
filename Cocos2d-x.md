@@ -37,12 +37,13 @@
 
 # 我的cocos2d-x-3.3rc2之旅
 1. [[cocos2d-x-3.3rc2 000 run testCpp]]
-2. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
-   *  两阶段构造器及静态create()函数的说明( http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/easy-to-learn-api-style/zh.md )  
+1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
+1. [[cocos2d-x-3.3rc2 002 coco里的c++两段构造]]
+
 1. 以下是 ***TODO***
+
 1. cocos autorelease 内存管理
    * 引用计数和自动释放池的说明(  http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v2/memory/refcount-autoreleasepool/zh.md )
    * retain和release倒底怎么玩？( http://blog.csdn.net/musicvs/article/details/8689345 )
 1. cpp-tests代码学习
 1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.android
-
