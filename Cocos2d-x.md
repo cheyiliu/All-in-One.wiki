@@ -36,8 +36,8 @@
 
 
 # 我的cocos2d-x-3.3rc2之旅
-1. [[cocos run testCpp]]
-2. [[cocos hello world 之 cpp-empty-test]] proj.linux
+1. [[cocos2d-x-3.3rc2 000 run testCpp]]
+2. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
    *  两阶段构造器及静态create()函数的说明( http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/easy-to-learn-api-style/zh.md )  
 1. 以下是 ***TODO***
 1. [[cocos hello world 之 cpp-empty-test]] proj.android
