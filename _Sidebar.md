@@ -1,6 +1,12 @@
 # Table of Contents
   * [[TOP]]
 
+
+  * **graphics**
+     * [[Android OpenGL ES 教程]]
+     * [[Cocos2d-x]]
+
+
   * **linux c/cpp**
      * [[linux c/cpp 点点滴滴]]
      * [[inline]]
@@ -69,12 +75,7 @@
   * **多媒体**
      * [[ffmpeg]]
      * [[视频编辑]]
-
-
-  * **graphics**
-     * [[Android OpenGL ES 教程]]
-     * [[Cocos2d-x]]
-   
+ 
 
   * **网络**
      * [[TCP/UDP]]
