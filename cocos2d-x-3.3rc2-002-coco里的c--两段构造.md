@@ -35,7 +35,6 @@ Scene* Scene::create()
 
 * 相关宏提供的保障
    ```
-
 /**
  * define a create function for a specific type, such as Layer
  * @param \__TYPE__  class type to add create(), such as Layer
@@ -78,7 +77,23 @@ CC_DEPRECATED_ATTRIBUTE static __TYPE__* node() \
         return NULL; \
     } \
 }
+
+// 构造函数的可见性protected， 定义见cocos/base/ccConfig.h 这保证了coco的相关类不能通过new来实例化对象
+CC_CONSTRUCTOR_ACCESS:// protected
+    Layer();// Node等构造函数的可见性
+
+
+/** @def CC_CONSTRUCTOR_ACCESS
+ Indicate the init functions access modifier. If value equals to protected, then these functions are protected. 
+ If value equals to public, these functions are public
+ 
+ protected by default.
+ */
+#ifndef CC_CONSTRUCTOR_ACCESS
+#define CC_CONSTRUCTOR_ACCESS protected
+#endif
    ```
+
 
 ### 两阶段构造器及静态create()函数用法
 * 第一阶段是运行C++类构造器。在C++类的默认构造器中，成员变量须设定为默认值。但我们不应在默认构造器中编写任何逻辑。
