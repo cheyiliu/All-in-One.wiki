@@ -5,7 +5,6 @@
      * [[linux c/cpp 点点滴滴]]
      * [[inline]]
      * [[uid gid euid egid]]
-     * [[c/cpp open source]]
      * [[c语言和设计模式]]
      * [[linux下的c语言开发]]
      * [[c++对象内存布局]]
@@ -13,16 +12,8 @@
      * [[automake cmake]]
      * [[sizeof]]
      * [[volatile]]
-     * [[linux api ioctl]]
-     * [[linux cmd apt-get]]
-     * [[linux-mmap]]
-     * [[linux-fork&exec]]
-     * [[linux-vi-简单用法]]
-     * [[linux-驱动开发小结]]
-     * [[ffplay & curl]]
      * [[linux-软硬链接]]
      * [[Linux统计某文件夹下文件、文件夹的个数]]
-     * [[linux-strace]]
      * [[linux-常用命令]] 
 
 
@@ -48,8 +39,6 @@
      * [[android-crash-log-上报服务器]]
      * [[android-FileObserver]]
      * [[android-localSocket]]
-     * [[android-log源码分析]]
-     * [[android-mediaplayer源码分析]]
      * [[android-messager]]
      * [[android NDK 交叉编译]]
      * [[android-watchdog]]
@@ -57,7 +46,6 @@
      * [[android-插件化开发研究-2]]
      * [[android-反编译]]
      * [[android-源码在线查看]]
-
 
 
   * **数据结构和算法**

@@ -41,3 +41,7 @@ export PATH=$JAVA_HOME/bin:$JAVA_HOME/jre/bin:$PATH
 * [[android-播放器]]
 
 * [[java JNLP]]
+
+* [[android-log源码分析]]
+
+* [[android-mediaplayer源码分析]]

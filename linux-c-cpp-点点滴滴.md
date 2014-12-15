@@ -1,2 +1,20 @@
 # c c++ linux
 * [[unrecognized command line option “-std=c++11”]]
+
+* [[c/cpp open source]]
+
+* [[linux api ioctl]]
+
+* [[linux cmd apt-get]]
+
+* [[linux-mmap]]
+
+* [[linux-fork&exec]]
+
+* [[linux-vi-简单用法]]
+
+* [[linux-驱动开发小结]]
+
+* [[ffplay & curl]]
+
+* [[linux-strace]]
