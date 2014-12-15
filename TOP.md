@@ -3,8 +3,8 @@
 ## linux c/cpp
  * [[阅读 Linux System Programming]] [start on 2014.09.25, status:done on 2014.10.13] 
  * [[linux下的c语言开发]] [start on 2014.11.01]
- * [[c语言和设计模式]] [start on 2014.11.01]
- * http://www.gnu.org/software/libc/manual/ [start on 2014.11.07]
+ * [[c语言和设计模式]] [status, pending]
+ * http://www.gnu.org/software/libc/manual/ [status, pending]
  * c++
 
 ## android java
@@ -28,7 +28,7 @@
 ## network
 * 
 
-## openGL es
+## openGL es / cocos2d-x
 * [[Android OpenGL ES 教程]]
 
 ## 学习名博
