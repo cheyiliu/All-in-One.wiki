@@ -35,7 +35,6 @@
      * [[java-Annotations]]
      * [[java break label]]
      * [[java jar]] 
-     * [[java JNLP]]
      * [[java NIO Netty]]
      * [[java 设计模式]]
      * [[java 反射]]
@@ -47,30 +46,18 @@
      * [[android-adb]]
      * [[android-binder]]
      * [[android-crash-log-上报服务器]]
-     * [[android-debugd]]
      * [[android-FileObserver]]
-     * [[android-log源码分析]]
      * [[android-localSocket]]
+     * [[android-log源码分析]]
      * [[android-mediaplayer源码分析]]
      * [[android-messager]]
      * [[android NDK 交叉编译]]
-     * [[android-PowerManagerService]]
-     * [[android tcpdump & Wireshark]]
-     * [[android-TV版-视频播放客户端]]
      * [[android-watchdog]]
-     * [[android-播放器]]
      * [[android-插件化开发研究]]
      * [[android-插件化开发研究-2]]
-     * [[android 电子书]]
      * [[android-反编译]]
-     * [[android-分辨率屏幕大小密度]]
-     * [[android-调试工具集]]
-     * [[android-消息推送]]
-       * [[百度云推送]]
-       * 极光推送
-       * 个推
      * [[android-源码在线查看]]
-     * [[android-做一个懒惰高效的Android程序员-系列]]
+
 
 
   * **数据结构和算法**
