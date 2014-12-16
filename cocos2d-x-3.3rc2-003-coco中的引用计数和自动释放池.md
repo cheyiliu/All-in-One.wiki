@@ -141,7 +141,7 @@ unsigned int Ref::getReferenceCount() const
 1. create一个helloworld layer，并加入场景，其生命周期大致如下(围绕helloworld这个layer)
    1. app启动，初始化auto release pool
    2. 各种初始化，包括helloworld layer， hellowrold初始计数器=1，放入autoreleasepool，计数器不变，加入场景后计数器=2
-   3. 开始mainLoop， 每次循环要调用auto release pool的clean，导致对象release，当然helloworld的计数器变为1了
+   3. 开始mainLoop， 每次循环要调用auto release pool的clean，导致对象release，当然helloworld的计数器变为1了。 并清空clear当前autoreleasepool，从这次mainLoop起helloworld layer只被场景拥有。
    4. 循环循环 mainloop
    5. 用户请求退出，导演清场，clear所有场景，导致场景的所有child被release一次，故此时helloworld的计数器变为0， 自动释放。
    6. 系统退出。
@@ -149,7 +149,7 @@ unsigned int Ref::getReferenceCount() const
    1. app启动，初始化auto release pool
    2. 各种初始化，包括helloworld layer， hellowrold初始计数器=1，放入autoreleasepool，计数器不变，没有被加入场景计数器仍然为1
    3. 开始mainLoop， 第一次循环要调用auto release pool的clean，导致对象release，当然helloworld的计数器变为0了，被成功释放
-3. 通过1 2两个case，可以看出，1. 引用计数才是coco的基础核心。 2. auto-release-pool仅是为了清除对象刚创建的时候那个默认的引用值(引用值为1)的.所谓自动管理,仅限于此。 (或许还有更高级的玩法，待研究TODO)
+3. 通过1 2两个case，可以看出，1. 引用计数才是coco的基础核心。 2. auto-release-pool仅是为了清除引用计数为1的对象，所谓自动管理,仅限于此。 (或许还有更高级的玩法，待研究TODO)
    1. 这也能解释https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v2/memory/refcount-autoreleasepool/zh.md 中提到的一个错误的例子， create了一个对象引用计数=1的数组，被放入auto-release-pool，在mainLoop下一次循环时自然会被release掉。
 4. 具体流程分析如图，包括启动过程和从计数器角度理解
    ![cocos2d-x-3.3rc2-autoreleasepool.jpg](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos2d-x-3.3rc2-autoreleasepool.jpg)
