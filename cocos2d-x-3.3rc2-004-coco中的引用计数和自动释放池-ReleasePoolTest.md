@@ -58,7 +58,7 @@ void ReleasePoolTestScene::runThisTest()
         obj->release();//计数器=4
         assert(obj->getReferenceCount() == 4);//pass
     }//块作用域结束，pool1这个栈变量的生命周期结束，调用析构函数，
-//清理pool(由于通过调用2次调用autorelease，使得变量obj被2次加入pool1，
+//清理pool(由于通过2次调用autorelease，使得变量obj被2次加入pool1，
 //故在clear时obj被调用2次release， 计时器变为4-2=2); 同时更新PoolManager的栈。 
 //从另外一个角度看，只要这个块作用域中用法正确(retain和release或autorelease配对)，
 //则可直接忽略块中的代码调用次数，并得出结论assert(obj->getReferenceCount() == 2);
@@ -78,7 +78,7 @@ void ReleasePoolTestScene::runThisTest()
             tmpObj->autorelease();//加入pool2
         }
     }//块作用域结束，pool2这个栈变量的生命周期结束，调用析构函数，
-//清理pool2(并调用每个tmpobj的release 1次，释放内存); 同时更新PoolManager的栈。 
+//清理pool2(并调用每个tmpobj的release 1次，计数器变为0， 释放内存); 同时更新PoolManager的栈。 
 //从另外一个角度看，只要这个块作用域中用法正确(retain和release或autorelease配对)，
 //则可直接忽略块中的代码调用次数，和代码块对作用域外的影响。
 //类似于进栈保存现场，出栈恢复现场。
