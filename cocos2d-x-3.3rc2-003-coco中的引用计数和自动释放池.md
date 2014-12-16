@@ -132,7 +132,7 @@ unsigned int Ref::getReferenceCount() const
 * Node, 成员变量 Vector<Node*> _children;
 * Vector, 成员变量std::vector<T> _data; 将引用技术功能和标准库里的vector包装。 ***注意*** AutoreleasePool PoolManager 的成员类型是标准库的类型。
 
-### 加Log来分析相关流程
+### 原理分析及验证
 1. create一个helloworld layer，并加入场景，其生命周期大致如下(围绕helloworld这个layer)
    1. app启动，初始化auto release pool
    2. 各种初始化，包括helloworld layer， hellowrold初始计数器=1，加入场景后计数器=2
