@@ -133,7 +133,21 @@ unsigned int Ref::getReferenceCount() const
 * Vector, 成员变量std::vector<T> _data; 将引用技术功能和标准库里的vector包装。 ***注意*** AutoreleasePool PoolManager 的成员类型是标准库的类型。
 
 ### 加Log来分析相关流程
-* TODO
+1. create一个helloworld layer，并加入场景，其生命周期大致如下(围绕helloworld这个layer)
+   1. app启动，初始化auto release pool
+   2. 各种初始化，包括helloworld layer， hellowrold初始计数器=1，加入场景后计数器=2
+   3. 开始mainLoop， 每次循环要调用auto release pool的clean，导致对象release，当然helloworld的计数器变为1了
+   4. 循环循环 mainloop
+   5. 用户请求退出，导演清场，clear所有场景，导致场景的所有child被release一次，故此时helloworld的计数器变为0， 自动释放。
+   6. 系统退出。
+2. 对比case，我刻意create了另外一个helloworld layer，但不把它通过addChild加入场景中，他的释放时机如下
+   1. app启动，初始化auto release pool
+   2. 各种初始化，包括helloworld layer， hellowrold初始计数器=1，没有被加入场景计数器仍然为1
+   3. 开始mainLoop， 第一次循环要调用auto release pool的clean，导致对象release，当然helloworld的计数器变为0了，被成功释放
+3. 通过1 2两个case，可以看出，auto-release-pool仅是为了清除对象刚创建的时候那个默认的引用值(引用值为1)的.所谓自动管理,仅限于此。 (或许还有更高级的玩法，待研究TODO)
+   1. 这也能解释https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v2/memory/refcount-autoreleasepool/zh.md 中提到的一个错误的例子， create了一个对象引用计数=1的数组，被放入auto-release-pool，在mainLoop下一次循环时自然会被release掉。
+4. 具体流程分析如图，包括启动过程和从计数器角度理解
+   ![cocos2d-x-3.3rc2-autoreleasepool.jpg](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos2d-x-3.3rc2-autoreleasepool.jpg)
 
 
 # ref
@@ -143,162 +157,4 @@ unsigned int Ref::getReferenceCount() const
 
 
 # 附录, log for trace auto-release pool
-```
---------- beginning of /dev/log/system
-
-12-15 18:36:36.349 D/dalvikvm( 9071): Late-enabling CheckJNI
-12-15 18:36:36.359 I/ActivityManager(  279): Start proc org.cocos2dx.cpp_empty_test for activity org.cocos2dx.cpp_empty_test/.AppActivity: pid=9071 uid=10157 gids={}
-12-15 18:36:36.369 I/dalvikvm( 9071): Turning on JNI app bug workarounds for target SDK version 9...
-
-12-15 18:36:36.579 D/dalvikvm( 9071): Trying to load lib /data/data/org.cocos2dx.cpp_empty_test/lib/libcpp_empty_test.so 0x40d55e90
-
-12-15 18:36:36.619 D/dalvikvm( 9071): Added shared lib /data/data/org.cocos2dx.cpp_empty_test/lib/libcpp_empty_test.so 0x40d55e90
-12-15 18:36:36.629 D/JniHelper( 9071): JniHelper::setJavaVM(0x2667f8), pthread_self() = 1074799912
-12-15 18:36:36.649 D/main    ( 9071): cocos_android_app_init
-12-15 18:36:36.669 D/dalvikvm(  347): GC_EXPLICIT freed 165K, 36% free 6443K/9955K, paused 2ms+3ms
-12-15 18:36:36.699 D/Cocos2dxActivity( 9071): model=HTC T328w
-12-15 18:36:36.709 D/Cocos2dxActivity( 9071): product=htc_primods
-12-15 18:36:36.709 D/Cocos2dxActivity( 9071): isEmulator=false
-12-15 18:36:36.759 D/memalloc(  347): /dev/pmem: Unmapping buffer base:0x548e5000 size:7557120 offset:6144000
-12-15 18:36:36.829 D/libEGL  ( 9071): loaded /system/lib/egl/libGLES_android.so
-
-12-15 18:36:36.849 D/libEGL  ( 9071): loaded /system/lib/egl/libEGL_adreno200.so
-
-12-15 18:36:36.889 D/libEGL  ( 9071): loaded /system/lib/egl/libGLESv1_CM_adreno200.so
-12-15 18:36:36.909 D/memalloc(  347): /dev/pmem: Unmapping buffer base:0x53b84000 size:14028800 offset:13905920
-12-15 18:36:36.919 D/libEGL  ( 9071): loaded /system/lib/egl/libGLESv2_adreno200.so
-
-12-15 18:36:36.969 I/Adreno200-EGLSUB( 9071): <ConfigWindowMatch:1991>: Format RGBA_8888.
-12-15 18:36:36.979 D/cocos2d-x debug info( 9071): AutoreleasePool::AutoreleasePool(): 0x4434f0
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): PoolManager::push:        164, pool=0x4434f0 
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): {
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_vertex_array_object: true
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_BGRA8888: false
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_ATITC: true
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_S3TC: false
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	cocos2d.x.version: cocos2d-x 3.3rc2
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_discard_framebuffer: false
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	cocos2d.x.compiled_with_profiler: false
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_PVRTC: false
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	cocos2d.x.build_type: DEBUG
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.renderer: Adreno (TM) 200
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_ETC1: true
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	cocos2d.x.compiled_with_gl_state_cache: true
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.version: OpenGL ES 2.0 2184622
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.supports_NPOT: true
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.max_texture_units: 20
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.vendor: Qualcomm
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 	gl.max_texture_size: 4096
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): }
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 
-12-15 18:36:36.989 D/cocos2d-x debug info( 9071): 
-
-12-15 18:36:37.740 D/cocos2d-x debug info( 9071): create rendererRecreatedListener for GLProgramState
-12-15 18:36:37.760 D/cocos2d-x debug info( 9071): AppDelegate::applicationDidFinishLaunching():         28
-12-15 18:36:37.810 D/cocos2d-x debug info( 9071): HelloWorld::scene():          9
-12-15 18:36:37.810 D/cocos2d-x debug info( 9071): HelloWorld::init():         27
-12-15 18:36:37.830 D/cocos2d-x debug info( 9071): cocos2d: fullPathForFilename: No file found at Arial. Possible missing file.
-12-15 18:36:38.140 D/cocos2d-x debug info( 9071): HelloWorld::scene:         18 HelloWorld=0x9c5608
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x443380 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x489228 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c6fa8 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9824b8 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x982918 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x97bcb8 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x982a90 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x97bf90 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x982d88 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x983018 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9833e8 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c2828 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x983878 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c2c88 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c3088 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x97f970 
-12-15 18:36:38.180 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x97feb0 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9803a8 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x976100 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9763d8 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x976790 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x976c28 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c4458 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c49c8 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c5060 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c53f0 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c4e10 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c5ac8 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x977b50 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c5878 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x978bc8 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c5e78 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x979520 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9790c0 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x978e80 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9b58d0 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9b5c50 
-12-15 18:36:38.190 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         73, obj=0x9c5608 
-12-15 18:36:38.190 I/Adreno200-EGLSUB(  102): <CreateImage:813>: Android Image
-12-15 18:36:38.190 I/Adreno200-EGLSUB(  102): <GetImageAttributes:1022>: RGBA_8888
-12-15 18:36:38.210 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.210 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.220 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:38.230 I/Adreno200-EGLSUB(  102): <CreateImage:813>: Android Image
-12-15 18:36:38.230 I/Adreno200-EGLSUB(  102): <GetImageAttributes:1022>: RGBA_8888
-12-15 18:36:38.230 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.230 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.240 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:38.240 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.240 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.240 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:38.250 I/Adreno200-EGLSUB(  102): <CreateImage:813>: Android Image
-12-15 18:36:38.250 I/Adreno200-EGLSUB(  102): <GetImageAttributes:1022>: RGBA_8888
-12-15 18:36:38.261 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.261 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.261 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:38.261 W/CpuWake (  279): >>releaseCpuPerfWakeLock
-12-15 18:36:38.261 W/CpuWake (  279): <<releaseCpuPerfWakeLock
-12-15 18:36:38.271 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.271 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.281 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:38.291 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.291 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.301 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-
-# mainLoop 循环 删除掉很多这种log
-12-15 18:36:38.271 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.271 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.281 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:38.291 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:38.291 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:38.301 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-
-
-12-15 18:36:40.052 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1300
-12-15 18:36:40.052 D/cocos2d-x debug info( 9071):  AutoreleasePool::clear:         67 
-12-15 18:36:40.052 D/cocos2d-x debug info( 9071): HelloWorld::menuCloseCallback():         84
-12-15 18:36:40.052 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::end:        927
-12-15 18:36:40.052 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop: 
-12-15 18:36:40.062 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::mainLoop:       1294
-12-15 18:36:40.062 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::purgeDirector:        933
-12-15 18:36:40.062 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::purgeDirector, before _scenesStack.clear();:        955
-12-15 18:36:40.062 D/cocos2d-x debug info( 9071): HelloWorld::~HelloWorld:         22 HelloWorld=0x9c5608
-12-15 18:36:40.062 D/cocos2d-x debug info( 9071):  DisplayLinkDirector::purgeDirector, after  _scenesStack.clear();:        957
-12-15 18:36:40.072 D/Process ( 9071): killProcess, pid=9071
-12-15 18:36:40.072 D/Process ( 9071): dalvik.system.VMStack.getThreadStackTrace(Native Method)
-12-15 18:36:40.082 D/Process ( 9071): java.lang.Thread.getStackTrace(Thread.java:599)
-12-15 18:36:40.082 D/Process ( 9071): android.os.Process.killProcess(Process.java:807)
-12-15 18:36:40.082 D/Process ( 9071): org.cocos2dx.lib.Cocos2dxHelper.terminateProcess(Cocos2dxHelper.java:298)
-12-15 18:36:40.082 D/Process ( 9071): org.cocos2dx.lib.Cocos2dxRenderer.nativeRender(Native Method)
-12-15 18:36:40.082 D/Process ( 9071): org.cocos2dx.lib.Cocos2dxRenderer.onDrawFrame(Cocos2dxRenderer.java:91)
-12-15 18:36:40.082 D/Process ( 9071): android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1470)
-12-15 18:36:40.082 D/Process ( 9071): android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1224)
-12-15 18:36:40.082 I/Process ( 9071): Sending signal. PID: 9071 SIG: 9
-12-15 18:36:40.092 I/WindowManager(  279): WIN DEATH: Window{41491010 org.cocos2dx.cpp_empty_test/org.cocos2dx.cpp_empty_test.AppActivity paused=false}
-12-15 18:36:40.092 W/WindowManager(  279): Force-removing child win Window{414be738 SurfaceView paused=false} from container Window{41491010 org.cocos2dx.cpp_empty_test/org.cocos2dx.cpp_empty_test.AppActivity paused=false}
-12-15 18:36:40.102 I/ActivityManager(  279): Process org.cocos2dx.cpp_empty_test (pid 9071) has died.
-12-15 18:36:40.102 W/ActivityManager(  279): Force removing ActivityRecord{41521878 org.cocos2dx.cpp_empty_test/.AppActivity}: app died, no saved state
-```
+* https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/coco_autorelease.log
