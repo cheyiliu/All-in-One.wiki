@@ -150,6 +150,12 @@ unsigned int Ref::getReferenceCount() const
    ![cocos2d-x-3.3rc2-autoreleasepool.jpg](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos2d-x-3.3rc2-autoreleasepool.jpg)
 
 
+# 疑问 TODO
+* PoolManager为何有一个类似栈的结构？
+* AutoreleasePool为何有这样一个警告@warn Don't create an auto release pool in heap, create it in stack.？
+* AutoreleasePool或许还有更高级的玩法？
+
+
 # ref
 * http://zh.wikipedia.org/wiki/%E5%BC%95%E7%94%A8%E8%AE%A1%E6%95%B0
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v2/memory/refcount-autoreleasepool/zh.md
