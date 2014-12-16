@@ -87,11 +87,11 @@ void ReleasePoolTestScene::runThisTest()
     // object in pool2 should be released
 
     {
-        //new AutoreleasePool;//我将这两句代码放到cpp-empty-test中来跑，有异常，从代码分析也确实不合理，
+        //new AutoreleasePool;//我将这两句代码放到cpp-empty-test中来跑，有异常
         //PoolManager::destroyInstance();//但为何在test-cpps中可以跑起来？？ 望高手指点。
 //以下是我修改的测试代码
-auto x = new AutoreleasePool;
-delete x;
+auto x = new AutoreleasePool;//在堆上创建pool
+delete x;//手动释放
 //貌似这里也解答了上一节中的疑问。 
 //将AutoreleasePool放在栈空间，可以充分利用局部变量的生命周期的特性，不需要手动释放。
 //若将AutoreleasePool放在堆上，则需要手动释放
@@ -100,4 +100,3 @@ delete x;
     // xxx
 }
    ```
-
