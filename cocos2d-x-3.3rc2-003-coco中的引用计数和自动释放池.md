@@ -159,7 +159,7 @@ unsigned int Ref::getReferenceCount() const
 # retain release autorelease怎么用？
 * 获得对象后用retain，释放对象用release或者autorelease，就这么简单。
 * 重复下原因：retain计数器加一； release计数器减一；autorelease将对象加入autoreleasepool，在mainLoop下次会调用autoreleasepool的clear导致对象的release被调用(autorelease相当于间接调用release) 。
-* 提一提create函数，coco的2段构造实现，它作的工作：new一个对象，计数器默认为1；将对象放入了autoreleasepool。 故mainLoop下次循环就会被释放。 要想持有，那就create之后调用retain，并在owner的析构函数调用release或autorelease即可。
+* 提一提create函数，coco的2段构造实现，它作的工作：new一个对象，计数器默认为1；将对象放入了autoreleasepool。 故mainLoop下次循环就会被释放。 要想持有，那就create之后调用retain，并在owner的适当地方如析构函数调用release或autorelease即可。
 
 
 # 疑问 TODO
