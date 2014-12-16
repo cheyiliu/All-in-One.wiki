@@ -129,7 +129,8 @@ unsigned int Ref::getReferenceCount() const
 * Ref, Ref* Ref::autorelease(){ PoolManager::getInstance()->getCurrentPool()->addObject(this); return this; }
 * DisplayLinkDirector, void DisplayLinkDirector::mainLoop(){ /*其余代码略*/ PoolManager::getInstance()->getCurrentPool()->clear(); }
 * ApplicationProtocol, virtual ~ApplicationProtocol(){ PoolManager::destroyInstance(); }
-
+* Node, 成员变量 Vector<Node*> _children;
+* Vector, 成员变量std::vector<T> _data; 将引用技术功能和标准库里的vector包装。 ***注意*** AutoreleasePool PoolManager 的成员类型是标准库的类型。
 
 ### 加Log来分析相关流程
 * TODO
