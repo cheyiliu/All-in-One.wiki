@@ -45,3 +45,5 @@ export PATH=$JAVA_HOME/bin:$JAVA_HOME/jre/bin:$PATH
 * [[android-log源码分析]]
 
 * [[android-mediaplayer源码分析]]
+
+* Java Excel API - A Java API to read, write and modify Excel spreadsheets http://www.andykhan.com/jexcelapi/
