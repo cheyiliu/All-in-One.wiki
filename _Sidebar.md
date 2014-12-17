@@ -4,6 +4,7 @@
 
   * **linux c/cpp**
      * [[linux c/cpp 点点滴滴]]
+     * [[smart_ptr]]
      * [[inline]]
      * [[explicit]]
      * [[uid gid euid egid]]
