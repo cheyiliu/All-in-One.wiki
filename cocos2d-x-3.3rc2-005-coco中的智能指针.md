@@ -35,7 +35,6 @@ Section 14.4, Resource Management.
 ### 什么RefPtr
 * 先看3.3final代码中的注释吧
    ```
-/**
  * Wrapper class which maintains a strong reference to a cocos2dx cocos2d::Ref* type object.
  * Similar in concept to a boost smart pointer.
  *
@@ -44,7 +43,7 @@ Section 14.4, Resource Management.
  *
  * The class itself is modelled on C++ 11 std::shared_ptr, and trys to keep some of the methods 
  * and functionality consistent with std::shared_ptr.
- */
+
    ```
 * 概括下上面的注释
    * RefPtr，是沿用了RAII的思想的，以std::shared_ptr为原型的，维护着一个cocos2d::Ref* 类型的包装类。
