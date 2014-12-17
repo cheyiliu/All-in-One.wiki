@@ -10,12 +10,13 @@
    * 粗略的包含了方方面面，从cocos2d到工具到c++等都有介绍
 * programmersguide　http://www.cocos2d-x.org/programmersguide/
 *　***貌似下面的　开发者指南　是上面的　programmersguide　英文文档的翻译***
+* 【开发者指南】附录（1） http://cn.cocos2d-x.org/tutorial/show?id=1888
 * 【开发者指南】第一章：什么是Cocos2d-x http://cn.cocos2d-x.org/tutorial/show?id=1925
 * 【开发者指南】第二章：Cocos2d-x中的基础概念 http://cn.cocos2d-x.org/tutorial/show?id=1926
 * 【开发者指南】第三章：精灵 http://cn.cocos2d-x.org/tutorial/show?id=1989
 * 【开发者指南】第四章：动作 http://cn.cocos2d-x.org/tutorial/show?id=2035
-* 【开发者指南】附录（1） http://cn.cocos2d-x.org/tutorial/show?id=1888
-* 暂无更新 2014.12.13， 这系列不错，期待更新。。。
+* 【开发者指南】第五章：创建和转换场景http://cn.cocos2d-x.org/tutorial/show?id=2047
+* 暂无更新 2014.12.17， 这系列不错，期待更新。。。
 
 
 
