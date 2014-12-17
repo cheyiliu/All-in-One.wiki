@@ -5,6 +5,7 @@
   * **linux c/cpp**
      * [[linux c/cpp 点点滴滴]]
      * [[inline]]
+     * [[explicit]]
      * [[uid gid euid egid]]
      * [[c语言和设计模式]]
      * [[linux下的c语言开发]]
