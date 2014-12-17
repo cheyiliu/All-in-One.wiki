@@ -28,6 +28,7 @@
 
 
 # csdn博客
+* [[cocos JackyStudio]]
 * [[cocos大富翁实战连载]]
 * [[cocos star特530篇]]
 * [[cocos沈大海篇]]
