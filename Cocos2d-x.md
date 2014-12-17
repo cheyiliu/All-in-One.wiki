@@ -21,6 +21,7 @@
 
 
 # 其他网站教程
+* ***皂荚花Cocos2d-x实战*** http://www.zaojiahua.com/
 * ***泰然网教程*** http://www.tairan.com/
 * ***游戏蛮牛教程*** http://www.unitymanual.com/forum.php?gid=103
 
