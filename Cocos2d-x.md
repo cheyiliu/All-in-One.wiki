@@ -26,6 +26,7 @@
 
 
 # csdn博客
+* [[cocos大富翁实战连载]]
 * [[cocos star特530篇]]
 * [[cocos沈大海篇]]
 * [[cocos红孩儿篇]]
