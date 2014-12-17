@@ -30,6 +30,8 @@ Section 14.4, Resource Management.
    1. 定义：智能指针是持有分配在堆上的对象的指针，并能在适当的时候销毁该指针指向的对象的对象。
    2. 思想：别看标准库提供了6种只能指针模版，但他们都是***RAII***思想的实现而已。
 * RAII是什么？大家可参考下面ref中提到的*C++之RAII惯用法*。 简单理解就是：在对象的初始化(构造)时获得资源，在析构时释放资源，并利用栈变量生命期来使构造析构自然而然的发生，从而实现资源的自动管理。
+* 提一提shared_ptr， 因为它和RefPtr有关系。shared_ptr的实现是基于计数器的。具体可查看ref中的'shared_ptr实现原理'
+* 智能指针的用法举例， 请参考*ref*中的'sample of shared_ptr'
 
 
 ### 什么RefPtr
@@ -43,14 +45,15 @@ Section 14.4, Resource Management.
  *
  * The class itself is modelled on C++ 11 std::shared_ptr, and trys to keep some of the methods 
  * and functionality consistent with std::shared_ptr.
-
    ```
 * 概括下上面的注释
-   * RefPtr，是沿用了RAII的思想的，以std::shared_ptr为原型的，维护着一个cocos2d::Ref* 类型的包装类。
+   * RefPtr，是沿用了RAII的思想的，以std::shared_ptr为原型的，维护着一个cocos2d::Ref* 类型的包装类。说白了RefPtr就是coco自己实现的智能指针。
+* TODO
 
 # ref
 * smart_ptr介绍 https://github.com/cheyiliu/All-in-One/wiki/smart_ptr
 * C++之RAII惯用法 http://blog.csdn.net/hunter8777/article/details/6327704
+* shared_ptr实现原理 http://blog.csdn.net/weiwenhp/article/details/8707969
 * sample of shared_ptr https://github.com/cheyiliu/test4c/blob/master/ref_count/TestObjRef.cpp
 * sample of shared_ptr https://github.com/cheyiliu/test4c/blob/master/smart_ptr/shared_ptr.cpp
 * http://cn.cocos2d-x.org/tutorial/show?id=1668
