@@ -45,7 +45,8 @@ Section 14.4, Resource Management.
  *
  * The class itself is modelled on C++ 11 std::shared_ptr, and trys to keep some of the methods 
  * and functionality consistent with std::shared_ptr.
-   ```
+   ```   
+
 * 概括下上面的注释
    * RefPtr，是沿用了RAII的思想的，以std::shared_ptr为原型的，维护着一个cocos2d::Ref* 类型的包装类。说白了RefPtr就是coco自己实现的智能指针。
 * TODO
