@@ -5,6 +5,15 @@
 * ./repo forall -c git stash clear
 
 # git
+
+### git删除远程分支后，本地同步问题
+```
+git branch -r -d orgin/xxx
+git push origin :xxx
+想在的项目组里同步一下，结果发现git pull和git fetch都不能删除remite/origin/xxx。（具体表现是branch -a还显示有远程xxx分支）。后来找了一下资源，再git fetch --help发现有一个参数'-p'可以解决这个问题。
+最后：git fetch -p。搞定。
+```
+
 ### 彻底删除某commit，不保留历史记录
 * git reset --hard sha1-commit-id
 * git push origin HEAD --force  //need the 'force push' permission
