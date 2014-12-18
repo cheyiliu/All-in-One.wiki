@@ -2,7 +2,7 @@
 * 前面分析了coco的独特的内存管理方式-引用计数和auto-release-pool，现在是否可以很happy的敲代码而不用关心内存问题了呢？
 * 答案自然是***NO***，auto-release-pool的实现依赖引用计数(pool在clear的时候，调用的是计数器的release)，而引用计数也仅仅通过retain/release对儿来增持和减少其引用计数。
 程序猿是人啊，他有可能忘记了new/delete中的delete，那么同样的retain/release中的release也当然可能被忘记调用了。
-* 咋办？且看coco的智能指针RefPtr
+* 咋办？且看coco提供的另一重保障-智能指针RefPtr
 
 
 # 智能指针RefPtr
@@ -49,7 +49,10 @@ Section 14.4, Resource Management.
 
 * 概括下上面的注释
    * RefPtr，是沿用了RAII的思想的，以std::shared_ptr为原型的，维护着一个cocos2d::Ref* 类型的包装类。说白了RefPtr就是coco自己实现的智能指针。
-* TODO
+### RefPtr源码查看
+```
+TODO
+```
 
 # ref
 * smart_ptr介绍 https://github.com/cheyiliu/All-in-One/wiki/smart_ptr
