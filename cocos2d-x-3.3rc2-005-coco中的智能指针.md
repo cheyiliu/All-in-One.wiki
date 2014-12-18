@@ -463,6 +463,11 @@ NS_CC_END
 ```
 
 
+### TODO
+1. 验证上面的疑问
+1. 还有些细节的理解，比如代码里的各种类型转换
+
+
 
 # ref
 * smart_ptr介绍 https://github.com/cheyiliu/All-in-One/wiki/smart_ptr
