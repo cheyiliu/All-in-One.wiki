@@ -369,11 +369,11 @@ NS_CC_END
       1. RefPtr<T> & operator = (T * other)
    1. \*重载, eg. (\*p).doXX()
    1. ->重载,eg.   p->doXX()
-   1. RefPtr到T*的转换操作符```inline operator T * () const { return reinterpret_cast<T*>(_ptr); }```
+   1. RefPtr到T\*的转换操作符```inline operator T * () const { return reinterpret_cast<T*>(_ptr); }```
    1. 比较操作符重载==  !=  >  <  <=  >=
    1. 布尔操作符重载(bool) eg: if(p && p->doxx()) {}
    1. get， reset
-   1. weakAssign， eg. RefPtr<cocos2d::Image> image;image.weakAssign(new cocos2d::Image()); 
+   1. weakAssign， eg. ```RefPtr<cocos2d::Image> image;image.weakAssign(new cocos2d::Image()); ```
 
 
 
