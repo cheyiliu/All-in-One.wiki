@@ -204,7 +204,7 @@ public:
     // Since we verify the correct type cast at compile time on construction/assign we don't need to know the type info
     // here. Not needing the type info here enables us to use these operations in inline functions in header files when
     // the type pointed to by this class is only forward referenced.
-    //注释， 操作符重载，TODO，没看懂。。。貌似在标准库里也没这个。。。求指教，用个新成语，不明觉厉 :)
+    //注释， 操作符重载，TODO，没看懂。。。貌似在标准库里也没这个。。。求指教
     inline operator T * () const { return reinterpret_cast<T*>(_ptr); }
     //注释， 操作符重载, eg. (*p).doXX(); 注意对比下一个重载的操作符->
     inline T & operator * () const
@@ -364,7 +364,7 @@ NS_CC_END
       1. RefPtr<T> & operator = (T * other)
    1. *重载, eg. (*p).doXX()
    1. ->重载,eg.   p->doXX()
-   1. inline operator T * () const { return reinterpret_cast<T*>(_ptr); } TODO，不明觉厉
+   1. inline operator T * () const { return reinterpret_cast<T*>(_ptr); } TODO，没明白
    1. 比较操作符重载==  !=  >  <  <=  >=
    1. 布尔操作符重载bool eg: if(p && p->doxx()) {}
    1. get， reset
