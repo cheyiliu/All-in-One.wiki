@@ -5,6 +5,7 @@
   * **linux c/cpp**
      * [[linux c/cpp 点点滴滴]]
      * [[smart_ptr]]
+     * [[C++11中的右值引用&&]]
      * [[inline]]
      * [[explicit]]
      * [[uid gid euid egid]]
