@@ -7,6 +7,7 @@
      * [[smart_ptr]]
      * [[C++11新特性]]
      * [[C++11中的右值引用&&]]
+     * [[强制转换运算符]]
      * [[inline]]
      * [[explicit]]
      * [[uid gid euid egid]]
