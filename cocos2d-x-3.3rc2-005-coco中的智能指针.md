@@ -366,14 +366,97 @@ NS_CC_END
    1. ->重载,eg.   p->doXX()
    1. inline operator T * () const { return reinterpret_cast<T*>(_ptr); } TODO，没明白
    1. 比较操作符重载==  !=  >  <  <=  >=
-   1. 布尔操作符重载bool eg: if(p && p->doxx()) {}
+   1. 布尔操作符重载(bool) eg: if(p && p->doxx()) {}
    1. get， reset
    1. weakAssign， eg. RefPtr<cocos2d::Image> image;image.weakAssign(new cocos2d::Image()); 
 
 
 
 ### 如何用RefPtr
-* TODO
+* 代码片段from RefPtrTest(3.3final)
+```
+片段1
+    // TEST(constructors)
+    {
+        // Default constructor
+        RefPtr<Ref> ref1;
+        CC_ASSERT(nullptr == ref1.get());
+
+        // Parameter constructor
+        RefPtr<__String> ref2(cocos2d::String::create("Hello"));
+        CC_ASSERT(strcmp("Hello", ref2->getCString()) == 0);
+        CC_ASSERT(2 == ref2->getReferenceCount());//create时为1，赋给RefPtr再加了个1，故=2
+
+        // Parameter constructor with nullptr
+        RefPtr<__String> ref3(nullptr);
+        CC_ASSERT((__String*) nullptr == ref3.get());
+        
+        // Copy constructor
+        RefPtr<__String> ref4(ref2);//多了个owner，计数器+1
+        CC_ASSERT(strcmp("Hello", ref4->getCString()) == 0);
+        CC_ASSERT(3 == ref2->getReferenceCount());
+        CC_ASSERT(3 == ref4->getReferenceCount());//ref2 ref4持有同一个对象
+        
+        // Copy constructor with nullptr reference
+        RefPtr<Ref> ref5(ref1);
+        CC_ASSERT((Ref*) nullptr == ref5.get());
+    }
+//超出这个作用域，有内存泄漏吗？
+//ref1 ref3 ref5没持有堆上的资源，不存在泄漏；
+//ref2 ref4持有同一个string 'hello'，他们的生命周期结束时各自release一次。
+//字符串的引用计数=3-2=1，但Ref的释放是计数器等于0时才delete啊，内存泄漏了？！
+//答案是否定的，这就得用之前的auto-release-pool的知识了，因为'hello'在被create的时候被放入了pool里面，
+//所以在mainLoop的下次清理时，会自动被pool释放。
+//这也看出，
+//1. coco的智能指针照上面的用法，针对coco create出来的东西进行管理其实是
+//白搭。真正起作用的是auto-release-pool。(想想一种情况，若智能指针的作用范围放大，那真正起作用的可能就是智能指针了。)
+//2. coco的create机制创建的对象(未被addChild等操作导致计数器变化)可以理解为'临时对象'，
+//这类对象会被pool自动管理释放。
+//3. 所以coco的智能指针RefPtr针对new出来的Ref的子类有个weakAssign方法。(因为new出来的就跟自动释放池一毛钱关系没有，那RefPtr就得全全负责到底了。但矛盾出来了，通过RefPtr的普通构造函数来实现，这个new的对象计数器就跳到2了。然后的然后就是很奇怪的方法weekAssign诞生了。。。如果coco的sdk里面的Ref对象都只能用create方式来创建呢，会不会和谐很多。。。)
+
+
+
+继续片段2
+    // TEST(destructor)
+    {
+        __String * hello = __String::create("Hello");
+        CC_ASSERT(1 == hello->getReferenceCount());
+        
+        {
+            RefPtr<Ref> ref(hello);
+            CC_ASSERT(2 == hello->getReferenceCount());
+        }
+        
+        CC_ASSERT(1 == hello->getReferenceCount());
+    }
+//这段没啥好讲的，再次说明hello是被auto-release-pool释放的。
+
+
+片段3
+    // TEST(assignmentOperator)
+    {
+        // Test basic assignment with pointer
+        RefPtr<__String> ref1;
+        CC_ASSERT((Ref*) nullptr == ref1.get());
+        
+        ref1 = __String::create("World");
+        CC_ASSERT(strcmp("World", ref1->getCString()) == 0);
+        CC_ASSERT(2 == ref1->getReferenceCount());
+        
+        // Assigment back to nullptr
+        __String * world = ref1;
+        CC_ASSERT(2 == world->getReferenceCount());
+       
+       ...略
+    }
+//吸引我注意力的是这句__String * world = ref1; 貌似他就是上面没理解的问题的答案。
+//inline operator T * () const { return reinterpret_cast<T*>(_ptr); } 
+//大胆猜测，难道这是将智能指针转换为原来类型的操作符重载？？
+//TODO 代码验证下，注释掉这个操作符重载，看__String * world = ref1;能跑过不。。。
+
+
+剩下的代码就不挨个看了，，，
+```
 
 
 
