@@ -1,9 +1,13 @@
+
 # 继续看coco的内存管理
 * 前面分析了coco的独特的内存管理方式-引用计数和auto-release-pool，现在是否可以很happy的敲代码而不用关心内存问题了呢？
 * 答案自然是***NO***，auto-release-pool的实现依赖引用计数(pool在clear的时候，调用的是计数器的release)，而引用计数也仅仅通过retain/release对儿来增持和减少其引用计数。
 程序猿是人啊，他有可能忘记了new/delete中的delete，那么同样的retain/release中的release也当然可能被忘记调用了。
 * 咋办？且看coco提供的另一重保障-智能指针RefPtr
 
+
+# 注意事项
+* 在看下面代码的时候，尽量结合coco的完整代码看，因为代码中有符号\* 在markdown语法里面它可能把\*当特殊字符处理了。导致在网页里面显示不出来，影响对源代码的理解。
 
 
 # 智能指针RefPtr
