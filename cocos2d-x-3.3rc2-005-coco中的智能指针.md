@@ -362,7 +362,7 @@ NS_CC_END
       1. RefPtr<T> & operator = (RefPtr<T> && other)
       1. RefPtr<T> & operator = (const RefPtr<T> & other)
       1. RefPtr<T> & operator = (T * other)
-   1. *重载, eg. (*p).doXX()
+   1. \*重载, eg. (\*p).doXX()
    1. ->重载,eg.   p->doXX()
    1. inline operator T * () const { return reinterpret_cast<T*>(_ptr); } TODO，没明白
    1. 比较操作符重载==  !=  >  <  <=  >=
