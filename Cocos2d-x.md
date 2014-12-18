@@ -48,6 +48,5 @@
 1. [[cocos2d-x-3.3rc2 005 coco中的智能指针]]
 1. 以下是 ***TODO***
 1. 消息循环
-1. cocos autorelease 内存管理
 1. cpp-tests代码学习
 1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.android
