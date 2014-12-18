@@ -59,7 +59,7 @@ Section 14.4, Resource Management.
 
 
 ### RefPtr源码分析
-* 注意查看相关注释， 有一处TODO，不明觉厉
+* 注意查看相关注释
 ```
 
 #ifndef __CC_REF_PTR_H__
@@ -478,7 +478,7 @@ NS_CC_END
 
 
 
-# ref
+# 扩展阅读
 * smart_ptr介绍 https://github.com/cheyiliu/All-in-One/wiki/smart_ptr
 * C++之RAII惯用法 http://blog.csdn.net/hunter8777/article/details/6327704
 * shared_ptr实现原理 http://blog.csdn.net/weiwenhp/article/details/8707969
