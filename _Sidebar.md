@@ -5,7 +5,7 @@
   * **linux c/cpp**
      * [[linux c/cpp 点点滴滴]]
      * [[smart_ptr]]
-     * [[C++11系列博文]]
+     * [[C++11新特性]]
      * [[C++11中的右值引用&&]]
      * [[inline]]
      * [[explicit]]
