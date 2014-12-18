@@ -364,7 +364,7 @@ NS_CC_END
       1. RefPtr<T> & operator = (T * other)
    1. \*重载, eg. (\*p).doXX()
    1. ->重载,eg.   p->doXX()
-   1. inline operator T * () const { return reinterpret_cast<T*>(_ptr); } TODO，没明白
+   1. inline operator T \* () const { return reinterpret_cast<T\*>(_ptr); } TODO，没明白
    1. 比较操作符重载==  !=  >  <  <=  >=
    1. 布尔操作符重载(bool) eg: if(p && p->doxx()) {}
    1. get， reset
@@ -450,7 +450,7 @@ NS_CC_END
        ...略
     }
 //吸引我注意力的是这句__String * world = ref1; 貌似他就是上面没理解的问题的答案。
-//inline operator T * () const { return reinterpret_cast<T*>(_ptr); } 
+//inline operator T \* () const { return reinterpret_cast<T\*>(_ptr); } 
 //大胆猜测，难道这是将智能指针转换为原来类型的操作符重载？？
 //TODO 代码验证下，注释掉这个操作符重载，看__String * world = ref1;能跑过不。。。
 
