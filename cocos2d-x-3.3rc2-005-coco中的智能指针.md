@@ -208,7 +208,8 @@ public:
     // Since we verify the correct type cast at compile time on construction/assign we don't need to know the type info
     // here. Not needing the type info here enables us to use these operations in inline functions in header files when
     // the type pointed to by this class is only forward referenced.
-    //注释， 操作符重载，TODO，没看懂。。。貌似在标准库里也没这个。。。求指教
+    //注释， 操作符重载，第一次没看懂。。。貌似在标准库里也没这个。。。
+    //在看测试代码时明白了，这是一个RefPtr到T*的转换操作符
     inline operator T * () const { return reinterpret_cast<T*>(_ptr); }
     //注释， 操作符重载, eg. (*p).doXX(); 注意对比下一个重载的操作符->
     inline T & operator * () const
@@ -368,7 +369,7 @@ NS_CC_END
       1. RefPtr<T> & operator = (T * other)
    1. \*重载, eg. (\*p).doXX()
    1. ->重载,eg.   p->doXX()
-   1. inline operator T \* () const { return reinterpret_cast<T\*>(_ptr); } TODO，没明白
+   1. RefPtr到T*的转换操作符```inline operator T * () const { return reinterpret_cast<T*>(_ptr); }```
    1. 比较操作符重载==  !=  >  <  <=  >=
    1. 布尔操作符重载(bool) eg: if(p && p->doxx()) {}
    1. get， reset
@@ -453,19 +454,27 @@ NS_CC_END
        
        ...略
     }
-//吸引我注意力的是这句__String * world = ref1; 貌似他就是上面没理解的问题的答案。
-//inline operator T \* () const { return reinterpret_cast<T\*>(_ptr); } 
+//吸引我注意力的是这句__String * world = ref1; 貌似他就是上面第一次没理解的问题的答案。
+//inline operator T * () const { return reinterpret_cast<T*>(_ptr); }
 //大胆猜测，难道这是将智能指针转换为原来类型的操作符重载？？
-//TODO 代码验证下，注释掉这个操作符重载，看__String * world = ref1;能跑过不。。。
+//答案是，是滴。。。
 
 
-剩下的代码就不挨个看了，，，
+
+
+
+
+
+剩下的代码就不挨个看了。。。
 ```
 
 
-### TODO
-1. 验证上面的疑问
+
+# TODO
+1. ```inline operator T * () const { return reinterpret_cast<T*>(_ptr); }```是将智能指针转换为T*的操作符重载？
+   * 答案： 是
 1. 还有些细节的理解，比如代码里的各种类型转换
+1. c++功力还得加深， c++在深， java再广， 很有道理
 
 
 
@@ -476,4 +485,4 @@ NS_CC_END
 * 编写移动构造函数 https://github.com/cheyiliu/All-in-One/wiki/C--11%E4%B8%AD%E7%9A%84%E5%8F%B3%E5%80%BC%E5%BC%95%E7%94%A8%26%26
 * sample of shared_ptr https://github.com/cheyiliu/test4c/blob/master/ref_count/TestObjRef.cpp
 * sample of shared_ptr https://github.com/cheyiliu/test4c/blob/master/smart_ptr/shared_ptr.cpp
-* http://cn.cocos2d-x.org/tutorial/show?id=1668
+* 解析Cocos2d-x中的智能指针 http://cn.cocos2d-x.org/tutorial/show?id=1668
