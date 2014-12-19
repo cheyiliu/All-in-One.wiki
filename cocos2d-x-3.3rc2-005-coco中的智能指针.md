@@ -285,7 +285,7 @@ public:
         
     inline void reset()
     {
-    	//注释， 放弃对_ptr对持有。计数-1，并置空。
+    	//注释， 放弃对_ptr对持有。计数-1，并置空。防止重复调用。
         CC_REF_PTR_SAFE_RELEASE_NULL(_ptr);
     }
         
@@ -474,7 +474,33 @@ NS_CC_END
 
 
 # 小结
-
+* 两段构造方式create+Ref+pool，使create出的对象像个栈上的局部变量。
+   * (mainLoop下次清理pool时自动删除)
+* 两段构造方式create+Ref+pool+RefPtr，使得create出的对象有两个保姆照顾了。
+   * (要么mainLoop下次清理pool时自动删除，要么被智能指针删除，取决于智能指针的生命周期了)
+* new+Ref+RefPtr，RefPtr提供了个weakAssign方法用于这种创建方式。
+   * (被智能指针全权负责)
+* 不像shared_ptr的引用计数外部不能访问，在coco中使用RefPtr就要小心操作retain/release了
+   * eg
+   ```
+   auto str=new __String(“Hello”);
+   RefPtr<__String> ptr;
+   ptr.weakAssign(str);
+   str.release();        //原则，既然交个智能指针负责了，操作就要直接对智能指针进行操作。不要再对原始指针操作。
+   (*ptr)->getCString(); //访问野指针，将会报错
+   ```
+* RefPtr提供了一个操作符号重载，允许智能指针转换为原始指针，也增加了误用的风险。
+* 在开发时也可以用shared_ptr。
+* 提一提一个例子，来自coco网站
+  ```
+  RefPtr<__String> ptr1(new __String(“Hello”)); //引用计数2
+  RefPtr<__String> ptr2;
+  ptr2.weakAssign(ptr1); //引用计数2
+  ptr2.reset(); //引用计数1
+  ptr2.reset(); //被释放 --------->3.3中，这里是不会有影响的，因为上面reset的时候，已经将指针置空。 或许是曾经某个版本的bug，fix了。
+  (*ptr1)->getCString(); //导致错误---->故这里没问题
+  ```
+* 最后，前方一定有各种陷阱等着你我。。。加油！
 
 
 
