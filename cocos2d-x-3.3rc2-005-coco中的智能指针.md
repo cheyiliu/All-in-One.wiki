@@ -417,7 +417,11 @@ NS_CC_END
 //白搭。真正起作用的是auto-release-pool。(想想一种情况，若智能指针的作用范围放大，那真正起作用的可能就是智能指针了。)
 //2. coco的create机制创建的对象(未被addChild等操作导致计数器变化)可以理解为'临时对象'，
 //这类对象会被pool自动管理释放。
-//3. 所以coco的智能指针RefPtr针对new出来的Ref的子类有个weakAssign方法。(因为new出来的就跟自动释放池一毛钱关系没有，那RefPtr就得全全负责到底了。但矛盾出来了，通过RefPtr的普通构造函数来实现，这个new的对象计数器就跳到2了。然后的然后就是很奇怪的方法weekAssign诞生了。。。如果coco的sdk里面的Ref对象都只能用create方式来创建呢，会不会和谐很多。。。)
+//3. 所以coco的智能指针RefPtr针对new出来的Ref的子类有个weakAssign方法。
+//(因为new出来的就跟自动释放池一毛钱关系没有，那RefPtr就得全全负责到底了
+//。但矛盾出来了，通过RefPtr的普通构造函数来实现，这个new的对象计数器就跳到2了。
+//然后的然后就是很奇怪的方法weekAssign诞生了。。。
+//如果coco的sdk里面的Ref对象都只能用create方式来创建呢，会不会和谐很多。。。)
 
 
 
@@ -469,12 +473,15 @@ NS_CC_END
 ```
 
 
+# 小结
+
+
+
 
 # TODO
 1. ```inline operator T * () const { return reinterpret_cast<T*>(_ptr); }```是将智能指针转换为T*的操作符重载？
    * 答案： 是
 1. 还有些细节的理解，比如代码里的各种类型转换
-1. 小结下
 
 
 
