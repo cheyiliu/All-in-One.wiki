@@ -307,7 +307,12 @@ public:
      *
      * E.G:
      *      RefPtr<cocos2d::Image> image;
-     *      image.weakAssign(new cocos2d::Image());//new Image的时候，计数器已经是1了，且owner只有image。 故image这个智能指针不能在给他计数器+1.
+     *      image.weakAssign(new cocos2d::Image());
+//注意weakAssign的参数是一个引用，这里的计数器变化过程是：
+//new image时，计数器是1；调用weakAssign时构造一个临时的RefPtr对象，调用构造函数inline RefPtr(T * ptr)，计数器+1；
+//weakAssign函数调用结束，临时对象生命周期结束，计数器-1。
+//weakAssign函数调用结束后,image的计数器=1
+//以上已经加log验证。
      *
      * Instead of:
      *      RefPtr<cocos2d::Image> image;
@@ -499,14 +504,12 @@ NS_CC_END
   ptr2.reset(); //引用计数1
   ptr2.reset(); //被释放 --------->3.3中，这里是不会有影响的，因为上面reset的时候，已经将指针置空。 或许是曾经某个版本的bug，fix了。
   (*ptr1)->getCString(); //导致错误---->故这里没问题
-   ```
+   ```   
 * 最后，前方一定有各种陷阱等着你我。。。加油！
 
 
 
 # TODO
-1. ```inline operator T * () const { return reinterpret_cast<T*>(_ptr); }```是将智能指针转换为T*的操作符重载？
-   * 答案： 是
 1. 还有些细节的理解，比如代码里的各种类型转换
 
 
