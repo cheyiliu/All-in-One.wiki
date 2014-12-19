@@ -1,4 +1,6 @@
 # java android
+* INSTALL_FAILED_CONTAINER_ERROR
+   * 当工程使用android:installLocation="preferExternal" 时，某些时候会出现。 解决办法：修改为android:installLocation="auto" 即可
 * 环境变量 .profile
    ```
 #export ANDROID_HOME=/home/housy/adt-bundle-linux-x86-20130219/sdk/
