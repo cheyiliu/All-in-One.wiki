@@ -474,7 +474,7 @@ NS_CC_END
 1. ```inline operator T * () const { return reinterpret_cast<T*>(_ptr); }```是将智能指针转换为T*的操作符重载？
    * 答案： 是
 1. 还有些细节的理解，比如代码里的各种类型转换
-1. c++功力还得加深， c++在深， java再广， 很有道理
+1. 小结下
 
 
 
