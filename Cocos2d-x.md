@@ -9,7 +9,7 @@
 * http://cn.cocos2d-x.org/article
    * 粗略的包含了方方面面，从cocos2d到工具到c++等都有介绍
 * programmersguide　http://www.cocos2d-x.org/programmersguide/
-*　***貌似下面的　开发者指南　是上面的　programmersguide　英文文档的翻译***
+* 貌似下面的　***开发者指南***　是上面的　***programmersguide***　英文文档的翻译
 * 【开发者指南】附录（1） http://cn.cocos2d-x.org/tutorial/show?id=1888
 * 【开发者指南】第一章：什么是Cocos2d-x http://cn.cocos2d-x.org/tutorial/show?id=1925
 * 【开发者指南】第二章：Cocos2d-x中的基础概念 http://cn.cocos2d-x.org/tutorial/show?id=1926
@@ -21,9 +21,9 @@
 
 
 # 其他网站教程
-* ***皂荚花Cocos2d-x实战*** http://www.zaojiahua.com/
-* ***泰然网教程*** http://www.tairan.com/
-* ***游戏蛮牛教程*** http://www.unitymanual.com/forum.php?gid=103
+* 皂荚花Cocos2d-x实战 http://www.zaojiahua.com/
+* 泰然网教程 http://www.tairan.com/
+* 游戏蛮牛教程 http://www.unitymanual.com/forum.php?gid=103
 
 
 
