@@ -1,4 +1,5 @@
 # java android
+* [[jdk7安装及环境配置]]
 * INSTALL_FAILED_CONTAINER_ERROR
    * 当工程使用android:installLocation="preferExternal" 时，某些时候会出现。 解决办法：修改为android:installLocation="auto" 即可
 * 环境变量 .profile
