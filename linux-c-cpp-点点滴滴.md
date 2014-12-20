@@ -1,4 +1,6 @@
 # c c++ linux
+* [[windows下制作ubuntu的u盘启动盘]]
+
 * [[unrecognized command line option “-std=c++11”]]
 
 * [[c/cpp open source]]
