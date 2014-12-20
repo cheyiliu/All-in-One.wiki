@@ -8,5 +8,6 @@
     6  java -version
     7  sudo update-alternatives --config java
    ```
+
 4. 大功告成
 
