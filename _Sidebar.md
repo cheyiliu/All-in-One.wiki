@@ -112,11 +112,6 @@
      * [[git & repo cmd]]
 
 
-  * **读书笔记**
-     * [[阅读 Android内核剖析 柯元旦]]
-     * [[阅读 Linux System Programming]]
-
-
   * **其他**
      * [[note]]
      * [processon](https://www.processon.com/network)
