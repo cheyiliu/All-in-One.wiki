@@ -46,10 +46,13 @@
 1. [[cocos2d-x-3.3rc2 003 coco中的引用计数和自动释放池]]
 1. [[cocos2d-x-3.3rc2 004 coco中的引用计数和自动释放池-ReleasePoolTest]]
 1. [[cocos2d-x-3.3rc2 005 coco中的智能指针]]
+1. [[cocos2d-x-3.3-006-核心概念和相关类]]
 1. 以下是 ***TODO***
+   1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
+1. 核心概念和相关类
 1. 消息循环
 1. cpp-tests代码学习
-1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.android
+1. coco如何为android平台提供的封装
 
 
 
