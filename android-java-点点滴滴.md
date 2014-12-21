@@ -1,7 +1,8 @@
 # java android
+* [[阅读 Android内核剖析 柯元旦]]
+
 * [[jdk7安装及环境配置]]
-* INSTALL_FAILED_CONTAINER_ERROR
-   * 当工程使用android:installLocation="preferExternal" 时，某些时候会出现。 解决办法：修改为android:installLocation="auto" 即可
+
 * 环境变量 .profile
    ```
 #export ANDROID_HOME=/home/housy/adt-bundle-linux-x86-20130219/sdk/
@@ -15,6 +16,10 @@ export JAVA_HOME=/usr/lib/jvm/jdk1.7.0_51
 export CLASSPATH=.:$JAVA_HOME/lib:$JAVA_HOME/jre/lib:$CLASSPATH  
 export PATH=$JAVA_HOME/bin:$JAVA_HOME/jre/bin:$PATH  
    ```
+
+
+* INSTALL_FAILED_CONTAINER_ERROR
+   * 当工程使用android:installLocation="preferExternal" 时，某些时候会出现。 解决办法：修改为android:installLocation="auto" 即可
 
 * framework/base/preloaded-classes 该文件包含若干预加载的class。 曾经改过一个bug， ANR相关的， 一个控件类初始化时有大量浮点运算， 导致偶尔发生ANR， 研究后将该类放到预加载类中， 问题得以解决。
 
