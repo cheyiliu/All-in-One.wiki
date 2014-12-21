@@ -39,7 +39,7 @@
 
 
 
-# 我的cocos2d-x-3.3rc2之旅
+# 我的coco-3.x之旅
 1. [[cocos2d-x-3.3rc2 000 run testCpp]]
 1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
 1. [[cocos2d-x-3.3rc2 002 coco里的c++两段构造]]
