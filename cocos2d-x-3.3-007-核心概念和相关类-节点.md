@@ -31,9 +31,6 @@ Node is the base element of the Scene Graph. Elements of the Scene Graph must be
 ### setter getter for Properties
 * zOrder scale position skew rotation AnchorPoint ContentSize ...
 
-### parent操作
-* set remove
-
 ### tag and name
 * set get
 
@@ -45,6 +42,9 @@ Node is the base element of the Scene Graph. Elements of the Scene Graph must be
 
 ### shader
 * get set
+
+### parent操作
+* set remove
 
 ### child操作
 * add remove get sort
