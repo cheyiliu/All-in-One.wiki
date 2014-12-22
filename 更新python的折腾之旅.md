@@ -14,6 +14,7 @@ chmod u+s sudo；chmod a+x sudo；
 重启恢复正常。。。
 
 当然不能白折腾，得总结下如何更新python，我现在要在ubuntu10.04上更新个Python-2.7.5，步骤列举如下：
+```
 1. wget http://www.python.org/ftp/python/2.7.5/Python-2.7.5.tgz
 2. tar -zxvf Python-2.7.5.tgz
 3. 拷贝到/usr/local/python2.7.5
@@ -22,3 +23,4 @@ chmod u+s sudo；chmod a+x sudo；
 6. sudo make install
 7. cd usr/bin/ && sudo rm python
 8. sudo ln -s /usr/local/Python-2.7.5/python ./python
+```
