@@ -24,3 +24,5 @@ chmod u+s sudo；chmod a+x sudo；
 7. cd usr/bin/ && sudo rm python
 8. sudo ln -s /usr/local/Python-2.7.5/python ./python
 ```
+
+但重新启动后输入法调不出来，ibus设置掉不出来。还原python到系统自带的2.6版本，重启后恢复正常。。。。
