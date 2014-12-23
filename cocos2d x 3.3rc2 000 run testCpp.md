@@ -18,7 +18,7 @@
 
 
 ### ***后记***
-* 更新ubuntu到14.04，方法见[[windows下制作ubuntu的u盘启动盘]]
+* 更新ubuntu到14.04，方法见[[windows下制作ubuntu的u盘启动盘]]， coco3.3
 * run test app运行命令，在安装deps的时候多试了好多次才成功的
 ```
 $ cd cocos2d-x/build
