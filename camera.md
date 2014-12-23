@@ -5,6 +5,7 @@
 # demo
 ### 调用系统自带相机拍照或录像
 * https://github.com/cheyiliu/camera/tree/master/camera_photobyintent (拍照 录像)
+* [[视频编辑]]
 
 ### 调用API自己实现
 * https://github.com/cheyiliu/camera/tree/master/camera_photobycamera (拍照)
