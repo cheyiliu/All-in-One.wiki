@@ -30,21 +30,3 @@
 
 ### 缩放因子，屏幕适配
 * setContentScaleFactor getContentScaleFactor 
-
-### 一些成员变量
-```
-std::stack<Mat4> _modelViewMatrixStack;
-std::stack<Mat4> _projectionMatrixStack;
-std::stack<Mat4> _textureMatrixStack; 
-Projection _projection;
-
-Scheduler *_scheduler;
-ActionManager *_actionManager;
-EventDispatcher* _eventDispatcher;
-GLView *_openGLView;
-Renderer *_renderer;
-Console *_console;
-
-Scene *_runningScene;
-Vector<Scene*> _scenesStack;
-```
