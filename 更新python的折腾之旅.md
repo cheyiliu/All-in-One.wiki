@@ -25,4 +25,4 @@ chmod u+s sudo；chmod a+x sudo；
 8. sudo ln -s /usr/local/Python-2.7.5/python ./python
 ```
 
-但重新启动后输入法调不出来，ibus设置掉不出来。还原python到系统自带的2.6版本，重启后恢复正常。。。。
+但重新启动后输入法调不出来，ibus设置掉不出来。还原python到系统自带的2.6版本，重启后恢复正常。。。。对于ubuntu来说，很多东西依赖某个版本的python，千万别乱升级了。python的版本还是原装的好使！
