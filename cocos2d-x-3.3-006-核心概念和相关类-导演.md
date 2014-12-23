@@ -3,7 +3,7 @@
 * 继承自Ref
 * 子类DisplayLinkDirector
 
-# Director主要功能及对应函数(public API)
+# 主要API
 ### main Window相关
 * setOpenGLView getOpenGLView getWinSize getWinSizeInPixels getVisibleSize
 
