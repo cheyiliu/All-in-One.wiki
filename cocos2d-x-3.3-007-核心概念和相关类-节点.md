@@ -68,4 +68,5 @@ Node is the base element of the Scene Graph. Elements of the Scene Graph must be
 * setPhysicsBody  getPhysicsBody removeFromPhysicsWorld
 
 
-
+# 扩展阅读
+* http://www.cnblogs.com/mmidd/p/3761290.html
