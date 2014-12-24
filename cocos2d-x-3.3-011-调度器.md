@@ -27,9 +27,11 @@
 * 基本数据结构
    * 针对update(每1帧调用1次)由3(_updatesNegList _updates0List _updatesPosList)个双向链表来维护(Scheduler::update调用时，遍历这三个链表来区分优先级)，同时提供了辅助_hashForUpdates来实现快速查找，删除等。相关构建函数(removeUpdateFromHash appendIn )
    * 针对非update的定时器由hash表维护，表头struct _hashSelectorEntry *_hashForTimers; hash表的每一项有一个ccArray timers，用来存放callback和timer相关属性。
+   * 上面的hash结构由uthash实现。
 
 
 # 扩展阅读
+* uthash, https://github.com/troydhanson/uthash
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/scheduler/zh.md
 * 推荐 http://www.cnblogs.com/mmidd/p/3768452.html
 
