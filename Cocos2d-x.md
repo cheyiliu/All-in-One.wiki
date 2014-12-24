@@ -3,6 +3,7 @@
 * https://github.com/cocos2d/cocos2d-x
 
 
+
 # 官方文档
 * ***触控科技cocos文档 很全 强烈推荐*** https://github.com/chukong/cocos-docs
 * 官方API http://cn.cocos2d-x.org/doc/cocos2d-x-3.0/index.html
@@ -17,6 +18,27 @@
 * 【开发者指南】第四章：动作 http://cn.cocos2d-x.org/tutorial/show?id=2035
 * 【开发者指南】第五章：创建和转换场景http://cn.cocos2d-x.org/tutorial/show?id=2047
 * 暂无更新 2014.12.17， 这系列不错，期待更新。。。
+
+
+
+# 我的coco-3.x之旅
+1. [[cocos2d-x-3.3rc2 000 run testCpp]]
+1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
+1. [[cocos2d-x-3.3rc2 002 coco里的c++两段构造]]
+1. [[cocos2d-x-3.3rc2 003 coco中的引用计数和自动释放池]]
+1. [[cocos2d-x-3.3rc2 004 coco中的引用计数和自动释放池-ReleasePoolTest]]
+1. [[cocos2d-x-3.3rc2 005 coco中的智能指针]]
+1. [[cocos2d-x-3.3-006-核心概念和相关类-导演]]
+1. [[cocos2d-x-3.3-007-核心概念和相关类-节点]]
+1. [[cocos2d-x-3.3-008-核心概念和相关类-场景]]
+1. [[cocos2d-x-3.3-009-核心概念和相关类-层]]
+1. [[cocos2d-x-3.3-010-核心概念和相关类-精灵]]
+1. [[cocos2d-x-3.3-011-调度器]]
+1. 以下是 ***TODO***
+   1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
+1. 事件处理
+1. cpp-tests代码学习
+1. coco如何为android平台提供的封装
 
 
 
@@ -38,30 +60,6 @@
 
 
 
-
-# 我的coco-3.x之旅
-1. [[cocos2d-x-3.3rc2 000 run testCpp]]
-1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
-1. [[cocos2d-x-3.3rc2 002 coco里的c++两段构造]]
-1. [[cocos2d-x-3.3rc2 003 coco中的引用计数和自动释放池]]
-1. [[cocos2d-x-3.3rc2 004 coco中的引用计数和自动释放池-ReleasePoolTest]]
-1. [[cocos2d-x-3.3rc2 005 coco中的智能指针]]
-1. [[cocos2d-x-3.3-006-核心概念和相关类-导演]]
-1. [[cocos2d-x-3.3-007-核心概念和相关类-节点]]
-1. [[cocos2d-x-3.3-008-核心概念和相关类-场景]]
-1. [[cocos2d-x-3.3-009-核心概念和相关类-层]]
-1. [[cocos2d-x-3.3-010-核心概念和相关类-精灵]]
-1. [[cocos2d-x-3.3-011-调度器]]
-1. 以下是 ***TODO***
-   1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
-1. 核心概念和相关类
-1. 消息循环
-1. cpp-tests代码学习
-1. coco如何为android平台提供的封装
-
-
-
 # 工具
 * [[coco工具篇]]
-
 
