@@ -10,8 +10,8 @@
 
 
 # schedule参数类型
-*　ccSchedulerFunc：　CCScheduler.h:typedef std::function<void(float)> ccSchedulerFunc;
-*　SEL_SCHEDULE：　CCRef.h:typedef void (Ref::*SEL_SCHEDULE)(float);
+* ccSchedulerFunc：　CCScheduler.h:typedef std::function<void(float)> ccSchedulerFunc;
+* SEL_SCHEDULE：　CCRef.h:typedef void (Ref::*SEL_SCHEDULE)(float);
 
 
 # 本质
