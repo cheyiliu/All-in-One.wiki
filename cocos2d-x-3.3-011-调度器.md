@@ -26,3 +26,4 @@
 
 # 扩展阅读
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/scheduler/zh.md
+* 推荐 http://www.cnblogs.com/mmidd/p/3768452.html
