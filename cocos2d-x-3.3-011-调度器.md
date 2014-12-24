@@ -20,3 +20,4 @@
 
 # 扩展阅读
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/scheduler/zh.md
+* http://blog.csdn.net/jackystudio/article/details/12848473
