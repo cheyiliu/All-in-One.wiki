@@ -38,7 +38,25 @@
 //注释：在这里最终回调到listener->_onEvent(event);
 ```
 
-* 有一处例外， EventListenerTouch的_onEvent在init的时候传入的是nullptr， 故在dispatchEvent的时候， 有个专门的函数dispatchTouchEvent用来处理touch事件的回调。
+* 回调过程概括为：
+```
+Director::getInstance()->getEventDispatcher()->dispatchEvent(&event);
+listener->_onEvent(event);
+_onEvent里面在调用更细分的事件函数，eg. onMouseMove
+```
+有一处例外就是， EventListenerTouch的_onEvent在init的时候传入的是nullptr， 故在dispatchEvent的时候， 有个专门的函数dispatchTouchEvent用来处理touch事件的回调。
+
+
+
+
+# NOTE
+* 导演类全局实例化了一个EventDispatcher
+
+
+
+# TODO
+* EventDispatcher里的派发管理逻辑
+
 
 
 # 扩展阅读
