@@ -62,3 +62,4 @@ _onEvent里面在调用更细分的事件函数，eg. onMouseMove
 # 扩展阅读
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/event-dispatcher/zh.md
 * http://www.cnblogs.com/mmidd/p/3782484.html
+* 观察者模式 https://github.com/cheyiliu/test4java/blob/master/src/test/design/pattern/behavior/testObserver.java
