@@ -4,7 +4,9 @@
 * 谁派发事件？ EventDispatcher分发器，核心方法dispatchEvent，(导演类全局实例化了一个EventDispatcher)
 * 谁产生事件？ 对接的各平台和coco框架以及自定义。在目录cocos2d-x-3.3/cocos/下， 执行命令ack dispatchEvent便知
 * 事件优先级(后面源码分析将验证)
-   * 总原则， A lower priority will be called before the ones that have a higher value.
+   * 总原则
+      * A lower priority will be called before the ones that have a higher value.
+      * 对于SceneGraphPriority(优先级0)，高的 Z Order 的节点优先于低的 Z Order 节点，这样确保前面的元素获取触控事件。
    * 优先级0: The priority of scene graph will be fixed value 0
    * 优先级1: Custom event will use a fixed priority of 1.
    * 优先级N: 由```addEventListenerWithFixedPriority(EventListener* listener, int fixedPriority);```指定
@@ -375,6 +377,7 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
         {
             // priority == 0, scene graph priority
 //优先级为0的顺序决定于visitTarget中的算法
+//TODO visitTarget
             for (auto& l : *sceneGraphPriorityListeners)
             {
                 if (l->isEnabled() && !l->isPaused() && l->isRegistered() && onEvent(l))
@@ -414,4 +417,5 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
 # 扩展阅读
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/event-dispatcher/zh.md
 * http://www.cnblogs.com/mmidd/p/3782484.html
+* http://www.cnblogs.com/haogj/p/3784896.html
 * 观察者模式 https://github.com/cheyiliu/test4java/blob/master/src/test/design/pattern/behavior/testObserver.java
