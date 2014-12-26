@@ -378,7 +378,7 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
         {
             // priority == 0, scene graph priority
 //优先级为0的顺序决定于visitTarget中的算法
-//TODO visitTarget
+
             for (auto& l : *sceneGraphPriorityListeners)
             {
                 if (l->isEnabled() && !l->isPaused() && l->isRegistered() && onEvent(l))
@@ -413,6 +413,14 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
 }
 
 ```
+
+
+
+
+# TODO
+* visitTarget, 想必和z-order排序相关了
+
+
 
 
 # 扩展阅读
