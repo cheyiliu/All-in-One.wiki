@@ -9,7 +9,7 @@
       * 对于SceneGraphPriority(优先级0)，高的 Z Order 的节点优先于低的 Z Order 节点，这样确保前面的元素获取触控事件。
    * 优先级0: The priority of scene graph will be fixed value 0
    * 优先级1: Custom event will use a fixed priority of 1.
-   * 优先级N: 由```addEventListenerWithFixedPriority(EventListener* listener, int fixedPriority);```指定
+   * 优先级N: 由```addEventListenerWithFixedPriority(EventListener* listener, int fixedPriority);```指定，但不能指定为0。
 
 
 
@@ -294,6 +294,7 @@ void EventDispatcher::removeEventListener(EventListener* listener)
 
 //其他remove函数也类似，略过
 ```
+
 ### dispatchEvent
 ```
 
