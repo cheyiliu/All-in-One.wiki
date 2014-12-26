@@ -374,6 +374,7 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
         if (!shouldStopPropagation)
         {
             // priority == 0, scene graph priority
+//优先级为0的顺序决定于visitTarget中的算法
             for (auto& l : *sceneGraphPriorityListeners)
             {
                 if (l->isEnabled() && !l->isPaused() && l->isRegistered() && onEvent(l))
