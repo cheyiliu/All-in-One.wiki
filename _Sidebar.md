@@ -3,6 +3,7 @@
 
 
   * **linux c/cpp**
+     * [cppreference.com/](http://en.cppreference.com/w/)
      * [[linux c/cpp 点点滴滴]]
      * [[smart_ptr]]
      * [[C++11新特性]]
