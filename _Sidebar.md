@@ -70,8 +70,10 @@
      * 模式匹配
         * [[KMP]]
         * [[Brute-Force]]
-
+     * 最短路径算法
+        * [[Dijkstra and Floyd算法]]
  
+
   * **graphics**
      * [[Android OpenGL ES 教程]]
      * [[Cocos2d-x]]
