@@ -416,6 +416,7 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
 
 
 # 扩展阅读
+* http://cn.cocos2d-x.org/tutorial/show?id=2154
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/event-dispatcher/zh.md
 * http://www.cnblogs.com/mmidd/p/3782484.html
 * http://www.cnblogs.com/haogj/p/3784896.html
