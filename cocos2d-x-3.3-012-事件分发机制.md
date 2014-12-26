@@ -3,6 +3,11 @@
 * 谁监听事件？ EventListener及子类EventListenerXXX，核心成员_onEvent
 * 谁派发事件？ EventDispatcher分发器，核心方法dispatchEvent，(导演类全局实例化了一个EventDispatcher)
 * 谁产生事件？ 对接的各平台和coco框架以及自定义。在目录cocos2d-x-3.3/cocos/下， 执行命令ack dispatchEvent便知
+* 事件优先级(后面源码分析将验证)
+   * 总原则， A lower priority will be called before the ones that have a higher value.
+   * 优先级0: The priority of scene graph will be fixed value 0
+   * 优先级1: Custom event will use a fixed priority of 1.
+   * 优先级N: 由```addEventListenerWithFixedPriority(EventListener* listener, int fixedPriority);```指定
 
 
 
@@ -50,9 +55,243 @@ _onEvent里面在调用更细分的事件函数，eg. onMouseMove
 
 
 
-
 # 注册和回调相关源码
-* TODO
+### addEventListener
+```
+EventListenerCustom* EventDispatcher::addCustomEventListener(const std::string &eventName,
+		const std::function<void(EventCustom*)>& callback)
+{
+	EventListenerCustom *listener = EventListenerCustom::create(eventName, callback);
+//优先级1，自定义事件
+	addEventListenerWithFixedPriority(listener, 1);
+
+	return listener;
+}
+
+void EventDispatcher::addEventListenerWithFixedPriority(EventListener* listener, int fixedPriority)
+{
+	CCASSERT(listener, "Invalid parameters.");
+	CCASSERT(!listener->isRegistered(), "The listener has been registered.");
+//优先级0被系统暂用，和scene graph相关
+	CCASSERT(fixedPriority != 0, "0 priority is forbidden for fixed priority since it's used for scene graph based priority.");
+
+//必要的检查，看具体实现，主要判断是否设置回调函数
+	if (!listener->checkAvailable())
+	return;
+
+	listener->setAssociatedNode(nullptr);
+	listener->setFixedPriority(fixedPriority);
+	listener->setRegistered(true);
+	listener->setPaused(false);
+//稍候看这个函数
+	addEventListener(listener);
+}
+
+void EventDispatcher::addEventListenerWithSceneGraphPriority(EventListener* listener, Node* node)
+{
+	CCASSERT(listener && node, "Invalid parameters.");
+//防止重复注册
+	CCASSERT(!listener->isRegistered(), "The listener has been registered.");
+//必要的检查，看具体实现，主要判断是否设置回调函数
+	if (!listener->checkAvailable())
+	return;
+
+	listener->setAssociatedNode(node);
+	listener->setFixedPriority(0);//优先级0
+	listener->setRegistered(true);
+//稍候看这个函数
+	addEventListener(listener);
+}
+
+//上面几个api都调用到这个protected的函数了
+void EventDispatcher::addEventListener(EventListener* listener)
+{
+//_inDispatch的取值含义，它代表有几个事件正在被派发
+//0代表EventDispatcher正闲着
+//n代表EventDispatcher正在派发n个事件
+//(相关代码见dispatchEvent方法里的栈变量DispatchGuard guard(_inDispatch);)
+
+	if (_inDispatch == 0)//正闲着，则强制加入
+	{
+		forceAddEventListener(listener);
+	}
+	else
+	{//EventDispatcher忙呢，先放在_toAddedListeners
+		_toAddedListeners.push_back(listener);
+	}
+
+	listener->retain();
+}
+
+
+
+
+void EventDispatcher::forceAddEventListener(EventListener* listener)
+{
+	EventListenerVector* listeners = nullptr;
+	EventListener::ListenerID listenerID = listener->getListenerID();
+	//_listenerMap是用于存放所用的监听器的
+	//map的key是监听器id，value是一个容器。
+	//每一类监听器的id一样，是个字符串，监听器的静态成员
+	//先找id，也就是先找有这类监听器注册过没
+	auto itr = _listenerMap.find(listenerID);
+	if (itr == _listenerMap.end())
+	{//没注册过，在map里插入一项(不是插入的这个监听器，注意_listenerMap的结构)
+
+		listeners = new (std::nothrow) EventListenerVector();
+		_listenerMap.insert(std::make_pair(listenerID, listeners));
+	}
+	else
+	{//注册过，取得这类型的监听器容器，本质是个vector
+		listeners = itr->second;
+	}
+
+	//往这个类型的监听器容器里放入这个监听器
+	listeners->push_back(listener);
+
+	if (listener->getFixedPriority() == 0)
+	{//优先级为0的处理，先setDirty，更新_priorityDirtyFlagMap
+		setDirty(listenerID, DirtyFlag::SCENE_GRAPH_PRIORITY);
+
+		auto node = listener->getAssociatedNode();
+		CCASSERT(node != nullptr, "Invalid scene graph priority!");
+
+		//再将这个listener放入到另外一个成员中(_nodeListenersMap)
+		//作用我猜测是作为一个辅助数据，空间换时间
+		associateNodeAndEventListener(node, listener);
+
+		if (node->isRunning())
+		{
+			//resume
+			resumeEventListenersForTarget(node);
+		}
+	}
+	else
+	{
+		setDirty(listenerID, DirtyFlag::FIXED_PRIORITY);
+	}
+}
+
+```
+* 小结下addEventListener，public的API都调用到addEventListener，将监听器存储到map，针对SceneGraphPriority有额外的辅助数据变量。并设置dirty。
+* 留个TODO，setDirty干嘛的？新加入监听器后，设置dirty标志，在派发事件时会先对对应类型监听器按优先级排序，见_priorityDirtyFlagMap和sortEventListeners, dispatchEvent
+
+
+### removeEventListener
+```
+
+void EventDispatcher::removeEventListener(EventListener* listener)
+{
+	if (listener == nullptr)
+	return;
+
+	bool isFound = false;
+
+	//定义一个回调对象，作用是断开和node的联系，并从容器中清除
+	auto removeListenerInVector = [&](std::vector<EventListener*>* listeners) {
+		if (listeners == nullptr)
+		return;
+
+		for (auto iter = listeners->begin(); iter != listeners->end(); ++iter)
+		{
+			auto l = *iter;
+			if (l == listener)
+			{
+				CC_SAFE_RETAIN(l);
+				l->setRegistered(false);
+				if (l->getAssociatedNode() != nullptr)
+				{
+					//断开和node的联系
+					dissociateNodeAndEventListener(l->getAssociatedNode(), l);
+					l->setAssociatedNode(nullptr); // nullptr out the node pointer so we don't have any dangling pointers to destroyed nodes.
+				}
+
+				if (_inDispatch == 0)
+				{
+					listeners->erase(iter);//从容器中清除
+					CC_SAFE_RELEASE(l);//不一定和CC_SAFE_RETAIN配对呢? 后面代码还有一次release
+				}
+
+				isFound = true;
+				break;
+			}
+		}
+	};
+
+	//从map的结构中找吧
+	for (auto iter = _listenerMap.begin(); iter != _listenerMap.end();)
+	{
+		auto listeners = iter->second;
+		auto fixedPriorityListeners = listeners->getFixedPriorityListeners();
+		auto sceneGraphPriorityListeners = listeners->getSceneGraphPriorityListeners();
+
+		removeListenerInVector(sceneGraphPriorityListeners);
+		if (isFound)
+		{
+			// fixed #4160: Dirty flag need to be updated after listeners were removed.
+			setDirty(listener->getListenerID(), DirtyFlag::SCENE_GRAPH_PRIORITY);
+		}
+		else
+		{
+			removeListenerInVector(fixedPriorityListeners);
+			if (isFound)
+			{
+				setDirty(listener->getListenerID(), DirtyFlag::FIXED_PRIORITY);
+			}
+		}
+
+#if CC_NODE_DEBUG_VERIFY_EVENT_LISTENERS
+		CCASSERT(_inDispatch != 0 ||
+				!sceneGraphPriorityListeners ||
+				std::count(sceneGraphPriorityListeners->begin(), sceneGraphPriorityListeners->end(), listener) == 0,
+				"Listener should be in no lists after this is done if we're not currently in dispatch mode.");
+
+		CCASSERT(_inDispatch != 0 ||
+				!fixedPriorityListeners ||
+				std::count(fixedPriorityListeners->begin(), fixedPriorityListeners->end(), listener) == 0,
+				"Listener should be in no lists after this is done if we're not currently in dispatch mode.");
+#endif
+
+		if (iter->second->empty())
+		{
+			_priorityDirtyFlagMap.erase(listener->getListenerID());
+			auto list = iter->second;
+			iter = _listenerMap.erase(iter);
+			CC_SAFE_DELETE(list);
+		}
+		else
+		{
+			++iter;
+		}
+
+		if (isFound)
+		break;
+	}
+
+	if (isFound)
+	{
+		// 确保前面CC_SAFE_RETAIN
+		CC_SAFE_RELEASE(listener);
+	}
+	else
+	{
+		//从待添加的容器中删除
+		for(auto iter = _toAddedListeners.begin(); iter != _toAddedListeners.end(); ++iter)
+		{
+			if (*iter == listener)
+			{
+				listener->setRegistered(false);
+				listener->release();
+				_toAddedListeners.erase(iter);
+				break;
+			}
+		}
+	}
+}
+
+
+//其他remove函数也类似，略过
+```
 
 
 
