@@ -292,7 +292,54 @@ void EventDispatcher::removeEventListener(EventListener* listener)
 
 //其他remove函数也类似，略过
 ```
+### dispatchEvent
+```
 
+void EventDispatcher::dispatchEvent(Event* event)
+{
+	if (!_isEnabled)
+	return;
+
+	//排序SceneGraph前的准备
+	updateDirtyFlagForSceneGraph();
+
+	//_inDispatch++
+	DispatchGuard guard(_inDispatch);
+
+	//对touch的特殊处理，因为touch的监听器的_onEvent为空
+	if (event->getType() == Event::Type::TOUCH)
+	{
+		dispatchTouchEvent(static_cast<EventTouch*>(event));
+		return;
+	}
+
+	auto listenerID = __getListenerID(event);
+
+	//按优先级排序
+	sortEventListeners(listenerID);
+
+	auto iter = _listenerMap.find(listenerID);
+	if (iter != _listenerMap.end())
+	{
+		//找到了这个类型的监听器容器
+		auto listeners = iter->second;
+
+		//回调
+		auto onEvent = [&event](EventListener* listener) -> bool {
+			event->setCurrentTarget(listener->getAssociatedNode());
+			//真正调到监听器
+			listener->_onEvent(event);
+			return event->isStopped();
+		};
+
+		dispatchEventToListeners(listeners, onEvent);
+	}
+
+
+	updateListeners(event);//对该删除的删除，改加入的加入。。。
+}
+
+```
 
 
 # 扩展阅读
