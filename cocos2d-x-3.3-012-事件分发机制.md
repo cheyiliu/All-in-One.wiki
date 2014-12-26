@@ -331,12 +331,80 @@ void EventDispatcher::dispatchEvent(Event* event)
 			listener->_onEvent(event);
 			return event->isStopped();
 		};
-
+                //事件的优先级体现在下面的函数中
 		dispatchEventToListeners(listeners, onEvent);
 	}
 
 
 	updateListeners(event);//对该删除的删除，改加入的加入。。。
+}
+
+
+
+void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, const std::function<bool(EventListener*)>& onEvent)
+{
+    bool shouldStopPropagation = false;
+    auto fixedPriorityListeners = listeners->getFixedPriorityListeners();
+    auto sceneGraphPriorityListeners = listeners->getSceneGraphPriorityListeners();
+    
+    ssize_t i = 0;
+    // priority < 0
+    if (fixedPriorityListeners)
+    {
+        CCASSERT(listeners->getGt0Index() <= static_cast<ssize_t>(fixedPriorityListeners->size()), "Out of range exception!");
+        
+        if (!fixedPriorityListeners->empty())
+        {
+            for (; i < listeners->getGt0Index(); ++i)
+//既然监听器都排序了实现的时候是否可以直接比较是否小于0,而不用维护着这样一个index？
+//getGt0Index相关的代码就可以省略了
+            {
+                auto l = fixedPriorityListeners->at(i);
+                if (l->isEnabled() && !l->isPaused() && l->isRegistered() && onEvent(l))
+                {
+                    shouldStopPropagation = true;
+                    break;
+                }
+            }
+        }
+    }
+    
+    if (sceneGraphPriorityListeners)
+    {
+        if (!shouldStopPropagation)
+        {
+            // priority == 0, scene graph priority
+            for (auto& l : *sceneGraphPriorityListeners)
+            {
+                if (l->isEnabled() && !l->isPaused() && l->isRegistered() && onEvent(l))
+                {
+                    shouldStopPropagation = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    if (fixedPriorityListeners)
+    {
+        if (!shouldStopPropagation)
+        {
+            // priority > 0
+            ssize_t size = fixedPriorityListeners->size();
+            for (; i < size; ++i)
+//注意这里的i的作用范围， 同时注意对于fixedPriorityListeners来说
+//priority是不会==0的，原因见add linster的代码
+            {
+                auto l = fixedPriorityListeners->at(i);
+                
+                if (l->isEnabled() && !l->isPaused() && l->isRegistered() && onEvent(l))
+                {
+                    shouldStopPropagation = true;
+                    break;
+                }
+            }
+        }
+    }
 }
 
 ```
