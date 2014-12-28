@@ -1,4 +1,77 @@
+# 引子
+* 我在跑cpp-empty-test例子的时候注意到一点： 图片上标的分辨率的字眼为何没显示完整？ 于是深入挖掘了下， 先从官网找了两篇不错的文章， 然后自己修改cpp-empty-test里相关代码测试。 特记录下心得。
 
+
+
+# 适配要解决的问题
+* 问题本质是一套基于某特定分辨率设计如何在众多不同分辨率设备上的显示问题。
+* 1. 要不要保持宽高比例？保持：不保持
+* 2. 如何填满屏幕？用游戏整体填满：用游戏部分填满
+* 3. 将1,2问题组合下
+   * 用游戏整体填满，且保持宽高比，how? 
+   * 用游戏整体填满，不保持宽高不，how?
+   * 用游戏部分填满，且保持宽高比，how?
+   * 用游戏部分填满，不保持宽高比，how？
+* 4. 其他因素？
+
+
+
+# 几种分辨率
+* 设计分辨率，可以天马行空，要多大有多大
+* 资源分辨率(游戏背景资源分辨率)，理想情况是和设计分辨率一样，这样省得各种计算。但既然是资源，用它就有开销，所以实际情况和设计分辨率会有差异。
+* 屏幕分辨率，即各种设备的真实分辨率。我们的目的是要自动适配，那在***使用***过程中是不需要考虑实际的分辨率的。
+
+
+
+# 理解ResolutionPolicy
+* 实践出真知，我们来调整cpp-empty-test的代码， 下面的部分代码差异来自git diff显示
+```
+1.修改设计分辨率， AppMacros.h
+-static cocos2d::Size designResolutionSize = cocos2d::Size(480, 320);
++static cocos2d::Size designResolutionSize = cocos2d::Size(2048, 1536);//改成资源中最高分辨率的
+
+2.修改资源选择路径，AppDelegate.cpp
+//直接注释掉原来的逻辑
++//    // if the frame's height is larger than the height of medium resource size, select large resource.
++//     if (frameSize.height > mediumResource.size.height)
++//     {
++//        searchPath.push_back(largeResource.directory);
++//
++//        director->setContentScaleFactor(MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width
++//     }
++//    // if the frame's height is larger than the height of small resource size, select medium resource.
++//    else if (frameSize.height > smallResource.size.height)
++//    {
++//        searchPath.push_back(mediumResource.directory);
++//
++//        director->setContentScaleFactor(MAX(mediumResource.size.height/designResolutionSize.height, mediumResource.size.width/designResolutionSize.wid
++//    }
++//    // if the frame's height is smaller than the height of medium resource size, select small resource.
++//     else
++//    {
++//        searchPath.push_back(smallResource.directory);
++//
++//        director->setContentScaleFactor(MAX(smallResource.size.height/designResolutionSize.height, smallResource.size.width/designResolutionSize.width
++//    }
+
+//强行选择最高分辨率的资源，这的话，我们的设计分辨率和资源分辨率就是一样的了。
+    	{
+            searchPath.push_back(largeResource.directory);
+
+            director->setContentScaleFactor(MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width));
+    	}
+
+3. 必要的log
+	log(" TITLE_FONT_SIZE=%f)", TITLE_FONT_SIZE);
+	log(" frameSize(w=%f, h=%f)", frameSize.width, frameSize.height);
+	log(" designResolutionSize(w=%f, h=%f)", designResolutionSize.width, designResolutionSize.height);
+	log(" MAX=%f)", MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width));
+	log(" MIN=%f)", MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width));
+```
+
+
+# 相关api
+* TODO
 
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=1366
