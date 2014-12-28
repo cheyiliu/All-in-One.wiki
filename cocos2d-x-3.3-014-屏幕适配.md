@@ -1,5 +1,5 @@
 # 引子
-* 我在跑cpp-empty-test例子的时候注意到一点： 图片上标的分辨率的字眼为何没显示完整？ 于是深入挖掘了下， 先从官网找了两篇不错的文章， 然后自己修改cpp-empty-test里相关代码测试。 特记录下心得。
+* 我在跑cpp-empty-test例子的时候注意到一点： 图片上标的分辨率的字眼为何没显示完整？ 于是深入挖掘了下， 先从官网找了两篇不错的文章， 然后自己修改cpp-empty-test里相关代码测试。 特记录下心得。 csdn上欢迎吐槽。
 
 
 
@@ -24,7 +24,7 @@
 
 
 # 理解ResolutionPolicy
-* 实践出真知，我们来调整cpp-empty-test的代码， 下面的部分代码差异来自git diff显示
+* 实践出真知，我们来调整cpp-empty-test的代码，下面的部分代码差异来自git diff显示。
 ```
 1.修改设计分辨率， AppMacros.h
 -static cocos2d::Size designResolutionSize = cocos2d::Size(480, 320);
@@ -54,7 +54,7 @@
 +//        director->setContentScaleFactor(MAX(smallResource.size.height/designResolutionSize.height, smallResource.size.width/designResolutionSize.width
 +//    }
 
-//强行选择最高分辨率的资源，这的话，我们的设计分辨率和资源分辨率就是一样的了。
+//强行选择最高分辨率的资源，这样的话，我们的设计分辨率和资源分辨率就是一样的了。
     	{
             searchPath.push_back(largeResource.directory);
 
@@ -67,7 +67,28 @@
 	log(" designResolutionSize(w=%f, h=%f)", designResolutionSize.width, designResolutionSize.height);
 	log(" MAX=%f)", MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width));
 	log(" MIN=%f)", MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width));
+
+
+4. 依次调整ResolutionPolicy的取值并观察记录
+glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize.height, ResolutionPolicy::XXX);
+
 ```
+
+* 我们的几个分辨率： 
+```
+以像素为单位：   设计分辨率=资源分辨率=2048x1536 屏幕分辨率=960x640
+以高度为基本单位：设计分辨率=资源分辨率=1.333x1） 屏幕分辨率1.5x1
+以宽度为基本单位：设计分辨率=资源分辨率=1x0.75） 屏幕分辨率1x0.667
+
+```
+
+* ResolutionPolicy取值的结果
+   * ResolutionPolicy::SHOW_ALL， 保持宽高比例，图片完整显示，但横向两侧有黑边
+   * ResolutionPolicy::NO_BORDER，保持宽高比例，图片不完整显示，宽度方向显示完整，高度方向上下有截取
+   * ResolutionPolicy::FIXED_WIDTH，保持宽高比例，图片不完整显示，宽度方向显示完整，高度方向上下有截取
+   * ResolutionPolicy::FIXED_HEIGHT，保持宽高比例，图片完整显示，宽度方向显示完整且有黑边，高度方向完整显示
+   * ResolutionPolicy::EXACT_FIT，不保持宽高比例，图片完整显示，宽度方向有拉伸，高度方向完整显示
+
 
 
 # 相关api
