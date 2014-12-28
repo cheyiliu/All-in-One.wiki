@@ -61,6 +61,26 @@
  
 
 
+# 一个简化的数学模型
+* 来个理想情况，资源分辨率=设计分辨率，来适配屏幕
+* eg. 资源分辨率=设计分辨率=1 X 0.5, 屏幕分辨率=1 X 0.8
+   * ResolutionPolicy取EXACT_FIT时，设计分辨率宽不变，高0.5被缩放到0.8，宽高比变化会导致变形
+   * ResolutionPolicy取NO_BORDER时，高要从0.5缩放到0.8, 然后宽做等比缩放，最终宽=1*(0.8/0.5)，无黑边，有裁剪
+   * ResolutionPolicy取SHOW_ALL时， 这个大小刚好放入实际屏幕，高度方向有黑边
+   * ResolutionPolicy取FIXED_HEIGHT时，设计分辨率的高0.5缩放到0.8后， 宽度做等比缩放， 高度方向全显
+   * ResolutionPolicy取FIXED_WIDTH时， 设计分辨率的宽1缩放到1, 高度做等比缩放， 宽度方向全显
+
+
+
+# 最佳实践
+* 在AppMacros.h有这样提到
+```
+   [Note] Normally, developer just need to define one design resolution(e.g. 960x640) with one or more resources.
+ */
+```
+* 为什么一般要一个设计分辨率对应多套资源呢？ 原因在与图片缩放比例过大会失真的比较严重，导致看起来比较模糊等。 故一般提供多套资源， 根据实际选择最接近真实分辨率的资源，这样图片的缩放比例将是最新， 失真也最小。
+
+
 
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=1366
