@@ -91,6 +91,15 @@ glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize
 
 
 
+# 理解setContentScaleFactor
+* 在前面代码的基础上继续实验
+* 式样0，代码不变，setContentScaleFactor的参数值= MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width) = 1
+* 实验1，修改```static cocos2d::Size designResolutionSize = cocos2d::Size(2048*2, 1536*2);```，显示没变化
+* 实验2，还原实验1的代码，修改setContentScaleFactor(2)，显示的背景图片长宽变为原来的1/2
+* 实验2，还原实验2的代码，修改setContentScaleFactor(0.5)，显示的背景图片长宽变为原来的2倍
+   
+
+
 # 相关api
 * TODO
 
