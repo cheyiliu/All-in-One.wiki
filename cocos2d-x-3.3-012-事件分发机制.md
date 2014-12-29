@@ -422,6 +422,11 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
 
 
 
+# 小结
+* 事件分发本质是采用的观察者模式： 注册观察者，事件产生并回调，取消注册
+* 事件分优先级，由EventDispatcher维护管理，开篇已经提及
+
+
 
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=2154
