@@ -173,7 +173,7 @@ void Scheduler::appendIn(_listEntry **list, const ccSchedulerFunc& callback, voi
 
 ```
 
-* 核心触发器Scheduler::update
+* 动力源 Scheduler::update
 ```
 
 // main loop 每次循环都会调用_scheduler->update(_deltaTime);
