@@ -5,7 +5,7 @@
 
 
 # 官方文档
-* ***触控科技cocos文档 很全 强烈推荐*** https://github.com/chukong/cocos-docs
+* 触控科技cocos文档 https://github.com/chukong/cocos-docs
 * 官方API http://cn.cocos2d-x.org/doc/cocos2d-x-3.0/index.html
 * http://cn.cocos2d-x.org/article
    * 粗略的包含了方方面面，从cocos2d到工具到c++等都有介绍
@@ -42,7 +42,6 @@
 1. [[cocos2d-x-3.3-014-屏幕适配]]
 1. 以下是 ***TODO***
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
-1. 事件处理/事件分发机制
 1. cpp-tests代码学习
 1. coco如何为android平台提供的封装
 
