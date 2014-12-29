@@ -233,6 +233,11 @@ void MoveBy::update(float t)
 }
 ```
 
+### 其他action
+* 执行流程都类似， 只不过不同的action改变的属性不同和改变属性的算法不同而已， 一般体现在Action的step或者update的实现不同。 
+
+
+
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=2035
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/action/zh.md
