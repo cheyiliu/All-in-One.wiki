@@ -238,6 +238,13 @@ void MoveBy::update(float t)
 
 
 
+# 小结
+* 使用action的标准步骤是create action+ xxNode runAction
+* 但runAction并非真正的run，这步仅调用了action manager的add action， 并在action manager的撮合下action结识了xxNode
+* 驱动action真正run的是action manager， 他是导演的一个成员变量， 在初始化后就被加入到了调度器导致游戏每一帧里都会调用action manager的update方法。 action manger的update方法最终调用action的step方法进行相应的算法处理并最终调用到action的update方法来改变xxNode的相关属性。
+
+
+
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=2035
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/action/zh.md
