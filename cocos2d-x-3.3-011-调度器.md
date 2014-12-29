@@ -204,6 +204,7 @@ void Scheduler::update(float dt)
     {
         if ((! entry->paused) && (! entry->markedForDeletion))
         {
+//!!!关键点update相关
 //do callback
             entry->callback(dt);
         }
