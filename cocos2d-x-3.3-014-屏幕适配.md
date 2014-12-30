@@ -93,6 +93,11 @@
 
 
 
+# 疑惑TODO
+* coco为何这样设计呢？ 先资源的宽高到设计的宽高缩放，再设计的宽高到实际屏幕宽高的适配策略
+* 可不可以直接是资源的宽高到屏幕宽高的适配策略？ 个人初步感觉可以
+
+
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=1366
 * http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/multi-resolution/zh.md
