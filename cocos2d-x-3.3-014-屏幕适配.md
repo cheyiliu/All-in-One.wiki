@@ -23,18 +23,18 @@
 
 ### 适配过程
 1. 资源选择setSearchPaths+资源分辨率到设计分辨率的映射```director->setContentScaleFactor(比例)， 比例一般取值MAX(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width) 或者MIN(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width)```
-2. 设计分辨率到屏幕分辨率的映射```glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize.height, ResolutionPolicy::SHOW_ALL);```
+2. 设计分辨率到屏幕分辨率的映射```glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize.height, ResolutionPolicy::XXX);```，最后参数选择适当的ResolutionPolicy值
 
 
 
-# 实践
-### 理解ResolutionPolicy
-* 前提： 设计分辨率和资源分辨率成正比
+# 实践-基于cpp-empty-test
+### 初步理解ResolutionPolicy
+* 前提： 设计分辨率和资源分辨率成正比(先屏蔽掉资源分辨率到设计分辨率映射的干扰)
    ```
-//定义设计分辨率，和资源分辨率相等. static Resource largeResource  =  { cocos2d::Size(2048, 1536), "ipadhd" };
+//定义设计分辨率，和资源分辨率相等.
 1. designResolutionSize = cocos2d::Size(2048, 1536);
 
-//设置资源分辨率到设计分辨率的映射比例
+//设置资源分辨率到设计分辨率的映射比例(此时值=1)
 2. 
             searchPath.push_back(largeResource.directory);
             director->setContentScaleFactor(MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width));
@@ -43,22 +43,78 @@
 //设计分辨率到屏幕分辨率的映射策略
 3. glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize.height, ResolutionPolicy::SHOW_ALL);
    ```
-* 调整代码3中ResolutionPolicy的取值，得如下结论
-   * ResolutionPolicy::SHOW_ALL， 保持宽高比例，图片完整显示，但某个方向两侧可能有黑边
-   * ResolutionPolicy::NO_BORDER，保持宽高比例，图片可能不完整显示，某个方向能完整显示，另外一个方向显示部分
-   * ResolutionPolicy::FIXED_WIDTH，保持宽高比例，宽度方向填满，长度方向可能拉长或压缩
-   * ResolutionPolicy::FIXED_HEIGHT，保持宽高比例，长度方向填满，宽度方向可能拉长或压缩
+* 调整代码3中ResolutionPolicy的取值，得如下结论(TODO log显示fixed_width， fixed_height时， getVisibleSize有变化)
+   * ResolutionPolicy::SHOW_ALL， 保持宽高比例，图片完整显示，宽度方向两侧有黑边
+```
+ TITLE_FONT_SIZE=102.400000)
+ getVisibleSize(w=2048.000000, h=1536.000000)
+ getWinSize(w=2048.000000, h=1536.000000)
+ frameSize(w=960.000000, h=640.000000)
+ getWinSizeInPixels(w=2048.000000, h=1536.000000)
+ designResolutionSize(w=2048.000000, h=1536.000000)
+ MAX=1.000000)
+ MIN=1.000000)
+```
+
+   * ResolutionPolicy::NO_BORDER，保持宽高比例，图片宽度方向完整显示，高度方向超出显示不全
+``` 
+ TITLE_FONT_SIZE=102.400000)
+ getVisibleSize(w=2048.000000, h=1365.333374)
+ getWinSize(w=2048.000000, h=1536.000000)
+ frameSize(w=960.000000, h=640.000000)
+ getWinSizeInPixels(w=2048.000000, h=1536.000000)
+ designResolutionSize(w=2048.000000, h=1536.000000)
+ MAX=1.000000)
+ MIN=1.000000)
+```
+
+   * ResolutionPolicy::FIXED_WIDTH，保持宽高比例，图片宽度方向完整显示，高度方向超出显示不全，效果类NO_BORDER
+```
+ TITLE_FONT_SIZE=102.400000)
+ getVisibleSize(w=2048.000000, h=1366.000000)
+ getWinSize(w=2048.000000, h=1366.000000)
+ frameSize(w=960.000000, h=640.000000)
+ getWinSizeInPixels(w=2048.000000, h=1366.000000)
+ designResolutionSize(w=2048.000000, h=1536.000000)
+ MAX=1.000000)
+ MIN=1.000000)
+```
+
+   * ResolutionPolicy::FIXED_HEIGHT，保持宽高比例，图片完整显示，宽度方向两侧有黑边，效果类SHOW_ALL
+```
+ TITLE_FONT_SIZE=115.200000)
+ getVisibleSize(w=2304.000000, h=1536.000000)
+ getWinSize(w=2304.000000, h=1536.000000)
+ frameSize(w=960.000000, h=640.000000)
+ getWinSizeInPixels(w=2304.000000, h=1536.000000)
+ designResolutionSize(w=2048.000000, h=1536.000000)
+ MAX=1.000000)
+ MIN=1.000000)
+```
+
    * ResolutionPolicy::EXACT_FIT，不保持宽高比例，就是SHOW_ALL有黑边的方向被拉伸
+```
+ TITLE_FONT_SIZE=102.400000)
+ getVisibleSize(w=2048.000000, h=1536.000000)
+ getWinSize(w=2048.000000, h=1536.000000)
+ frameSize(w=960.000000, h=640.000000)
+ getWinSizeInPixels(w=2048.000000, h=1536.000000)
+ designResolutionSize(w=2048.000000, h=1536.000000)
+ MAX=1.000000)
+ MIN=1.000000)
+```
 
-
-### 理解setContentScaleFactor
-* 前提： 设计分辨率和屏幕分辨率成正比
-* 给setContentScaleFactor传2.0， 显示效果，图片宽高变为原来的1/2了
-* 给setContentScaleFactor传0.5， 显示效果，图片宽高变为原来的2倍了，画面仅显示了1/2的宽高
-* 给setContentScaleFactor传4.0， 显示效果，图片宽高变为原来的1/4了
-* 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，宽方向刚好全显，高超出
-* 给setContentScaleFactor传MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，高方向刚好全显，宽全显但有黑边
-
+### 初步理解setContentScaleFactor
+* 前提： 设计分辨率和屏幕分辨率成正比(先屏蔽掉设计分辨率到屏幕分辨率映射的干扰)
+```
+1. 设计分辨率=屏幕分辨率```static cocos2d::Size designResolutionSize = cocos2d::Size(960, 640);```
+2. ResolutionPolicy取值EXACT_FIT
+```
+* 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，宽方向刚好全显，高超出，效果类NO_BORDER
+* 给setContentScaleFactor传MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，高方向刚好全显，宽全显但有黑边，效果类SHOW_ALL
+* 给setContentScaleFactor传MIN*2.0， 显示效果，图片宽高变为原来的1/2了，关闭按钮和fps位置保持了不变。
+* 给setContentScaleFactor传MIN*0.5， 显示效果，图片宽高变为原来的2倍了，画面仅显示了1/2的宽高， 关闭按钮和fps位置保持了不变。
+* 其他值自己感受试试
  
 
 
@@ -68,8 +124,8 @@
    * ResolutionPolicy取EXACT_FIT时，设计分辨率宽不变，高0.5被缩放到0.8，宽高比变化会导致变形
    * ResolutionPolicy取NO_BORDER时，高要从0.5缩放到0.8, 然后宽做等比缩放，最终宽=1*(0.8/0.5)，无黑边，有裁剪
    * ResolutionPolicy取SHOW_ALL时， 这个大小刚好放入实际屏幕，高度方向有黑边
-   * ResolutionPolicy取FIXED_HEIGHT时，设计分辨率的高0.5缩放到0.8后， 宽度做等比缩放， 确保高度方向全显
-   * ResolutionPolicy取FIXED_WIDTH时， 设计分辨率的宽1缩放到1, 高度做等比缩放， 确保宽度方向全显
+   * ResolutionPolicy取FIXED_HEIGHT时，设计分辨率的高0.5缩放到0.8后， 宽度做等比缩放， 确保高度方向全显(right?)
+   * ResolutionPolicy取FIXED_WIDTH时， 设计分辨率的宽1缩放到1, 高度做等比缩放， 确保宽度方向全显(right?)
 * 来个理想情况2，资源分辨率不同，设计分辨率=屏幕分辨率，来适配
 * eg. 资源分辨率=1 X 0.5, 设计分辨率=屏幕分辨率=1 X 0.8
    * 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)=5/8， 显示效果，高方向刚好全显，宽超出
@@ -93,11 +149,16 @@
 
 
 
-# 疑惑TODO
+# 疑惑
 * coco为何这样设计呢？ 先资源的宽高到设计的宽高缩放，再设计的宽高到实际屏幕宽高的适配策略
 * 可不可以直接是资源的宽高到屏幕宽高的适配策略？ 个人初步感觉可以
+* TODO
+
 
 
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=1366
 * http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/multi-resolution/zh.md
+* http://www.cocos2d-x.org/wiki/Multi_resolution_support
+* http://shahdza.blog.51cto.com/2410787/1550089
+* http://blog.leafsoar.com/archives/2013/05-10.html
