@@ -63,14 +63,14 @@
 
 
 # 一个简化的数学模型
-* 来个理想情况1，资源分辨率=设计分辨率，来适配屏幕
+* 来个理想情况1，资源分辨率=设计分辨率，屏幕分辨率不同，来适配
 * eg. 资源分辨率=设计分辨率=1 X 0.5, 屏幕分辨率=1 X 0.8
    * ResolutionPolicy取EXACT_FIT时，设计分辨率宽不变，高0.5被缩放到0.8，宽高比变化会导致变形
    * ResolutionPolicy取NO_BORDER时，高要从0.5缩放到0.8, 然后宽做等比缩放，最终宽=1*(0.8/0.5)，无黑边，有裁剪
    * ResolutionPolicy取SHOW_ALL时， 这个大小刚好放入实际屏幕，高度方向有黑边
    * ResolutionPolicy取FIXED_HEIGHT时，设计分辨率的高0.5缩放到0.8后， 宽度做等比缩放， 确保高度方向全显
    * ResolutionPolicy取FIXED_WIDTH时， 设计分辨率的宽1缩放到1, 高度做等比缩放， 确保宽度方向全显
-* 来个理想情况2，资源分辨率，设计分辨率=屏幕分辨率，来适配
+* 来个理想情况2，资源分辨率不同，设计分辨率=屏幕分辨率，来适配
 * eg. 资源分辨率=1 X 0.5, 设计分辨率=屏幕分辨率=1 X 0.8
    * 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)=5/8， 显示效果，高方向刚好全显，宽超出
    * 给setContentScaleFactor传MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)=1， 显示效果，宽方向刚好全显，高全显但有黑边
