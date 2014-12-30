@@ -22,7 +22,7 @@
 3. 设计分辨率到屏幕分辨率的映射策略(是否保持款高比+缩放比例)ResolutionPolicy
 
 ### 适配过程
-1. 资源分辨率到设计分辨率的映射```director->setContentScaleFactor(比例)， 比例一般取值MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width) 或者MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)```
+1. 资源分辨率到设计分辨率的映射```director->setContentScaleFactor(比例)， 比例一般取值MAX(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width) 或者MIN(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width)```
 2. 设计分辨率到屏幕分辨率的映射```glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize.height, ResolutionPolicy::SHOW_ALL);```
 
 
