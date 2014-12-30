@@ -22,7 +22,7 @@
 3. 设计分辨率到屏幕分辨率的映射策略(是否保持款高比+缩放比例)ResolutionPolicy
 
 ### 适配过程
-1. 资源分辨率到设计分辨率的映射```director->setContentScaleFactor(比例)， 比例一般取值MAX(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width) 或者MIN(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width)```
+1. 资源选择setSearchPaths+资源分辨率到设计分辨率的映射```director->setContentScaleFactor(比例)， 比例一般取值MAX(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width) 或者MIN(resource.size.height/designResolutionSize.height, resource.size.width/designResolutionSize.width)```
 2. 设计分辨率到屏幕分辨率的映射```glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize.height, ResolutionPolicy::SHOW_ALL);```
 
 
@@ -72,13 +72,13 @@
 
 
 
-# 最佳实践
+# 最佳实践,暂且这么理解
 * 在AppMacros.h有这样提到
 ```
    [Note] Normally, developer just need to define one design resolution(e.g. 960x640) with one or more resources.
  */
 ```
-* 为什么一般要一个设计分辨率对应多套资源呢？ 原因在与图片缩放比例过大会失真的比较严重，导致看起来比较模糊等。 故一般提供多套资源， 根据实际选择最接近真实分辨率的资源，这样图片的缩放比例将是最小， 失真也最小。用法见cpp-empty-test。
+* 为什么一般要一个设计分辨率对应多套资源呢？ 原因在与图片缩放比例过大会失真的比较严重，导致看起来比较模糊等。 故一般提供多套资源， 根据实际选择最接近真实分辨率的资源，这样图片的缩放比例将是最小， 失真也最小。用法见cpp-empty-test(一种实现方法，在资源的选择上不是最优)。
 
 
 
