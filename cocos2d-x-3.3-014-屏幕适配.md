@@ -72,8 +72,8 @@
    * ResolutionPolicy取FIXED_WIDTH时， 设计分辨率的宽1缩放到1, 高度做等比缩放， 确保宽度方向全显
 * 来个理想情况2，资源分辨率，设计分辨率=屏幕分辨率，来适配
 * eg. 资源分辨率=1 X 0.5, 设计分辨率=屏幕分辨率=1 X 0.8
-   * 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，宽方向刚好全显，高超出
-   * 给setContentScaleFactor传MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，高方向刚好全显，宽全显但有黑边
+   * 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)=5/8， 显示效果，高方向刚好全显，宽超出
+   * 给setContentScaleFactor传MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)=1， 显示效果，宽方向刚好全显，高全显但有黑边
 
 
 # 最佳实践,暂且这么理解
