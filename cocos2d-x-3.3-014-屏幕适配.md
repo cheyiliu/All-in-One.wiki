@@ -18,7 +18,7 @@
 
 ### 几处代码
 1. 定义设计分辨率```static cocos2d::Size designResolutionSize = cocos2d::Size(宽度, 高度);```
-2. 资源分辨率到设计分辨率的映射比例```director->setContentScaleFactor()```
+2. 资源分辨率到设计分辨率的映射比例```director->setContentScaleFactor()```和资源的选取```setSearchPaths```
 3. 设计分辨率到屏幕分辨率的映射策略(是否保持款高比+缩放比例)ResolutionPolicy
 
 ### 适配过程
