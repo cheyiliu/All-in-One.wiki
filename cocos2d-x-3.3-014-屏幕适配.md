@@ -52,12 +52,13 @@
 
 
 ### 理解setContentScaleFactor
-* 保持前面实验的代码不变，```director->setContentScaleFactor(MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width));```中的参数值=1
+* 前提： 设计分辨率和屏幕分辨率成正比
 * 给setContentScaleFactor传2.0， 显示效果，图片宽高变为原来的1/2了
 * 给setContentScaleFactor传0.5， 显示效果，图片宽高变为原来的2倍了，画面仅显示了1/2的宽高
 * 给setContentScaleFactor传4.0， 显示效果，图片宽高变为原来的1/4了
-* 更改设计分辨率=(2048/2, 1536)，ResolutionPolicy::EXACT_FIT， 给setContentScaleFactor传```MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)```(MAX=2)，ResolutionPolicy::SHOW_ALL，时宽度方向填满，高度占屏幕高度1/2
-* 更改设计分辨率=(2048/2, 1536)，ResolutionPolicy::EXACT_FIT， 给setContentScaleFactor传```MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)```(MIN=1)，ResolutionPolicy::SHOW_ALL，时高度方向填满，宽度度是屏幕宽度2背，(仅显示了中间的1/2)
+* 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，宽方向刚好全显，高超出
+* 给setContentScaleFactor传MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，高方向刚好全显，宽全显但有黑边
+
  
 
 
