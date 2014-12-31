@@ -1,7 +1,7 @@
 # 引子
-* 我在创建label时， 直接将中文传入， 好吧， 显示乱码了。 (在ubuntu14.04，跑的pc版本的demo)
-* 凌乱了在android上， 同样的创建方式， 显示正常。```auto label = LabelTTF::create("(流泪)兄弟，你骂的正是", "Arial", TITLE_FONT_SIZE);```
-* TODO 再确认现象
+* (在ubuntu14.04，跑的pc版本的demo) 我在创建label时， 直接将中文传入， 好吧， 显示乱码了。 
+* 在android上， 同样的创建方式， 显示正常。
+
 
 
 # 方式1-读plist文件
