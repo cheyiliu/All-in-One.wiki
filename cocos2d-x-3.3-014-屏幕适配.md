@@ -43,6 +43,7 @@
 //设计分辨率到屏幕分辨率的映射策略
 3. glview->setDesignResolutionSize(designResolutionSize.width, designResolutionSize.height, ResolutionPolicy::SHOW_ALL);
    ```
+
 * 调整代码3中ResolutionPolicy的取值，得如下结论(TODO log显示fixed_width， fixed_height时， getVisibleSize有变化)
    * ResolutionPolicy::SHOW_ALL， 保持宽高比例，图片完整显示，宽度方向两侧有黑边
 ```
@@ -110,6 +111,7 @@
 1. 设计分辨率=屏幕分辨率```static cocos2d::Size designResolutionSize = cocos2d::Size(960, 640);```
 2. ResolutionPolicy取值EXACT_FIT
 ```
+
 * 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，宽方向刚好全显，高超出，效果类NO_BORDER
 * 给setContentScaleFactor传MAX(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)， 显示效果，高方向刚好全显，宽全显但有黑边，效果类SHOW_ALL
 * 给setContentScaleFactor传MIN*2.0， 显示效果，图片宽高变为原来的1/2了，关闭按钮和fps位置保持了不变。
