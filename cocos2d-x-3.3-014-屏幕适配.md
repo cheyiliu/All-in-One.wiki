@@ -45,7 +45,8 @@
    ```
 
 * 调整代码3中ResolutionPolicy的取值，得如下结论(TODO log显示fixed_width， fixed_height时， getVisibleSize有变化)
-   * ResolutionPolicy::SHOW_ALL， 保持宽高比例，图片完整显示，宽度方向两侧有黑边
+
+* ResolutionPolicy::SHOW_ALL， 保持宽高比例，图片完整显示，宽度方向两侧有黑边
 ```
  TITLE_FONT_SIZE=102.400000)
  getVisibleSize(w=2048.000000, h=1536.000000)
@@ -57,7 +58,7 @@
  MIN=1.000000)
 ```
 
-   * ResolutionPolicy::NO_BORDER，保持宽高比例，图片宽度方向完整显示，高度方向超出显示不全
+* ResolutionPolicy::NO_BORDER，保持宽高比例，图片宽度方向完整显示，高度方向超出显示不全
 ``` 
  TITLE_FONT_SIZE=102.400000)
  getVisibleSize(w=2048.000000, h=1365.333374)
@@ -69,7 +70,7 @@
  MIN=1.000000)
 ```
 
-   * ResolutionPolicy::FIXED_WIDTH，保持宽高比例，图片宽度方向完整显示，高度方向超出显示不全，效果类NO_BORDER
+* ResolutionPolicy::FIXED_WIDTH，保持宽高比例，图片宽度方向完整显示，高度方向超出显示不全，效果类NO_BORDER
 ```
  TITLE_FONT_SIZE=102.400000)
  getVisibleSize(w=2048.000000, h=1366.000000)//h变化了~~~!!!
@@ -81,7 +82,7 @@
  MIN=1.000000)
 ```
 
-   * ResolutionPolicy::FIXED_HEIGHT，保持宽高比例，图片完整显示，宽度方向两侧有黑边，效果类SHOW_ALL
+* ResolutionPolicy::FIXED_HEIGHT，保持宽高比例，图片完整显示，宽度方向两侧有黑边，效果类SHOW_ALL
 ```
  TITLE_FONT_SIZE=115.200000)
  getVisibleSize(w=2304.000000, h=1536.000000)//w变化了~~~!!!
@@ -93,7 +94,7 @@
  MIN=1.000000)
 ```
 
-   * ResolutionPolicy::EXACT_FIT，不保持宽高比例，就是SHOW_ALL有黑边的方向被拉伸
+* ResolutionPolicy::EXACT_FIT，不保持宽高比例，就是SHOW_ALL有黑边的方向被拉伸
 ```
  TITLE_FONT_SIZE=102.400000)
  getVisibleSize(w=2048.000000, h=1536.000000)
