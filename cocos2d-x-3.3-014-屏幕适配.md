@@ -164,5 +164,3 @@
 * http://cn.cocos2d-x.org/tutorial/show?id=1366
 * http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/multi-resolution/zh.md
 * http://www.cocos2d-x.org/wiki/Multi_resolution_support
-* http://shahdza.blog.51cto.com/2410787/1550089
-* http://blog.leafsoar.com/archives/2013/05-10.html
