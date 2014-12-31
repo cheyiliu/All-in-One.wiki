@@ -71,10 +71,10 @@
    * ResolutionPolicy::FIXED_WIDTH，保持宽高比例，图片宽度方向完整显示，高度方向超出显示不全，效果类NO_BORDER
 ```
  TITLE_FONT_SIZE=102.400000)
- getVisibleSize(w=2048.000000, h=1366.000000)
- getWinSize(w=2048.000000, h=1366.000000)
+ getVisibleSize(w=2048.000000, h=1366.000000)//h变化了~~~!!!
+ getWinSize(w=2048.000000, h=1366.000000)//h变化了
  frameSize(w=960.000000, h=640.000000)
- getWinSizeInPixels(w=2048.000000, h=1366.000000)
+ getWinSizeInPixels(w=2048.000000, h=1366.000000)//h变化了
  designResolutionSize(w=2048.000000, h=1536.000000)
  MAX=1.000000)
  MIN=1.000000)
@@ -83,10 +83,10 @@
    * ResolutionPolicy::FIXED_HEIGHT，保持宽高比例，图片完整显示，宽度方向两侧有黑边，效果类SHOW_ALL
 ```
  TITLE_FONT_SIZE=115.200000)
- getVisibleSize(w=2304.000000, h=1536.000000)
- getWinSize(w=2304.000000, h=1536.000000)
+ getVisibleSize(w=2304.000000, h=1536.000000)//w变化了~~~!!!
+ getWinSize(w=2304.000000, h=1536.000000)//w变化了
  frameSize(w=960.000000, h=640.000000)
- getWinSizeInPixels(w=2304.000000, h=1536.000000)
+ getWinSizeInPixels(w=2304.000000, h=1536.000000)//w变化了
  designResolutionSize(w=2048.000000, h=1536.000000)
  MAX=1.000000)
  MIN=1.000000)
@@ -125,7 +125,7 @@
    * ResolutionPolicy取NO_BORDER时，高要从0.5缩放到0.8, 然后宽做等比缩放，最终宽=1*(0.8/0.5)，无黑边，有裁剪
    * ResolutionPolicy取SHOW_ALL时， 这个大小刚好放入实际屏幕，高度方向有黑边
    * ResolutionPolicy取FIXED_HEIGHT时，设计分辨率的高0.5缩放到0.8后， 宽度做等比缩放， 确保高度方向全显(TODO，right?这么理解貌似和NO_BORDER效果一样)
-   * ResolutionPolicy取FIXED_WIDTH时， 设计分辨率的宽1缩放到1, 高度做等比缩放， 确保宽度方向全显(right?这么理解貌似和SHOW_ALL效果一样))
+   * ResolutionPolicy取FIXED_WIDTH时， 设计分辨率的宽1缩放到1, 高度做等比缩放， 确保宽度方向全显(TODO，right?这么理解貌似和SHOW_ALL效果一样))
 * 来个理想情况2，资源分辨率不同，设计分辨率=屏幕分辨率，来适配
 * eg. 资源分辨率=1 X 0.5, 设计分辨率=屏幕分辨率=1 X 0.8
    * 给setContentScaleFactor传MIN(largeResource.size.height/designResolutionSize.height, largeResource.size.width/designResolutionSize.width)=5/8， 显示效果，高方向刚好全显，宽超出
@@ -149,7 +149,7 @@
 
 
 
-# 疑惑
+# TODO
 * coco为何这样设计呢？ 先资源的宽高到设计的宽高缩放，再设计的宽高到实际屏幕宽高的适配策略。
 * 可不可以直接是资源的宽高到屏幕宽高的适配策略？ 个人初步感觉可以， 尤其是setContentScaleFactor的参数取MAX MIN时和NO_BORDER SHOW_ALL没区别， 当然EXACT_FIT 更没得说了。
 * FIXED_HEIGHT FIXED_WIDTH 通过上面看会修改getWinSize getWinSizeInPixels， 到底有什么影响呢？
