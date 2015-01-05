@@ -26,6 +26,7 @@
 
   * **android java**
      * [[android java 点点滴滴]]
+     * [[BAT_SDK_对接]] 
      * [[transient]]
      * [[一键root原理]]
      * [[camera]]
