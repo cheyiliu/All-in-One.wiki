@@ -44,7 +44,7 @@ export PATH=$JAVA_HOME/bin:$JAVA_HOME/jre/bin:$PATH
 
 * [[android-消息推送]]
    * [[百度云推送]]
-   * 极光推送
+   * [[极光推送]]
    * 个推
 
 * [[android 电子书]]
