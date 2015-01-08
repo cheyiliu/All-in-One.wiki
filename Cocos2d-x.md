@@ -42,11 +42,10 @@
 1. [[cocos2d-x-3.3-014-屏幕适配]]
 1. [[cocos2d-x-3.3-015-applicaton类]]
 1. [[cocos2d-x-3.3-016-中文显示]]
-
 1. 以下是 ***TODO***
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
-1. [[cocos2d-x-3.3-xxx-coco里的宏]]
 1. cpp-tests代码学习
+1. [[cocos2d-x-3.3-xxx-coco里的宏]]
 1. coco如何为android平台提供的封装
 
 
