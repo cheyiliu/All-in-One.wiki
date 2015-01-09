@@ -233,6 +233,8 @@ FIXED_HEIGHT
 FIXED_WIDTH
 ![FIXED_WIDTH.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/FIXED_WIDTH.png)
 
+* 发现没，NO_BORDER时，周围的图标都有y方向都有下移， 因为他的可见区域真正可见的起始点不是0。通过```+Director::getInstance()->getVisibleOrigin()```能得以修正。 
+
 # 扩展阅读
 * http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/multi-resolution/zh.md
 * http://www.cocos2d-x.org/wiki/Multi_resolution_support
