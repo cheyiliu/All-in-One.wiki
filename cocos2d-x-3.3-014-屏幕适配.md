@@ -215,22 +215,27 @@ log("visibleSize, (%f, %f)", visibleSize.width, visibleSize.height);
 		this->addChild(sprite);
 	}
 
-4. 调整ResolutionPolicy的取值
+4. 调整ResolutionPolicy的取值， 效果图如下
    ```
-* 效果图如下
-SHOW_ALL 
+
+* SHOW_ALL 
+
 ![SHOW_ALL.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/SHOW_ALL.png)
 
-EXACT_FIT 
+* EXACT_FIT 
+
 ![EXACT_FIT.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/EXACT_FIT.png)
 
-NO_BORDER 
+* NO_BORDER 
+
 ![NO_BORDER.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/NO_BORDER.png)
 
-FIXED_HEIGHT
+* FIXED_HEIGHT
+
 ![FIXED_HEIGHT.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/FIXED_HEIGHT.png)
 
-FIXED_WIDTH
+* FIXED_WIDTH
+
 ![FIXED_WIDTH.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/FIXED_WIDTH.png)
 
 * 发现没，NO_BORDER时，周围的图标都有y方向都有下移， 因为他的可见区域真正可见的起始点不是0。通过```+Director::getInstance()->getVisibleOrigin()```能得以修正。 
