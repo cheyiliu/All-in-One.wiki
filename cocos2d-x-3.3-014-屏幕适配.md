@@ -156,11 +156,83 @@
 * coco为何这样设计呢？ 先资源的宽高到设计的宽高缩放，再设计的宽高到实际屏幕宽高的适配策略。
 * 可不可以直接是资源的宽高到屏幕宽高的适配策略？ 个人初步感觉可以， 尤其是setContentScaleFactor的参数取MAX MIN时和NO_BORDER SHOW_ALL没区别， 当然EXACT_FIT 更没得说了。
 * FIXED_HEIGHT FIXED_WIDTH 通过上面看会修改getWinSize getWinSizeInPixels， 到底有什么影响呢？
-* 屏幕适配这块貌似卡这里了， 有朋友搞明白了的望告诉下， 3Q!
 
 
+
+# 后记
+* 针对上面TODO的1，为何这么设计呢？ 主要是略过屏幕分辨率，一切以设计分辨率为参考(若设计分辨率和资源分辨率一样或者等比，也可以说是以资源分辨率来参考)
+* 针对上面TODO的2，个人依然这么认为。
+* 针对上面TODO的3，即FIXED_HEIGHT FIXED_WIDTH 和NO_BORDER的区别，区别就在FIXED_HEIGHT FIXED_WIDTH的可见区域起点Director::getInstance()->getVisibleOrigin() = (0.000000, 0.000000)，而NO_BORDER的可见区域起点却不一定等于(0.000000, 0.000000)。 所以在测试代码中有个细节，放置控件的时候有这样的(+origin)位移细节```closeItem->setPosition(origin + Vec2(visibleSize) - Vec2(closeItem->getContentSize() / 2));```
+* 代码验证
+   ```
+1. 设计分辨率(和资源分辨率一样)
+static cocos2d::Size designResolutionSize = cocos2d::Size(480, 320);
+
+2. 资源分辨率
+searchPath.push_back(smallResource.directory);
+
+3. 在场景层中增加如下代码(想要的效果是在可见区域的四个角落和每条边的中间画一个图标)
+log("visibleSize, (%f, %f)", visibleSize.width, visibleSize.height);
+	log("origin, (%f, %f)", origin.x, origin.y);
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(0, 0));
+		this->addChild(sprite);
+	}
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(0, visibleSize.height));
+		this->addChild(sprite);
+	}
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(0, visibleSize.height / 2));
+		this->addChild(sprite);
+	}
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(visibleSize.width, visibleSize.height));
+		this->addChild(sprite);
+	}
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(visibleSize.width, 0));
+		this->addChild(sprite);
+	}
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(visibleSize.width / 2, 0));
+		this->addChild(sprite);
+	}
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(visibleSize.width / 2, visibleSize.height));
+		this->addChild(sprite);
+	}
+	{
+		auto sprite = Sprite::create("CloseSelected.png");
+		sprite->setPosition(ccp(visibleSize.width, visibleSize.height / 2));
+		this->addChild(sprite);
+	}
+
+4. 调整ResolutionPolicy的取值
+   ```
+* 效果图如下
+SHOW_ALL 
+![SHOW_ALL.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/SHOW_ALL.png)
+
+EXACT_FIT 
+![EXACT_FIT.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/EXACT_FIT.png)
+
+NO_BORDER 
+![NO_BORDER.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/NO_BORDER.png)
+
+FIXED_HEIGHT
+![FIXED_HEIGHT.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/FIXED_HEIGHT.png)
+
+FIXED_WIDTH
+![FIXED_WIDTH.png](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/3.3ResolutionPolicy/FIXED_WIDTH.png)
 
 # 扩展阅读
-* http://cn.cocos2d-x.org/tutorial/show?id=1366
 * http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/multi-resolution/zh.md
 * http://www.cocos2d-x.org/wiki/Multi_resolution_support
