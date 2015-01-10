@@ -27,7 +27,7 @@
 # 我的cocos-3.x之旅
 1. [[cocos2d-x-3.3rc2 000 run testCpp]]
 1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
-1. [[cocos2d-x-3.3rc2 002 coco里的c++两段构造]]
+1. [[cocos2d-x-3.3rc2 002 cocos里的c++两段构造]]
 1. [[cocos2d-x-3.3rc2 003 coco中的引用计数和自动释放池]]
 1. [[cocos2d-x-3.3rc2 004 coco中的引用计数和自动释放池-ReleasePoolTest]]
 1. [[cocos2d-x-3.3rc2 005 coco中的智能指针]]
