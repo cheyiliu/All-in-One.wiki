@@ -1,13 +1,13 @@
 
-# 继续看coco的内存管理
-* 前面分析了coco的独特的内存管理方式-引用计数和auto-release-pool，现在是否可以很happy的敲代码而不用关心内存问题了呢？
+# 继续看cocos的内存管理
+* 前面分析了cocos的独特的内存管理方式-引用计数和auto-release-pool，现在是否可以很happy的敲代码而不用关心内存问题了呢？
 * 答案自然是***NO***，auto-release-pool的实现依赖引用计数(pool在clear的时候，调用的是计数器的release)，而引用计数也仅仅通过retain/release对儿来增持和减少其引用计数。
 程序猿是人啊，他有可能忘记了new/delete中的delete，那么同样的retain/release中的release也当然可能被忘记调用了。
-* 咋办？且看coco提供的另一重保障-智能指针RefPtr
+* 咋办？且看cocos提供的另一重保障-智能指针RefPtr
 
 
 # 注意事项
-* 在看下面代码的时候，尽量结合coco的完整代码看，因为代码中有符号\* 在markdown语法里面它可能把\*当特殊字符处理了。导致在网页里面显示不出来，影响对源代码的理解。
+* 在看下面代码的时候，尽量结合cocos的完整代码看，因为代码中有符号\* 在markdown语法里面它可能把\*当特殊字符处理了。导致在网页里面显示不出来，影响对源代码的理解。
 
 
 # 智能指针RefPtr
@@ -54,7 +54,7 @@ Section 14.4, Resource Management.
    ```   
 
 * 概括下上面的注释
-   * RefPtr，是沿用了RAII的思想的，以std::shared_ptr为原型的，维护着一个cocos2d::Ref* 类型的包装类。说白了RefPtr就是coco自己实现的智能指针。
+   * RefPtr，是沿用了RAII的思想的，以std::shared_ptr为原型的，维护着一个cocos2d::Ref* 类型的包装类。说白了RefPtr就是cocos自己实现的智能指针。
 
 
 
@@ -418,15 +418,15 @@ NS_CC_END
 //答案是否定的，这就得用之前的auto-release-pool的知识了，因为'hello'在被create的时候被放入了pool里面，
 //所以在mainLoop的下次清理时，会自动被pool释放。
 //这也看出，
-//1. coco的智能指针照上面的用法，针对coco create出来的东西进行管理其实是
-//白搭。真正起作用的是auto-release-pool。(想想一种情况，若智能指针的作用范围放大，那真正起作用的可能就是智能指针了。)
-//2. coco的create机制创建的对象(未被addChild等操作导致计数器变化)可以理解为'临时对象'，
+//1. cocos的智能指针照上面的用法，针对cocos create出来的东西进行管理其实是
+//白搭。真正起作用的是auto-release-pool。(但想想一种情况，若智能指针的作用范围放大，那真正起作用的可能就是智能指针了。)
+//2. cocos的create机制创建的对象(未被addChild等操作导致计数器变化)可以理解为'临时对象'，
 //这类对象会被pool自动管理释放。
-//3. 所以coco的智能指针RefPtr针对new出来的Ref的子类有个weakAssign方法。
+//3. 所以cocos的智能指针RefPtr针对new出来的Ref的子类有个weakAssign方法。
 //(因为new出来的就跟自动释放池一毛钱关系没有，那RefPtr就得全全负责到底了
 //。但矛盾出来了，通过RefPtr的普通构造函数来实现，这个new的对象计数器就跳到2了。
 //然后的然后就是很奇怪的方法weekAssign诞生了。。。
-//如果coco的sdk里面的Ref对象都只能用create方式来创建呢，会不会和谐很多。。。)
+//如果cocos的sdk里面的Ref对象都只能用create方式来创建呢，会不会和谐很多。。。)
 
 
 
@@ -485,7 +485,7 @@ NS_CC_END
    * (要么mainLoop下次清理pool时自动删除，要么被智能指针删除，取决于智能指针的生命周期了)
 * new+Ref+RefPtr，RefPtr提供了个weakAssign方法用于这种创建方式。
    * (被智能指针全权负责)
-* 不像shared_ptr的引用计数外部不能访问，在coco中使用RefPtr就要小心操作retain/release了
+* 不像shared_ptr的引用计数外部不能访问，在cocos中使用RefPtr就要小心操作retain/release了
    * eg
    ```
    auto str=new __String(“Hello”);
@@ -496,7 +496,7 @@ NS_CC_END
    ```
 * RefPtr提供了一个操作符号重载，允许智能指针转换为原始指针，也增加了误用的风险。建议将这种转换结果当临时变量用用就好。
 * 在开发时也可以用shared_ptr。
-* 提一提一个例子，来自coco网站
+* 提一提一个例子，来自cocos网站
    ```
   RefPtr<__String> ptr1(new __String(“Hello”)); //引用计数2
   RefPtr<__String> ptr2;
