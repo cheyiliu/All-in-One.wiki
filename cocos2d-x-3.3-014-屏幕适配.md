@@ -146,23 +146,23 @@
 
 
 # 小结
-* 到屏幕的适配coco只关心设计分辨率和适配策略ResolutionPolicy，各种策略的效果见上面实验。
+* 到屏幕的适配cocos只关心设计分辨率和适配策略ResolutionPolicy，各种策略的效果见上面实验。
 * 但资源的分辨率可能会和设计分辨率不一样， 那怎么用资源的大小来填充设计分辨率， 那就缩放咯， 各种缩放参数的效果见上面实验。
 * 为避免资源缩放过大导致失真， 一般会提供几套分辨率的资源。 在使用时选择最接近屏幕尺寸的资源使用。
 
 
 
-# TODO
-* coco为何这样设计呢？ 先资源的宽高到设计的宽高缩放，再设计的宽高到实际屏幕宽高的适配策略。
+# 疑惑
+* cocos为何这样设计呢？ 先资源的宽高到设计的宽高缩放，再设计的宽高到实际屏幕宽高的适配策略。
 * 可不可以直接是资源的宽高到屏幕宽高的适配策略？ 个人初步感觉可以， 尤其是setContentScaleFactor的参数取MAX MIN时和NO_BORDER SHOW_ALL没区别， 当然EXACT_FIT 更没得说了。
 * FIXED_HEIGHT FIXED_WIDTH 通过上面看会修改getWinSize getWinSizeInPixels， 到底有什么影响呢？
 
 
 
 # 后记
-* 针对上面TODO的1，为何这么设计呢？ 主要是略过屏幕分辨率，一切以设计分辨率为参考(若设计分辨率和资源分辨率一样或者等比，也可以说是以资源分辨率来参考)
-* 针对上面TODO的2，个人依然这么认为。
-* 针对上面TODO的3，即FIXED_HEIGHT FIXED_WIDTH 和NO_BORDER的区别，区别就在FIXED_HEIGHT FIXED_WIDTH的可见区域起点Director::getInstance()->getVisibleOrigin() = (0.000000, 0.000000)，而NO_BORDER的可见区域起点却不一定等于(0.000000, 0.000000)。 所以在测试代码中有个细节，放置控件的时候有这样的(+origin)位移细节```closeItem->setPosition(origin + Vec2(visibleSize) - Vec2(closeItem->getContentSize() / 2));```
+* 针对上面疑惑的1，为何这么设计呢？ 主要是略过屏幕分辨率，一切以设计分辨率为参考(若设计分辨率和资源分辨率一样或者等比，也可以说是以资源分辨率来参考)
+* 针对上面疑惑的2，个人依然这么认为。
+* 针对上面疑惑的3，即FIXED_HEIGHT FIXED_WIDTH 和NO_BORDER的区别，区别就在FIXED_HEIGHT FIXED_WIDTH的可见区域起点Director::getInstance()->getVisibleOrigin() = (0.000000, 0.000000)，而NO_BORDER的可见区域起点却不一定等于(0.000000, 0.000000)。 所以在测试代码中有个细节，放置控件的时候有这样的(+origin)位移细节```closeItem->setPosition(origin + Vec2(visibleSize) - Vec2(closeItem->getContentSize() / 2));```
 * 代码验证
    ```
 1. 设计分辨率(和资源分辨率一样)
