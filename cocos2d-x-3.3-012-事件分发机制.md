@@ -2,7 +2,7 @@
 * 什么是事件？ Event及子类EventXXX，核心成员_type
 * 谁监听事件？ EventListener及子类EventListenerXXX，核心成员_onEvent
 * 谁派发事件？ EventDispatcher分发器，核心方法dispatchEvent，(导演类全局实例化了一个EventDispatcher)
-* 谁产生事件？ 对接的各平台和coco框架以及自定义。在目录cocos2d-x-3.3/cocos/下， 执行命令ack dispatchEvent便知
+* 谁产生事件？ 对接的各平台和cocos框架以及自定义。在目录cocos2d-x-3.3/cocos/下， 执行命令ack dispatchEvent便知
 * 事件优先级(后面源码分析将验证)
    * 总原则
       * A lower priority will be called before the ones that have a higher value.
@@ -14,7 +14,7 @@
 
 
 # 类图
-![coco 3.3 event](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d-x-3.3-event.jpg)
+![cocos 3.3 event](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d-x-3.3-event.jpg)
 
 
 
