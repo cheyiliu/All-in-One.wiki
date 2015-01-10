@@ -232,6 +232,23 @@ LanguageType Application::getCurrentLanguage()
 
 ```
 
+# 小结
+* 这几个类的关系(proj.linux)
+```
+ApplicationProtocol 负责定义接口
+Application继承接口ApplicationProtocol，实现部分具体平台相关的接口
+AppDelegate继承具体平台的Application，实现平台无关的游戏逻辑了
+
+回到文首的问题
+    AppDelegate app;
+    return Application::getInstance()->run();//这个run方法的本体是app了。。。
+
+```
+* proj.win32的几个类，大致和上面类似
+* proj.android留着单独讲解
+* 其他的不知了
+* 从这个实现我们可以学到点什么或者看出呢？ 比如如何跨平台，首先要提供好的抽象，找出各个平台公共的部分实现代码共享，提供各个平台具体相关的默认实现让用户不用关注这些平台相关的细节。java的跨平台性本质也是这样，语言级的是公共的各个平台可共享的，虚拟机部分则是具体平台相关的实现了。
+
+
 # 扩展阅读
 * http://zh.wikipedia.org/zh-cn/ISO_639-1
-
