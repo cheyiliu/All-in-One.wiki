@@ -30,7 +30,7 @@
 1. [[cocos2d-x-3.3rc2 002 cocos里的c++两段构造]]
 1. [[cocos2d-x-3.3rc2 003 cocos中的引用计数和自动释放池]]
 1. [[cocos2d-x-3.3rc2 004 cocos中的引用计数和自动释放池-ReleasePoolTest]]
-1. [[cocos2d-x-3.3rc2 005 coco中的智能指针]]
+1. [[cocos2d-x-3.3rc2 005 cocos中的智能指针]]
 1. [[cocos2d-x-3.3-006-核心概念和相关类-导演]]
 1. [[cocos2d-x-3.3-007-核心概念和相关类-节点]]
 1. [[cocos2d-x-3.3-008-核心概念和相关类-场景]]
