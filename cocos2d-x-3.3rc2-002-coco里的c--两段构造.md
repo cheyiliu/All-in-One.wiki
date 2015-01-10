@@ -1,4 +1,4 @@
-### 两段构造在coco里的应用
+### 两段构造在cocos里的应用
 * 示例代码
    ```
 Scene* HelloWorld::scene()
@@ -78,7 +78,7 @@ CC_DEPRECATED_ATTRIBUTE static __TYPE__* node() \
     } \
 }
 
-// 构造函数的可见性protected， 定义见cocos/base/ccConfig.h 这保证了coco的相关类不能通过new来实例化对象
+// 构造函数的可见性protected， 定义见cocos/base/ccConfig.h 这保证了cocos的相关类不能通过new来实例化对象
 CC_CONSTRUCTOR_ACCESS:// protected
     Layer();// Node等构造函数的可见性
 
