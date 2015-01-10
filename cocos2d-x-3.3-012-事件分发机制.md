@@ -413,11 +413,6 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
 }
 
 ```
-
-
-
-
-# TODO
 * visitTarget, 想必和z-order排序相关了
 
 
