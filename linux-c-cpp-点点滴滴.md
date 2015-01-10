@@ -1,4 +1,6 @@
 # c c++ linux
+* [[ack install]]
+
 * [[搜狗输入法的安装]]
 
 * [[更新python的折腾之旅]]
