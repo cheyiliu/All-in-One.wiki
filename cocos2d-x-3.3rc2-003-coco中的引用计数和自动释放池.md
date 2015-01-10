@@ -149,7 +149,7 @@ unsigned int Ref::getReferenceCount() const
    1. app启动，初始化auto release pool
    2. 各种初始化，包括helloworld layer， hellowrold初始计数器=1，放入autoreleasepool，计数器不变，没有被加入场景计数器仍然为1
    3. 开始mainLoop， 第一次循环要调用auto release pool的clean，导致对象release，当然helloworld的计数器变为0了，被成功释放
-3. 通过1 2两个case，可以看出，1. 引用计数才是coco的基础核心。 2. auto-release-pool仅是为了清除引用计数为1的对象，所谓自动管理,仅限于此。 (或许还有更高级的玩法，待研究TODO)
+3. 通过1 2两个case，可以看出，1. 引用计数才是cocos的基础核心。 2. auto-release-pool仅是为了清除引用计数为1的对象，所谓自动管理,仅限于此。 (或许还有更高级的玩法，待研究TODO)
    1. 这也能解释https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v2/memory/refcount-autoreleasepool/zh.md 中提到的一个错误的例子， create了一个对象引用计数=1的数组，被放入auto-release-pool，在mainLoop下一次循环时自然会被release掉。
 4. 具体流程分析如图，包括启动过程和从计数器角度理解
    ![cocos2d-x-3.3rc2-autoreleasepool.jpg](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos2d-x-3.3rc2-autoreleasepool.jpg)
@@ -159,7 +159,7 @@ unsigned int Ref::getReferenceCount() const
 # retain release autorelease怎么用？
 * 获得对象后用retain，释放对象用release或者autorelease，就这么简单。
 * 重复下原因：retain计数器加一； release计数器减一；autorelease将对象加入autoreleasepool，在mainLoop下次会调用autoreleasepool的clear导致对象的release被调用(autorelease相当于间接调用release) 。
-* 提一提create函数，coco的2段构造实现，它作的工作：new一个对象，计数器默认为1；将对象放入了autoreleasepool。 故mainLoop下次循环就会被释放。 要想持有，那就create之后调用retain，并在owner的适当地方如析构函数调用release或autorelease即可。
+* 提一提create函数，cocos的2段构造实现，它作的工作：new一个对象，计数器默认为1；将对象放入了autoreleasepool。 故mainLoop下次循环就会被释放。 要想持有，那就create之后调用retain，并在owner的适当地方如析构函数调用release或autorelease即可。
 * 提一提addChild函数，最终调用到Node::insertChild，并最终调用到Vector::pushBack，导致child的retain被调用一次。故常见情况是通过create函数创建obj(引用计数=1)，通过addChild来加到相关父容器(引用计数=2)。 (下一次mainLoop，autoreleasepool clean，引用计数变1，对象被父容器拥有) 这一create 一addChild最终导致父容器来拥有obj。
 * 理解了这些之后， 实际用起来应该不乱了。
 
