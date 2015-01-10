@@ -24,7 +24,7 @@
 
 
 
-# 我的coco-3.x之旅
+# 我的cocos-3.x之旅
 1. [[cocos2d-x-3.3rc2 000 run testCpp]]
 1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
 1. [[cocos2d-x-3.3rc2 002 coco里的c++两段构造]]
@@ -46,7 +46,7 @@
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
 1. cpp-tests代码学习
 1. [[cocos2d-x-3.3-xxx-coco里的宏]]
-1. coco如何为android平台提供的封装
+1. cocos如何为android平台提供的封装
 
 
 
