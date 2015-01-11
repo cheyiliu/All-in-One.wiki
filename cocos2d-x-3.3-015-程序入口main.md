@@ -248,43 +248,7 @@ AppDelegate继承具体平台的Application，实现平台无关的游戏逻辑�
 * proj.android留着单独讲解
 * 其他的不知了
 * 从这个实现我们可以学到点什么或者看出呢？ 比如如何跨平台，首先要提供好的抽象，找出各个平台公共的部分实现代码共享，提供各个平台具体相关的默认实现让用户不用关注这些平台相关的细节。java的跨平台性本质也是这样，语言级的是公共的各个平台可共享的，虚拟机部分则是具体平台相关的实现了。
-* AppDelegate中的3个重要的方法在上面代码中出现了一个applicationDidFinishLaunching，另外两个关于前后台切换的呢？（applicationDidEnterBackground applicationWillEnterForeground）通过下面的搜索可以看到这两个方法的调用受各个平台的实现影响了，比如android是在onpause onresume中调用的，具体代码细节这里不跟了
-```
-yong@mypcname:~/github/cocos2d-x-3.3/cocos$ ack applicationDidEnterBackground
-platform/android/jni/Java_org_cocos2dx_lib_Cocos2dxRenderer.cpp
-21:                Application::getInstance()->applicationDidEnterBackground();
-
-platform/win8.1-universal/Cocos2dRenderer.cpp
-78:        Application::getInstance()->applicationDidEnterBackground();
-
-platform/CCApplicationProtocol.h
-88:    virtual void applicationDidEnterBackground() = 0;
-
-platform/desktop/CCGLViewImpl-desktop.cpp
-733:        Application::getInstance()->applicationDidEnterBackground();
-
-platform/wp8-xaml/cpp/Cocos2dRenderer.cpp
-86:    Application::getInstance()->applicationDidEnterBackground();
-yong@mypcname:~/github/cocos2d-x-3.3/cocos$ 
-yong@mypcname:~/github/cocos2d-x-3.3/cocos$ 
-yong@mypcname:~/github/cocos2d-x-3.3/cocos$ ack applicationWillEnterForeground
-platform/android/jni/Java_org_cocos2dx_lib_Cocos2dxRenderer.cpp
-29:            Application::getInstance()->applicationWillEnterForeground();
-
-platform/win8.1-universal/Cocos2dRenderer.cpp
-71:        Application::getInstance()->applicationWillEnterForeground();
-99:        Application::getInstance()->applicationWillEnterForeground();
-
-platform/CCApplicationProtocol.h
-95:    virtual void applicationWillEnterForeground() = 0;
-
-platform/desktop/CCGLViewImpl-desktop.cpp
-737:        Application::getInstance()->applicationWillEnterForeground();
-
-platform/wp8-xaml/cpp/Cocos2dRenderer.cpp
-71:        cocos2d::Application::getInstance()->applicationWillEnterForeground();
-yong@mypcname:~/github/cocos2d-x-3.3/cocos$ 
-```
+* AppDelegate中的3个重要的方法在上面代码中出现了一个applicationDidFinishLaunching，另外两个关于前后台切换的呢？（applicationDidEnterBackground applicationWillEnterForeground）通过搜索代码可以看到这两个方法的调用受各个平台的实现影响了，比如android是在onpause onresume中调用的，具体代码细节这里不跟了
 
 
 # 扩展阅读
