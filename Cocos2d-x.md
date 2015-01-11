@@ -41,7 +41,7 @@
 1. [[cocos2d-x-3.3-013-动作Action原理]]
 1. [[cocos2d-x-3.3-014-屏幕适配]]
 1. [[cocos2d-x-3.3-015-程序入口main]]
-1. [[cocos2d-x-3.3-016-国际化string.xml]
+1. [[cocos2d-x-3.3-016-国际化string.xml]]
 1. 以下是 ***TODO***
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
 1. cpp-tests代码学习
