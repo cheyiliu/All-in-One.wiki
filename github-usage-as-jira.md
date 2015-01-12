@@ -10,7 +10,7 @@
 * 你可以用他来当项目管理工具，类似轻量级的jira，这才是我这篇wiki的主旨，总结下在一个项目中的简单实践。
 
 # 如何当轻量级的jira用呢
-* 以下是个人经验，抛砖引玉了。最近做了个android方面的私活，了解了相关需求和时间点后，我开始用github来管理这个小项目(代码私有)
+0. 以下是个人经验，抛砖引玉了。最近做了个android方面的私活，了解了相关需求和时间点后，我开始用github来管理这个小项目(代码私有)
 1. 新建工程https://github.com/cheyiliu/demo.1000.20150101
 2. 点开issues/labels标签https://github.com/cheyiliu/demo.1000.20150101/labels
    * 我按个人习惯建立了env_setup, feture, bug, m, v, c几个标签。 env_setup主要归类准备工作相关的; feature用于标记直接的用户需求；m v c对应需求分析后转化的mvc模型； bug用于归类bug。
