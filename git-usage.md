@@ -1,2 +1,2 @@
 * [[git & repo cmd]]
-* [[github usage]]
+* [[github usage as jira]]
