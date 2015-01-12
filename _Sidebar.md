@@ -114,7 +114,7 @@
 
 
   * **git & repo**
-     * [[git & repo cmd]]
+     * [[git usage]]
 
 
   * **其他**
