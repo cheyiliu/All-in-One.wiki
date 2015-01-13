@@ -22,7 +22,7 @@
 7. 你可以在issue里面不停的加comments， issue相关的代码提交后， 及时close它。 这样milestones的进度就会更新，milestone的进度=这个milestone里close的issue数量/这个milestone对应的总的issue数量。
 8. milestone结束后记得close对应的milestone， 并点击 release https://github.com/cheyiliu/demo.1000.20150101/releases， 进入后点击draft a new release， 编辑相关信息后(主要是comment和代码对应的git节点)，点击publish release之后就发布了。
 9. 随着issue的不停new close， milestones的设定和关闭和对应的发布物发布交付给客户，你能深切体会到项目的进行过程，项目也有呼吸。
-10. 更多用法还有待摸索，大家也可以从一些流行的开源工程中去学习借鉴。
+10. 统计功能， 从项目主页点contributors进https://github.com/cheyiliu/demo.1000.20150101/graphs/contributors。 看cocos2d-x这个大项目的更有感觉https://github.com/cocos2d/cocos2d-x/graphs/contributors
+11. 更多用法还有待摸索，比如如何管理权限，如何多人协作等，大家也可以从一些流行的开源工程中去学习借鉴。
 11. 若本文对你有价值，记得右上角star哦。 :+1: 
-
 
