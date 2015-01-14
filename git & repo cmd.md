@@ -1,5 +1,5 @@
 # repo
-* ./repo init -u ssh://housy@192.168.7.32:29418/OTT/M3/manifests -b master
+* ./repo init -u ssh://mypc@192.168.7.32:29418/OTT/M3/manifests -b master
 * ./repo sync
 * ./repo forall -c git stash
 * ./repo forall -c git stash clear
