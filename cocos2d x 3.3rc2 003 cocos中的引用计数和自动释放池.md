@@ -168,7 +168,7 @@ unsigned int Ref::getReferenceCount() const
 * PoolManager为何有一个类似栈的结构？
 * AutoreleasePool为何有这样一个警告@warn Don't create an auto release pool in heap, create it in stack.？
 * AutoreleasePool或许还有更高级的玩法？
-* 见 [[cocos2d x 3.3rc2 004 coco中的引用计数和自动释放池 ReleasePoolTest]]
+* 见 [[cocos2d x 3.3rc2 004 cocos中的引用计数和自动释放池 ReleasePoolTest]]
 
 
 
