@@ -70,7 +70,7 @@ Node is the base element of the Scene Graph. Elements of the Scene Graph must be
 
 # 走马观花看代码
 ```
-* 依然opengl相关的略过
+* opengl/物理引擎相关的略过
 
 1. 构造函数
 Node::Node(void)
