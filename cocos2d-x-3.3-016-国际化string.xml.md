@@ -33,6 +33,7 @@ private:
 
 public:
 	static MyStringUtils * getInstance();
+        static void destroyInstance();
 	~MyStringUtils();
 	std::string getStringForKey(const std::string& key);
 };
@@ -65,6 +66,11 @@ MyStringUtils * MyStringUtils::getInstance() {
 	}
 
 	return instance;
+}
+
+void MyStringUtils::destroyInstance()
+{
+    CC_SAFE_DELETE(instance);
 }
 
 std::string MyStringUtils::getStringForKey(const std::string& key) {
