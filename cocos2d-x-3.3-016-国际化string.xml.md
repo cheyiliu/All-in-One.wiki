@@ -14,7 +14,7 @@ Label::createWithCharMap, 一般用来显示数字
 * cpp-tests提供的原料：LabelTTFUnicodeNew::LabelTTFUnicodeNew()
 
 ### 国际化实现
-1. 根据系统语言判断选取对应的string.xml， 简单包装了下， 单例， 跟label合起来用步骤还是有些繁琐
+* 1. 根据系统语言判断选取对应的string.xml， 简单包装了下， 单例， 跟label合起来用步骤还是有些繁琐
 ```
 .h
 #ifndef __MyStringUtils__
@@ -78,7 +78,7 @@ std::string MyStringUtils::getStringForKey(const std::string& key) {
 }
 
 ```
-2. 用法举例
+* 2. 用法举例
 ```
 {
     	 auto size = Director::getInstance()->getWinSize();
@@ -101,7 +101,7 @@ std::string MyStringUtils::getStringForKey(const std::string& key) {
     	    addChild(label3);
 }
 ```
-3. 看看string.xml
+* 3. 看看string.xml
 ```
 strings_en.xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -132,14 +132,14 @@ strings_zh.xml
 </dict>
 </plist>
 ```
-4. ttf字库的选择
+* 4. ttf字库的选择
 ```
 最初测试test自带的几个ttf，比如HKYuanMini.ttf。 
 发现在显示字符串‘世界’时，‘界’显示不出来，于是从网上找了一个楷体字库ttf
 更新ttf之后显示正常。 但却带来了另外一个问题， 
 这个楷体字库居然有10M， 这无疑会增加发布物的大小。。。
 ```
-5. 编译
+* 5. 编译
 ```
 linux编译需要修改CMakeLists.txt
 set(SAMPLE_SRC
@@ -153,7 +153,7 @@ set(SAMPLE_SRC
 android工程需要在Android.mk
 添加新增文件
 ```
-6. 内存问题
+* 6. 内存问题
 ```
 得在导演这里Director::purgeDirector()调用MyStringUtils::destroyInstance
 顺便看看原来这里有多热闹
