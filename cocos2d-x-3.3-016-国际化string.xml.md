@@ -78,8 +78,7 @@ std::string MyStringUtils::getStringForKey(const std::string& key) {
 }
 
 ```
-
-2.用法举例
+2. 用法举例
 ```
 {
     	 auto size = Director::getInstance()->getWinSize();
@@ -102,8 +101,7 @@ std::string MyStringUtils::getStringForKey(const std::string& key) {
     	    addChild(label3);
 }
 ```
-
-3.看看string.xml
+3. 看看string.xml
 ```
 strings_en.xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -134,7 +132,6 @@ strings_zh.xml
 </dict>
 </plist>
 ```
-   
 4. ttf字库的选择
 ```
 最初测试test自带的几个ttf，比如HKYuanMini.ttf。 
@@ -142,7 +139,6 @@ strings_zh.xml
 更新ttf之后显示正常。 但却带来了另外一个问题， 
 这个楷体字库居然有10M， 这无疑会增加发布物的大小。。。
 ```
-
 5. 编译
 ```
 linux编译需要修改CMakeLists.txt
@@ -157,8 +153,7 @@ set(SAMPLE_SRC
 android工程需要在Android.mk
 添加新增文件
 ```
-
-6.内存问题
+6. 内存问题
 ```
 得在导演这里Director::purgeDirector()调用MyStringUtils::destroyInstance
 顺便看看原来这里有多热闹
