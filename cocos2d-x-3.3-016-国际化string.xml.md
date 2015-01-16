@@ -158,6 +158,18 @@ android工程需要在Android.mk
 添加新增文件
 ```
 
+6.内存问题
+```
+得在导演这里Director::purgeDirector()调用MyStringUtils::destroyInstance
+顺便看看原来这里有多热闹
+980:    AnimationCache::destroyInstance();
+981:    SpriteFrameCache::destroyInstance();
+982:    GLProgramCache::destroyInstance();
+983:    GLProgramStateCache::destroyInstance();
+984:    FileUtils::destroyInstance();
+987:    UserDefault::destroyInstance();
+
+```
 
 # 扩展阅读
 * http://cn.cocos2d-x.org/tutorial/show?id=1624
