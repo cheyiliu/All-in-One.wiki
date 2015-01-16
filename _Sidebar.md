@@ -1,7 +1,4 @@
 # Table of Contents
-  * [[TOP]]
-
-
   * **linux c/cpp**
      * [cppreference.com/](http://en.cppreference.com/w/)
      * [[linux c/cpp 点点滴滴]]
