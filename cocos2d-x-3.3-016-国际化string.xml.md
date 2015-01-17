@@ -33,7 +33,7 @@ private:
 
 public:
 	static MyStringUtils * getInstance();
-        static void destroyInstance();
+	static void destroyInstance();
 	~MyStringUtils();
 	std::string getStringForKey(const std::string& key);
 };
