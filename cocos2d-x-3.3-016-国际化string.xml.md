@@ -153,7 +153,7 @@ set(SAMPLE_SRC
 android工程需要在Android.mk
 添加新增文件
 ```
-* 6. 内存问题
+* 6. 内存问题(可选)
 ```
 得在导演这里Director::purgeDirector()调用MyStringUtils::destroyInstance
 顺便看看原来这里有多热闹
