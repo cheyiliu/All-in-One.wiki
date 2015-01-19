@@ -37,3 +37,6 @@ addBDGeofence
 
    ```
 
+
+# 相关链接
+* http://developer.baidu.com/map/index.php?title=android-locsdk
