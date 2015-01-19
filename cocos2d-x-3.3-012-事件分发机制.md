@@ -420,6 +420,7 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners, c
 # 小结
 * 事件分发本质是采用的观察者模式： 注册观察者，事件产生并回调，取消注册
 * 事件分优先级，由EventDispatcher维护管理，开篇已经提及
+* 针对setSwallowsTouches的分析，见https://github.com/cheyiliu/All-in-One/wiki/cocos2d-x-3.3-009-%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E5%92%8C%E7%9B%B8%E5%85%B3%E7%B1%BB-%E5%B1%82 
 
 
 
