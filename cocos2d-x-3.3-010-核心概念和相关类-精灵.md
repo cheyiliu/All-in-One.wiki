@@ -88,7 +88,10 @@ void Sprite::updateBlendFunc(void)
 * 除了具有Node的所有属性之外，精灵类还新增了_flippedX _flippedY _texture等属性， 因此能被翻转和被opengl绘制等
 
 
+# 填坑进行时
+* [[Android-OpenGL-ES-教程]]
+
+
 # 相关链接
 * http://cn.cocos2d-x.org/tutorial/show?id=1989
 * https://github.com/chukong/cocos-docs/blob/master/manual/framework/native/v3/basic-concepts/zh.md
-
