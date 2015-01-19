@@ -9,4 +9,31 @@
 
 
 # 开发指南
-* TODO
+* AndroidManifest.xml 配置， 略， 见官网 (service, permission, metadata)
+* LocationClient
+   ```
+registerLocationListener
+registerNotify
+
+start
+stop
+requestLocation
+requestOfflineLocation
+
+getLatitude
+getLongitude
+
+getAddrStr
+getProvince
+getCity
+getDistrict
+
+   ```
+
+* GeofecenClient
+   ```
+OnAddBDGeofencesResultListener
+addBDGeofence
+
+   ```
+
