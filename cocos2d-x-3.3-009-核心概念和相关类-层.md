@@ -180,4 +180,4 @@ void Layer::setKeyboardEnabled(bool enabled)
 # 小结
 * Layer层提供的默认事件处理是针对脚本引擎相关的，但接口是虚的，也即允许我们重写。
 * 几个状态相关的变量都是设置监听器或者取消监听器
-* setSwallowsTouches设置之后，在事件分发器生效，大致过程是， 在one by one(单点) touch的事件分发时，若设置了swallowTouch，在分发遍历监听器时会导致循环break，从而导致事件不被进一步传播
+* setSwallowsTouches设置之后，在事件分发器生效，大致过程是， 在one by one(单点) touch的事件分发时，若设置了swallowTouch，在分发遍过程中，遍历监听器时会导致循环break，从而导致事件不被进一步传播
