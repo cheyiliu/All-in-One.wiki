@@ -30,7 +30,7 @@ private:
 	ValueMap strings;
 
 	MyStringUtils();
-
+	CC_DISALLOW_COPY_AND_ASSIGN(MyStringUtils);
 public:
 	static MyStringUtils * getInstance();
 	static void destroyInstance();
