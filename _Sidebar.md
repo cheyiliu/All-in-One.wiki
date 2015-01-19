@@ -76,7 +76,6 @@
   * **graphics**
      * [[Android OpenGL ES 教程]]
      * [[Cocos2d-x]]
-     * [[glfw]]
 
 
   * **多媒体**
@@ -89,6 +88,7 @@
      * [[HTTP]]
      * [[socket]]
      * [[NAT]]
+     * [[zigbee]]
      * **NAT穿透**
        * [[STUN]]
        * [[TURN]]
