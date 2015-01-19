@@ -145,3 +145,11 @@ void Scene::addChildToPhysicsWorld(Node* child)
 }
 
 ```
+
+
+# 小结
+* 场景继承自Node变有了Node的各自属性
+* 场景特有的属性有和物理引擎相关的PhysicsWorld， 和opengl相关的BaseLight Camera
+* 场景若启用了物理引擎，则他的物理引擎相关的更新代码在update函数
+* 场景默认锚点是他的中心
+* cocos官方建议'It is a good practice to use a Scene as the parent of all your nodes.'
