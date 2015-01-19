@@ -243,3 +243,4 @@ log("visibleSize, (%f, %f)", visibleSize.width, visibleSize.height);
 # 扩展阅读
 * http://cn.cocos2d-x.org/article/index?type=cocos2d-x&url=/doc/cocos-docs-master/manual/framework/native/v3/multi-resolution/zh.md
 * http://www.cocos2d-x.org/wiki/Multi_resolution_support
+* 推荐， 结合opengl+源码分析 http://tonybai.com/2014/05/13/sprite-draw-principles-of-cocos2dx-screen-adaptation/
