@@ -154,7 +154,7 @@ void Layer::setKeyboardEnabled(bool enabled)
 {
 设置needSwallow=true后， 在dispatchEventToListeners的参数onEvent将会返回true，
 事件派发的循环将break，
-导致剩下的事件监听器接受不到事件，从而实现事件的继续传递
+导致剩下的事件监听器接受不到事件，从而实现事件不被进一步传播
 }
 5.3 void Layer::setSwallowsTouches(bool swallowsTouches)
 {
