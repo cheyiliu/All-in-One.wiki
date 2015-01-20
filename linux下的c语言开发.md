@@ -273,8 +273,27 @@ sh(sub_z)要用sh(x)这个宏定义来展开，形参x对应的实参是sub_z，
     现在展开成了printf("n" "sub_z" "=%d, or %d\n",nsub_z,alt[26])，所有参数都替换完了，这时编译器会再扫描一遍，再找出可以展开的宏定义来展开，假设nsub_z或alt是变量式宏定义，这时会进一步展开。
 ```
 
+* 预处理特性
+```
+#ifndef HEADER_FILENAME
+#define HEADER_FILENAME
+/* body of header */
+#endif
 
-* 
+#if defined x || y || VERSION < 3
+
+__FILE__  __LINE__  __func__
+```
+
+* 第 22 章 Makefile基础
+略， cmake automake is preferable
+
+* 第 23 章 指针
+```
+在函数原型中，如果参数是数组，则等价于参数是指针的形式，数组形参弱化为指针。
+//TODO
+
+```
 
 
 
