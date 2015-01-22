@@ -1,24 +1,5 @@
 # Table of Contents
-  * **linux c/cpp**
-     * [cppreference.com/](http://en.cppreference.com/w/)
-     * [[linux c/cpp 点点滴滴]]
-     * [[smart_ptr]]
-     * [[C++11新特性]]
-     * [[C++11中的右值引用&&]]
-     * [[强制转换运算符]]
-     * [[inline]]
-     * [[explicit]]
-     * [[uid gid euid egid]]
-     * [[c语言和设计模式]]
-     * [[linux下的c语言开发]]
-     * [[c++对象内存布局]]
-     * [[Side Effect & Sequence Point]]
-     * [[automake cmake]]
-     * [[sizeof]]
-     * [[volatile]]
-     * [[linux-软硬链接]]
-     * [[Linux统计某文件夹下文件、文件夹的个数]]
-     * [[linux-常用命令]] 
+  * **[[linux c/cpp]]**
 
 
   * **android java**
