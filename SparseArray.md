@@ -485,10 +485,18 @@ public class SparseArray<E> implements Cloneable {
 问题4, 二分查找的返回值含义，若值存在则返回该值的Index，否则返回和该值的插入点相关的一个值(-(insertion point) - 1)
    (the index of the search key, if it is contained in the list; otherwise, (-(insertion point) - 1).) 
 
-
-参考链接
-EmptyArray http://androidxref.com/5.0.0_r2/xref/libcore/luni/src/main/java/libcore/util/EmptyArray.java
-java深拷贝 http://blog.csdn.net/zhangjg_blog/article/details/18369201
-
-
 ```
+
+
+# 小结
+* SparseArray的特性和一些内部实现见上面代码中的comments
+* SparseArray get put都用了二分查找，时间复杂的是O(log n), vs HashMap的get put的时间负责度是O(1)
+* SparseArray remove delete put时都有空间挪动的开销
+* SparseArray相对于hashMap优化在哪里？避免了AutoBox和不用额外的空间来存映射关系，故它的唯一有点就是针对小数据量时的空间效率更高，尤其适合手机这种设备
+* 在开发android时，若写这句话```HashMap<Integer, String> hashMap = new HashMap<Integer, String>();```时，IDE会警告```Use new SparseArray<String>(...) instead for better performance```你得视你的数据量情况而定了
+
+
+# 参考链接
+* EmptyArray http://androidxref.com/5.0.0_r2/xref/libcore/luni/src/main/java/libcore/util/EmptyArray.java
+* java深拷贝 http://blog.csdn.net/zhangjg_blog/article/details/18369201
+* Java里多个Map的性能比较 http://blog.hongtium.com/java-map-skiplist/
