@@ -11,7 +11,7 @@
 
   * ***[[multimedia]]***
 
-  * ***[[newwork]]***
+  * ***[[network]]***
 
   * ***[[git usage]]***
 
