@@ -3,16 +3,16 @@
 
   * ***[[java android]]***
 
-  * ***[[数据结构和算法]]***
-
+  * ***[[data struct & algorithm]]***
+  
+  * ***[[database]]***
+  
   * ***[[graphics]]***
 
-  * ***[[多媒体]]***
+  * ***[[multimedia]]***
 
-  * ***[[网络]]***
-
-  * ***[[database]]***
+  * ***[[newwork]]***
 
   * ***[[git usage]]***
 
-  * ***[[其他]]***
+  * ***[[other]]***
