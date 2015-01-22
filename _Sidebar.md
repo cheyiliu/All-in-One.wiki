@@ -1,8 +1,8 @@
 # Table of Contents
-  * **[[linux c/cpp]]**
+  * **[[c/cpp linux]]**
 
 
-  * **android java**
+  * **java android**
      * [[android java 点点滴滴]]
      * [[BAT_SDK_对接]] 
      * [[transient]]
