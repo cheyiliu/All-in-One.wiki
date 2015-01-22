@@ -8,9 +8,7 @@
   * ***[[数据结构和算法]]***
  
 
-  * **graphics**
-     * [[Android OpenGL ES 教程]]
-     * [[Cocos2d-x]]
+  * ***[[graphics]]***
 
 
   * **多媒体**
