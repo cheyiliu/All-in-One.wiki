@@ -16,11 +16,11 @@
 * 【开发者指南】第二章：Cocos2d-x中的基础概念 http://cn.cocos2d-x.org/tutorial/show?id=1926
 * 【开发者指南】第三章：精灵 http://cn.cocos2d-x.org/tutorial/show?id=1989
 * 【开发者指南】第四章：动作 http://cn.cocos2d-x.org/tutorial/show?id=2035
-* 【开发者指南】第五章：创建和转换场景http://cn.cocos2d-x.org/tutorial/show?id=2047
-* 6
+* 【开发者指南】第五章：创建和转换场景 http://cn.cocos2d-x.org/tutorial/show?id=2047
+* 【开发者指南】第六章：UI http://cn.cocos2d-x.org/tutorial/show?id=2281
 * 7
 * 【开发者指南】第八章：事件分发机制http://cn.cocos2d-x.org/tutorial/show?id=2154
-* 暂无更新 2014.12.26， 这系列不错，期待更新。。。
+* 暂无更新 2015.01.23， 这系列不错，期待更新。。。
 
 
 
@@ -42,11 +42,12 @@
 1. [[cocos2d-x-3.3-014-屏幕适配]]
 1. [[cocos2d-x-3.3-015-程序入口main]]
 1. [[cocos2d-x-3.3-016-国际化string.xml]]
+1. [[cocos2d-x-3.3-017-为android平台提供的封装]]
 1. 以下是 ***TODO***
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
 1. cpp-tests代码学习
 1. [[cocos2d-x-3.3-xxx-coco里的宏]]
-1. cocos如何为android平台提供的封装
+
 
 
 
