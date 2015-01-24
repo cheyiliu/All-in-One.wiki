@@ -41,7 +41,7 @@ your application supports.
 
 
 ### jni目录
-* 出了make file外， 有个main.cpp， 内容如下
+* 除了make file外， 有个main.cpp， 内容如下
 ```
 //log相关
 #define  LOG_TAG    "main"
@@ -142,12 +142,9 @@ GameControllerAdapter.java
 GameControllerDelegate.java
 GameControllerUtils.java
 
-
-//代码多放在后面单独看TODO
+//放后面一起看TODO
 Cocos2dxActivity.java
-//代码多放在后面单独看TODO
 Cocos2dxRenderer.java
-//代码多放在后面单独看TODO
 Cocos2dxGLSurfaceView.java
 ```
 * cpp
@@ -163,7 +160,7 @@ CCCommon-android.cpp
 //native层的工具类，获取dpi，设置加速监听器，图片处理等
 CCDevice-android.cpp
 
-//filuUtils的android平台相关的实现，类似application了
+//fileUtils的android平台相关的实现，类似application了
 CCFileUtils-android.cpp
 CCFileUtils-android.h
 
@@ -178,7 +175,7 @@ CCGLViewImpl-android.h
 CCPlatformDefine-android.h
 CCStdC-android.h
 
-//代码多放在后面单独看TODO
+//放后面一起看TODO
 javaactivity-android.cpp
 
 //各种jni相关的helper类或者方法
@@ -282,6 +279,7 @@ B. Cocos2dxGLSurfaceView.java
 //加速器事件，touch事件，key事件的分发都从这里继续派发
 //输入法的弹出或者关闭处理也在这里，这里解答了问题3，用那个编辑框来做输入法弹出相关的逻辑
 //因为InputMethodManager的showSoftInput，hideSoftInputFromWindow需要相应的参数
+//同时，注意这点在onResume时设置的renderMode, setRenderMode(RENDERMODE_CONTINUOUSLY);
 
 
 C. Cocos2dxRenderer.java
@@ -342,4 +340,28 @@ D. javaactivity-android.cpp
 ```
 
 
+
+# 小结
+* 在proj.androd工程里面，几个注意的细节：manifest里面定义了so库的名称并在cocos提供的Cocos2dxActivity onCreate里得到加载；jni里面的main.cpp里面有个奇怪的方法并在那里new了一个application对象，而这个方法同样是被Cocos2dxActivity onCreate方法间接调用到的。
+* 在目录cocos/platform/android/下，有用信息很丰富，包含了：
+   * 很多跨平台实现细节里面的关于android平台的特地实现，如application, fileUtil, glView等
+   * 对接android平台的事件源，在java层设置事件监听，监听器被回调，jni调用到native层，native层通过事件分发器发送事件。这个过程基本都和glSurfaceView关联了。这里的事件包括加速器事件，touch事件，key事件。
+   * 对比linux平台的那个大循环，android的大循环本质思路还是一样的。只是那个大循环被Cocos2dxRenderer.java onDrawFrame代替。关于glSurfaceView GLSurfaceView.Renderer的更多信息请参考扩展阅读里面的链接。
+   * 提供了android平台上关于音频播放相关的两个封装。而且是供native方法调用的。具体用法暂没细看。
+   * 提供了android平台上播放视频和打开网页相关的分装，通过动态往Cocos2dxActivity的contentView里面添加删除videoView或者webView来实现。具体用法暂没细看。
+   * 提供了本地数据库存储的包装实现。
+   * 提供了很多helper类或者功能，弹出对话框，弹出输入法框，获取应用包名等。
+   * 提一提android程序是怎么退出的：```menuCloseCallback -->  Director::getInstance()->end() -->  (android平台的实现)GLViewImpl::end() --> (Java_org_cocos2dx_lib_Cocos2dxHelper.cpp)terminateProcessJNI --> (Cocos2dxHelper.java) terminateProcess --> android.os.Process.killProcess(android.os.Process.myPid());```
+   * 那android程序怎么起来的呢。。。Zygote and fork, that's a long story
+* 看这部分代码有个细节要注意，这里涉及到jni，但jni也没那么可怕，记住调用方向就好，java调用c++的方法时该方法要用native修饰，c++调用java一般是通过jnihelper来调用java层的xxHelper的static方法。
+* 关于在Cocos2dxActivity contenView里面有一个隐藏的Cocos2dxEditText这里应该还有不少故事。
+
+
+
+
+# 扩展阅读
+* http://developer.android.com/reference/android/opengl/GLSurfaceView.html
+* http://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer.html
+* opengl例子 https://github.com/cheyiliu/test4opengles
+* http://developer.android.com/training/articles/perf-jni.html
 
