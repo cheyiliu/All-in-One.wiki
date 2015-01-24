@@ -150,21 +150,40 @@ Cocos2dxRenderer.java
 //代码多放在后面单独看TODO
 Cocos2dxGLSurfaceView.java
 ```
-
 * cpp
 ```
+//application 在android平台相关的实现，跨平台实现细节，针对平台的具体实现
+//更多信息请参考 https://github.com/cheyiliu/All-in-One/wiki/cocos2d-x-3.3-015-%E7%A8%8B%E5%BA%8F%E5%85%A5%E5%8F%A3main
 CCApplication-android.cpp
 CCApplication-android.h
+
+//native层的工具类，通过jni调用到java层弹框等
 CCCommon-android.cpp
+
+//native层的工具类，获取dpi，设置加速监听器，图片处理等
 CCDevice-android.cpp
+
+//filuUtils的android平台相关的实现，类似application了
 CCFileUtils-android.cpp
 CCFileUtils-android.h
+
+//一堆和opengl相关的宏等
 CCGL-android.h
+
+//glview android平台的相关实现，类似application了
 CCGLViewImpl-android.cpp
 CCGLViewImpl-android.h
+
+//一些宏定义
 CCPlatformDefine-android.h
 CCStdC-android.h
+
+//代码多放在后面单独看TODO
 javaactivity-android.cpp
+
+//各种jni相关的helper类或者方法
+//提一提touchesJni.cpp，他是用来对接android touch事件和key事件的
+//和上面的加速器事件一样的逻辑， 稍后看具体的事件源头
 DPIJni.cpp
 DPIJni.h
 IMEJni.cpp
@@ -179,8 +198,148 @@ JniHelper.cpp
 JniHelper.h
 TouchesJni.cpp
 ```
+* 上面一些非重点的代码java的 c++的，我们都过了一遍，涉及的内容都和jni相关包括事件源头的对接，各种跨平台实现细节和输入弹框等。重点代码则是上面的几个标记为TODO的相关类， 接下来重点分析
+```
+A. Cocos2dxActivity.java
+1. oncreate
+    @Override
+    protected void onCreate(final Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+//这里问题1的得到解答
+//在manifest中配置的元数据信息，so库的名称
+//该库在这里得到了加载
+        onLoadNativeLibraries();
+
+        sContext = this;
+        this.mHandler = new Cocos2dxHandler(this);
+        
+//helper和这个activity绑定了
+        Cocos2dxHelper.init(this);
+        
+//这里问题2得到解答
+//这个native方法的调用过程中
+//调用了 cocos_android_app_init(env, thiz);初始化了一个applicaton
+        this.mGLContextAttrs = getGLContextAttrs();
+
+//初始化，下面细看
+        this.init();
+
+//接下来的两个helper用来动态往mFrameLayout中添加或删除相应的view
+        if (mVideoHelper == null) {
+            mVideoHelper = new Cocos2dxVideoHelper(this, mFrameLayout);
+        }
+        
+        if(mWebViewHelper == null){
+            mWebViewHelper = new Cocos2dxWebViewHelper(mFrameLayout);
+        }
+    }
 
 
+2. init
+   public void init() {
+        
+//创建父容器FrameLayout
+        // FrameLayout
+        ViewGroup.LayoutParams framelayout_params =
+            new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                                       ViewGroup.LayoutParams.MATCH_PARENT);
+        mFrameLayout = new FrameLayout(this);
+        mFrameLayout.setLayoutParams(framelayout_params);
+
+//添加了一个编辑框，但是是干嘛用的？问题3
+        // Cocos2dxEditText layout
+        ViewGroup.LayoutParams edittext_layout_params =
+            new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                                       ViewGroup.LayoutParams.WRAP_CONTENT);
+        Cocos2dxEditText edittext = new Cocos2dxEditText(this);
+        edittext.setLayoutParams(edittext_layout_params);
+
+        // ...add to FrameLayout
+        mFrameLayout.addView(edittext);
+
+//添加一个glSurfaceView到容器
+        // Cocos2dxGLSurfaceView
+        this.mGLSurfaceView = this.onCreateView();
+
+        // ...add to FrameLayout
+        mFrameLayout.addView(this.mGLSurfaceView);
+
+        // Switch to supported OpenGL (ARGB888) mode on emulator
+        if (isAndroidEmulator())
+           this.mGLSurfaceView.setEGLConfigChooser(8, 8, 8, 8, 16, 0);
+//设置glSurfaceView的render
+        this.mGLSurfaceView.setCocos2dxRenderer(new Cocos2dxRenderer());
+        this.mGLSurfaceView.setCocos2dxEditText(edittext);
+
+//通过activity展现出来
+        // Set framelayout as the content view
+        setContentView(mFrameLayout);
+    }
+
+
+B. Cocos2dxGLSurfaceView.java
+//这个类的代码就不贴了， 不过看了之后应该一些疑惑就得到了解答
+//加速器事件，touch事件，key事件的分发都从这里继续派发
+//输入法的弹出或者关闭处理也在这里，这里解答了问题3，用那个编辑框来做输入法弹出相关的逻辑
+//因为InputMethodManager的showSoftInput，hideSoftInputFromWindow需要相应的参数
+
+
+C. Cocos2dxRenderer.java
+//这个类关注几个callback就好
+1. onSurfaceCreated
+这里调用了一个本地方法nativeInit， 负责给导演设置了glview并调用了application的run方法
+联想到linux的实现，看样子android的大循环也开启了， 但令人感到奇怪的是，android的application
+的run方法只调用了applicationDidFinishLaunching而没哟类似linux的大循环。。。问题4
+吼吼，继续走起
+
+2. onSurfaceChanged
+//屏幕方向变化等导致的回调
+
+3. onDrawFrame
+    @Override
+    public void onDrawFrame(final GL10 gl) {
+        /*
+         * No need to use algorithm in default(60 FPS) situation,
+         * since onDrawFrame() was called by system 60 times per second by default.
+         */
+//android本身是一秒种onDrawFrame才被调用60次，
+//也就是fps大于等于60次的都按fps=60来算了，高了也做不到，受限于onDrawFrame这个方法了
+        if (sAnimationInterval <= 1.0 / 60 * Cocos2dxRenderer.NANOSECONDSPERSECOND) {
+            Cocos2dxRenderer.nativeRender();
+        } else {
+
+//fps小于60的情况
+            final long now = System.nanoTime();
+            final long interval = now - this.mLastTickInNanoSeconds;
+        
+            if (interval < Cocos2dxRenderer.sAnimationInterval) {
+                try {
+                    Thread.sleep((Cocos2dxRenderer.sAnimationInterval - interval) / Cocos2dxRenderer.NANOSECONDSPERMICROSECOND);
+                } catch (final Exception e) {
+                }
+            }
+            /*
+             * Render time MUST be counted in, or the FPS will slower than appointed.
+            */
+            this.mLastTickInNanoSeconds = System.nanoTime();
+            Cocos2dxRenderer.nativeRender();
+        }
+    }
+
+4. Cocos2dxRenderer.nativeRender
+    JNIEXPORT void JNICALL Java_org_cocos2dx_lib_Cocos2dxRenderer_nativeRender(JNIEnv* env) {
+        cocos2d::Director::getInstance()->mainLoop();
+    }
+//豁然开朗
+//onDrawFrame相当于一个循环了，mainLoop在这个循环中被调用
+//逻辑本质上和linux的分析是一样的
+//问题4得到解答
+
+
+
+D. javaactivity-android.cpp
+//在上面的分析中这个文件已经都涉及到了
+```
 
 
 
