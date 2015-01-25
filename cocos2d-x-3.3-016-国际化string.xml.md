@@ -167,5 +167,4 @@ android工程需要在Android.mk
 ```
 
 # 扩展阅读
-* http://cn.cocos2d-x.org/tutorial/show?id=1624
-* http://cn.cocos2d-x.org/tutorial/show?id=1446
+* http://cn.cocos2d-x.org/tutorial/show?id=2281
