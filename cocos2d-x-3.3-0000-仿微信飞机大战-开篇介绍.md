@@ -1,5 +1,5 @@
 # 写在最前面
-* 微信飞机大战，触控的大神JackyStudio 已经在他的专栏 http://blog.csdn.net/column/details/jackyairplane.html 中完整细致的实现了一遍。推荐大家阅读。同时该系列的资源代码等全部开源(地址见文后链接)，利于新手运用和学习。感谢分享。
+* 微信飞机大战，触控的大神JackyStudio 已经在他的专栏[微信飞机大战讲解](http://blog.csdn.net/column/details/jackyairplane.html)中完整细致的实现了一遍。推荐大家阅读。同时该系列的资源代码等全部开源(地址见文后链接)，利于新手运用和学习。感谢分享。
 * 我是新手，刚懂点cocos的基础。我这系列将沿着大神的足迹前进，更进一步去体会理解cocos的魅力。本系列将记录我个人在实践之路上的体会。
 * 本系列将基于cocos2d-x的3.3版本实现，语言是c++。
 * 下面将简单过下飞机大战的游戏元素。
@@ -71,7 +71,6 @@
 
 
 # 扩展阅读
-* http://blog.csdn.net/jackystudio/article/details/11650413
 * http://blog.csdn.net/column/details/jackyairplane.html
 * https://github.com/fusijie/Airplane_3.0
    
