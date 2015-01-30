@@ -69,8 +69,8 @@
 * 有关卡level，不同关卡，速度，威力等不同，可尝试
 
 
-
-# 参考资料：
+# 扩展阅读
+* http://blog.csdn.net/jackystudio/article/details/11650413
 * http://blog.csdn.net/column/details/jackyairplane.html
 * https://github.com/fusijie/Airplane_3.0
    
