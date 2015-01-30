@@ -14,7 +14,7 @@
 
 
 # 类图
-![cocos 3.3 event](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d-x-3.3-event.jpg)
+![cocos 3.3 event](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos2d-x-3.3-event.jpg)
 
 
 
