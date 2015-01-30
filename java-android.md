@@ -10,7 +10,7 @@
 * [[java NIO Netty]]
 * [[java 设计模式]]
 * [[java 反射]]
-* [[java >>>]]
+* [[java右移高位补零]] >>>
 * [[java 内部类]]
 * [[FTP upload]]
 * [[android.jar]]
