@@ -72,7 +72,7 @@ out_porp.mp3//获得补给时
 use_bomb.mp3//发射炸弹时
 ```
 
-### 图片
+### 图片及用途
 ```
 bullet1.png//子弹，黄色，蓝色
 bullet2.png
