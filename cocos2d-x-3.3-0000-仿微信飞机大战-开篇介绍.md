@@ -126,6 +126,8 @@ gameover.png//结束
 btn_finish.png//finish按钮
 btn_finish.png
 
+
+font.png//字体
 ```
 
 
