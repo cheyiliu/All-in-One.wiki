@@ -91,6 +91,7 @@ D/Process (31281): org.cocos2dx.lib.Cocos2dxRenderer.nativeRender(Native Method)
 D/Process (31281): org.cocos2dx.lib.Cocos2dxRenderer.onDrawFrame(Cocos2dxRenderer.java:91)
 I/ActivityManager(  281): Process org.cocos2dx.cpp_empty_test (pid 31281) has died.
    ```
+* 加log也可以直接用log方法```log("%p", this); ```
 
 # 小结
 * 对coco工程的各部分有大概了解
