@@ -132,9 +132,8 @@ font.png//字体
 
 
 # 效果图
-![](http://img.blog.csdn.net/20130914110911921?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvamFja3lzdHVkaW8=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-![](http://img.blog.csdn.net/20130914110944703?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvamFja3lzdHVkaW8=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-![](http://img.blog.csdn.net/20130914111104921?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvamFja3lzdHVkaW8=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+![](http://hiphotos.baidu.com/exp/pic/item/734f12f3d7ca7bcb3f171cf5bf096b63f724a8b9.jpg)
+
 
 
 # 扩展阅读
