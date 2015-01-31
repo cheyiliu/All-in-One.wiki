@@ -66,9 +66,9 @@ enemy2_down.mp3//中型敌人被击倒时
 enemy3_down.mp3//大型敌人被击倒时
 game_music.mp3//背景音乐
 game_over.mp3//游戏结束
-get_bomb.mp3//炸弹爆炸
-get_double_laser.mp3//双排子弹击中敌人
-out_porp.mp3//获得补给时
+get_bomb.mp3//获得炸弹
+get_double_laser.mp3//获得排子弹击中敌人
+out_porp.mp3//双排枪没子弹
 use_bomb.mp3//发射炸弹时
 ```
 
