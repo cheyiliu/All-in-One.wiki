@@ -1,9 +1,9 @@
 # joystick
 * joystick for cocos2d-x v3.3
-* 完整代码 https://github.com/cheyiliu/joystick 
+* 完整代码和资源 https://github.com/cheyiliu/joystick 
 
 # 核心思想
-* 解耦，采用事件机制将joystick的事件和目标的关联进行解耦
+* 解耦，采用事件机制将joystick的事件和目标对象之间的关联进行解耦
 
 # 实现思路
 * 1.继承自layer并注册监听touch event
@@ -119,7 +119,7 @@ void Joystick::onTouchEnded(Touch *touch, Event *unused_event) {
 
 # 集成到项目
 * 我以proj.linx为例
-* 在CMakeLists.txt中增加cpp
+* 拷贝相关cpp .h到工程并在CMakeLists.txt中增加cpp
 ```
 set(GAME_SRC
   Classes/AppDelegate.cpp
