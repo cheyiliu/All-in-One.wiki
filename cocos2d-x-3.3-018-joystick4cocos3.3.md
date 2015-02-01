@@ -2,8 +2,12 @@
 * joystick for cocos2d-x v3.3
 * 完整代码和资源 https://github.com/cheyiliu/joystick 
 
+
+
 # 核心思想
 * 解耦，采用事件机制将joystick的事件和目标对象之间的关联进行解耦
+
+
 
 # 实现思路
 * 1.继承自layer并注册监听touch event
@@ -13,6 +17,8 @@
 * 5.发布自定义的joystick event，目前事件仅包含上面计算的角度值，可根据需要进行增改
 * 6.注册joystick event的事件监听器，并在回调函数里实现你的业务逻辑
 * 7.joystick event中的userdata的内存释放，交给auto-release-pool了， 具体见JoystickEvent的实现
+
+
 
 # 核心代码
 * JoystickEvent主要是规范内存管理，严格按照cocos的'风俗'进行： 两段构造方式create+Ref+pool，使create出的对象像个栈上的局部变量。(mainLoop下次清理pool时自动删除)。
@@ -117,6 +123,8 @@ void Joystick::onTouchEnded(Touch *touch, Event *unused_event) {
 }
 ```
 
+
+
 # 集成到项目
 * 我以proj.linx为例
 * 拷贝相关cpp .h到工程并在CMakeLists.txt中增加cpp
@@ -148,6 +156,12 @@ scene->addChild(joystick);
 
     _eventDispatcher->addEventListenerWithFixedPriority(_listener, 1);
 ```
+
+
+# 效果图
+![joystick_usage_demo.gif](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/joystick_usage_demo.gif)
+
+
 
 # 参考资料
 * https://github.com/cheyiliu/All-in-One/wiki/cocos2d-x-3.3rc2-005-cocos%E4%B8%AD%E7%9A%84%E6%99%BA%E8%83%BD%E6%8C%87%E9%92%88#%E5%B0%8F%E7%BB%93
