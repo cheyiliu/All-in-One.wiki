@@ -129,6 +129,11 @@ set(GAME_SRC
 )
 
 ```
+* 添加joystick到场景
+```
+auto joystick = Joystick::create();
+scene->addChild(joystick);
+```
 * 注册监听joystick event
 ```
 #include "Joystick.h"
