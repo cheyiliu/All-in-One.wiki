@@ -44,6 +44,7 @@
 1. [[cocos2d-x-3.3-015-程序入口main]]
 1. [[cocos2d-x-3.3-016-国际化string.xml]]
 1. [[cocos2d-x-3.3-017-为android平台提供的封装]]
+1. [[cocos2d-x-3.3-018-joystick4cocos3.3]]
 1. 以下是 ***TODO***
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
 1. cpp-tests代码学习
