@@ -45,6 +45,9 @@
 1. [[cocos2d-x-3.3-016-国际化string.xml]]
 1. [[cocos2d-x-3.3-017-为android平台提供的封装]]
 1. [[cocos2d-x-3.3-018-joystick4cocos3.3]]
+1. [[cocos2d-x-3.3-019-碰撞检测1]]
+1. [[cocos2d-x-3.3-020-碰撞检测2]]
+1. [[cocos2d-x-3.3-021-碰撞检测3]]
 1. 以下是 ***TODO***
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
 1. cpp-tests代码学习
@@ -58,6 +61,7 @@
 
 
 
+
 # 其他网站教程
 * 皂荚花Cocos2d-x实战 http://www.zaojiahua.com/
 * 泰然网教程 http://www.tairan.com/
@@ -65,7 +69,8 @@
 
 
 
-# csdn博客
+# 博客教材
+* [[cocos3D开源项目FantasyWarrior3D开发分享]]
 * [[cocos rpg-fighting]]
 * [[cocos JackyStudio]]
 * [[cocos大富翁实战连载]]
