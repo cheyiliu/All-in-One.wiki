@@ -78,7 +78,7 @@ void HelloWorld::update(float dt) {
 * 缺点： 要费力的维护几个数组，当需求复杂时不易扩充和复用
 
 # 效果图
-* TODO
+![CollisionDetection-way1-use-intersectsRect.gif](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/CollisionDetection-way1-use-intersectsRect.gif)
 
 # 扩展阅读
 * AABB碰撞原理： http://blog.csdn.net/u012945598/article/details/39524343
