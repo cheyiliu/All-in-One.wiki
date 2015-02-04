@@ -5,15 +5,6 @@
 //1. use opengl es 2.0
 <uses-feature android:glEsVersion="0x00020000" />
 
-http://developer.android.com/guide/topics/manifest/uses-feature-element.html
-android:glEsVersion
-    The OpenGL ES version required by the application. 
-The higher 16 bits represent the major number and the lower 16 bits 
-represent the minor number. For example, to specify OpenGL ES 
-version 2.0, you would set the value as "0x00020000",
- or to specify OpenGL ES 3.0, you would set the value as "0x00030000". 
-
-
 //2. 问题1，在哪里用到的这个so?
         <!-- Tell Cocos2dxActivity the name of our .so -->
         <meta-data android:name="android.app.lib_name"
@@ -25,14 +16,6 @@ version 2.0, you would set the value as "0x00020000",
                       android:normalScreens="true"
                       android:largeScreens="true"
                       android:xlargeScreens="true"/>
-
-http://developer.android.com/guide/topics/manifest/supports-screens-element.html
-Lets you specify the screen sizes your application supports 
-and enable screen compatibility mode for screens larger than 
-what your application supports. It's important that you always
-use this element in your application to specify the screen sizes 
-your application supports. 
-
 ```
 
 
