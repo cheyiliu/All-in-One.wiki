@@ -71,7 +71,8 @@
 * 缺点： 首先肯定会有性能上的损失，但主观判断下应该不大。
 
 # 效果图
-* TODO
+* 开了debug模式
+![CollisionDetection-way2-use-physics-engine.gif](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/CollisionDetection-way2-use-physics-engine.gif)
 
 # 扩展阅读
 * http://blog.csdn.net/tonny_guan/article/details/39584055
