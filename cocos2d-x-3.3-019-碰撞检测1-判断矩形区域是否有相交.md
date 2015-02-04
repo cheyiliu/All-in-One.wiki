@@ -1,5 +1,5 @@
 # 原理
-* Cocos里面的每个Node都有一个和它对应的矩形区域，通过api getBoundingBox()得到。碰撞监测就是判断两个物体的矩形区域是否有交叠，相应的API是intersectsRect。有交叠则认为是碰撞了，没当然就没发生碰撞了。
+* Cocos里面的每个Node都有一个和它对应的矩形区域，通过api getBoundingBox()得到。碰撞监测就是判断两个物体的矩形区域是否有交叠，相应的API是intersectsRect。有交叠则认为是碰撞了。
 
 # Demo及源码
 * 基于cocos 3.4final
