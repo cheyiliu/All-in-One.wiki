@@ -25,6 +25,7 @@
 * [[android-FileObserver]]
 * [[android-localSocket]]
 * [[android-messager]]
+* [[android-CountDownTimer]]
 * [[android NDK 交叉编译]]
 * [[android-watchdog]]
 * [[android-插件化开发研究]]
