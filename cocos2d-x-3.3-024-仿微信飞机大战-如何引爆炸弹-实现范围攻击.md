@@ -64,4 +64,4 @@ if(a && b) {
 
 
 # 效果图
-* TODO
+* ![gif](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/CollisionDetection-way4-use-physics-engine-filter-%E8%8C%83%E5%9B%B4%E6%94%BB%E5%87%BB.gif)
