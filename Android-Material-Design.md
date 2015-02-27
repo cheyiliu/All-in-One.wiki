@@ -10,10 +10,17 @@
 # Material Design 规范
 * http://www.google.com/design/spec/material-design/introduction.html
 * 中文翻译 https://github.com/1sters/material_design_zh/tree/master/SOURCE
-* ![ ](http://image.woshipm.com/wp-files/2014/10/12dd0700898f1f867e2505f5f8fd008c.png)
 
-# Creating Apps with Material Design
+
+# 官方培训 Creating Apps with Material Design
 * http://developer.android.com/training/material/index.html
+* 简单罗列下培训内容
+   * Using the Material Theme(The new material theme provides: 1.System widgets that let you set their color palette    2.Touch feedback animations for the system widgets    3.Activity transition animations)
+   * Creating Lists and Cards(RecyclerView + CardView)
+   * Defining Shadows and Clipping Views(1.Material design introduces elevation (3D里面的Z轴的概念)for UI elements. 2.The elevation of a view, represented by the Z property, determines the visual appearance of its shadow: views with higher Z values cast larger, softer shadows. 3.Elevation is also useful to create animations where widgets temporarily rise above the view plane when performing some action.)
+   * Working with Drawables
+   * Defining Custom Animations
+   * Maintaining Compatibility
 * 中文翻译 http://blog.csdn.net/bbld_?viewmode=contents
 
 
