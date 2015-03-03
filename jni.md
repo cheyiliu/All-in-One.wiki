@@ -6,5 +6,5 @@
 
 # 进度
 * 自己按照教材跑通了例子
-* 翻译stubready
+* 翻译stub ready
 * TODO 挨个填坑
