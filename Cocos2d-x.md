@@ -19,8 +19,13 @@
 * 【开发者指南】第五章：创建和转换场景 http://cn.cocos2d-x.org/tutorial/show?id=2047
 * 【开发者指南】第六章：UI http://cn.cocos2d-x.org/tutorial/show?id=2281
 * 7
-* 【开发者指南】第八章：事件分发机制http://cn.cocos2d-x.org/tutorial/show?id=2154
-* 暂无更新 2015.01.23， 这系列不错，期待更新。。。
+* 【开发者指南】第八章：事件分发机制 http://cn.cocos2d-x.org/tutorial/show?id=2154
+* 9
+* 10
+* 11
+* 12
+* 【开发者指南】第十三章：音频 http://cn.cocos2d-x.org/tutorial/show?id=2448
+* 暂无更新 2015.03.07， 这系列不错，期待更新。。。
 
 
 
@@ -51,6 +56,7 @@
 1. [[cocos2d-x-3.3-022-仿微信飞机大战-开篇介绍]]
 1. [[cocos2d-x-3.3-023-仿微信飞机大战-总体分析和建模]]
 1. [[cocos2d-x-3.3-024-仿微信飞机大战-如何引爆炸弹-实现范围攻击]]
+1. [[cocos2d-x-3.4-025-仿霍比特人3五军之战片尾动画]]
 1. 以下是 ***TODO***
    1. 以触控的文档为大纲，辅以cpp-tests的相关代码学习，争取每单节有小demo出来
 1. cpp-tests代码学习
