@@ -63,7 +63,7 @@ scheduleOnce(schedule_selector(HelloWorld::doTrans), 5);
 
 # 效果图
 * linux下截图命令： ```byzanz-record -d 4 -x 10 -y 150 -w 810 -h 460 huobite3.gif```，这次的截图有点大，大家预览时耐心等待下。若大家有更好的截图工具，欢迎推荐。
-![用cocos仿霍比特人3片尾动画](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos%E4%BB%BF%E9%9C%8D%E6%AF%94%E7%89%B9%E4%BA%BA3%E7%89%87%E5%B0%BE.gif)
+![用cocos仿霍比特人3片尾动画](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos%E4%BB%BF%E9%9C%8D%E6%AF%94%E7%89%B9%E4%BA%BA3%E7%89%87%E5%B0%BE-2.gif)
 
 
 
