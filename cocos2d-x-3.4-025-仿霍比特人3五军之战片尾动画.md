@@ -7,7 +7,7 @@
 
 
 # 思路
-* fade in fade out动画，cocos的cpp-tests里面演示的transitionCrossFade和这个效果比较相符
+* fade in fade out动画，cocos的场景切换动画TransitionCrossFade和这个效果比较相符
 * 背景音乐播放不难，参考官方文档
 * fade in时图片略有放大，应该简单的缩放API就能搞定
 
@@ -23,7 +23,7 @@ m].霍比特人3：五军之战.HD.576p.中英双字幕.rmvb"  -f image2 15.jpg`
 # 编码
 * 完整工程见 https://github.com/cheyiliu/Cocos2d-x-scene-transition
 * FadeIn FadeOut 的思路是利用场景切换的动画效果实现，
-   ```
+```
 void HelloWorld::doTrans(float dt){
 	log("do trans from %d", sIndex);
 	Director::getInstance()->replaceScene(
@@ -32,18 +32,17 @@ void HelloWorld::doTrans(float dt){
 }
 
 scheduleOnce(schedule_selector(HelloWorld::doTrans), 5);
-   ```
+```
 * FadeIn时缓慢放大， 播放了一个放大的Action， 细节1， 配合TransitionCrossFade的切换时间，这个动画需要做点延时才不会'卡顿'
-   ```
+```
 	    auto actionSeq = Sequence::create(
 	    		DelayTime::create(1),
 				ScaleTo::create(4, 1.08f),
 	            nullptr);
 	    sprite->runAction(actionSeq);
-   ```
-* 细节2，由于我们的素材是截图来的，图片本身的顶部和底部有黑边，中间是电影内容。若单纯直接放大的话，图片整体就会一起放大。若不做特殊处理的话，看到的放大效果就是电影内容部分放大并将顶部和底部的黑边的空间挤压，切换下一张图片后，黑边空间又还原然后随着动画再被挤压。故我们需要特殊处理。最终的特殊处理的思路是：在顶部和底部加了两个不透明的黑色层，这样的话就和电影的效果一致了。类似于从门缝里往外看的效果，外面的世界如何放大，但透过门缝给我们的视觉范围确是固定的。
-   ```
-   
+```
+* 细节2，由于我们的素材是截图来的，图片本身的顶部和底部有黑边，中间是电影内容。若单纯直接放大的话，图片整体就会一起放大，看到的放大效果就是电影内容部分放大并将顶部和底部的黑边的空间挤压，切换下一张图片后，黑边空间又还原然后随着动画再被挤压。故我们需要特殊处理，最终的特殊处理的思路是：在顶部和底部加了两个不透明的黑色层，这样就和电影的效果一致了。类似于从门缝里往外看的效果，无论外面的世界如何放大，但是透过门缝给我们的视觉范围是固定的。
+```
     	float width = designResolutionSize.width;
     	float height = 100;//估计值
 		auto layerBot = LayerColor::create(Color4B(0, 0, 0, 0xFF), width, height);
@@ -55,13 +54,12 @@ scheduleOnce(schedule_selector(HelloWorld::doTrans), 5);
 		layerTop->setAnchorPoint(Vec2(0, 0));
 		layerTop->setPosition(0, designResolutionSize.height - height);
 		scene->addChild(layerTop);
-	
-   ```
+```
 
 
 
 # 效果图
-* linux下截图命令： ```byzanz-record -d 4 -x 10 -y 150 -w 810 -h 460 huobite3.gif```，这次的截图有点大，大家预览时耐心等待下。若大家有更好的截图工具，多谢推荐。
+* linux下截图命令： ```byzanz-record -d 4 -x 10 -y 150 -w 810 -h 460 huobite3.gif```，这次的截图有点大，大家预览时耐心等待下。若大家有更好的截图工具，欢迎推荐。
 ![用cocos仿霍比特人3片尾动画](https://github.com/cheyiliu/All-in-One/blob/master/res/cocos2d/cocos%E4%BB%BF%E9%9C%8D%E6%AF%94%E7%89%B9%E4%BA%BA3%E7%89%87%E5%B0%BE.gif)
 
 
