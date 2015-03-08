@@ -22,8 +22,10 @@ m].霍比特人3：五军之战.HD.576p.中英双字幕.rmvb"  -f image2 15.jpg`
 
 # 编码
 * 完整工程见 https://github.com/cheyiliu/Cocos2d-x-scene-transition
-* FadeIn FadeOut 的思路是利用场景切换的动画效果实现，
+* 总思路：1.用TransitionCrossFade实现图片间的切换效果；2.用缩放动画实现切换后每张图片的放大效果；3.细节1，配合切换效果的时间，缩放动画需要适当延时避免卡顿；4.细节2，忠于原来电影的效果，增加“门缝”效果处理，即每个场景有3个层，一个层负责显示切换的图片并放大，另外两个层一上一下形成“门缝”挡住第一个层的上下边缘。
+* FadeIn FadeOut 的思路是利用场景切换的动画效果TransitionCrossFade实现，
 ```
+//切换动作
 void HelloWorld::doTrans(float dt){
 	log("do trans from %d", sIndex);
 	Director::getInstance()->replaceScene(
@@ -31,6 +33,7 @@ void HelloWorld::doTrans(float dt){
 			);
 }
 
+//5秒停留后播放下一张图片
 scheduleOnce(schedule_selector(HelloWorld::doTrans), 5);
 ```
 * FadeIn时缓慢放大， 播放了一个放大的Action， 细节1， 配合TransitionCrossFade的切换时间，这个动画需要做点延时才不会'卡顿'
