@@ -37,12 +37,13 @@ Uri uri = Uri.parse("rong://" + this.getPackageName()).buildUpon()
 startActivity(new Intent(Intent.ACTION_VIEW, uri));
 ```
 
+
 * 启动私聊会话
 ```
 RongIM.getInstance().startPrivateChat(UserInfoActivity.this, userId, title);//user ID
 
 上面启动私聊会话的userId来自， RongCloudEvent.java
-``
+```
 
 
 ### DEMO解读
