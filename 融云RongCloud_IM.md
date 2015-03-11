@@ -105,3 +105,10 @@ RongIM.getInstance().startPrivateChat(UserInfoActivity.this, userId, title);//us
 * 核心实现见RongCloudEvent.java，具体见onReceived()方法
 * 注册监听是在登录页面的成功回调中， RongCloudEvent.getInstance().setOtherListener(); line 209
 
+
+# 参考链接
+* https://github.com/rongcloud/
+* http://docs.rongcloud.cn/index.html
+* http://docs.rongcloud.cn/android.html
+* http://docs.rongcloud.cn/android_message.html
+* http://docs.rongcloud.cn/server.html
