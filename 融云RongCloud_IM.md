@@ -58,7 +58,7 @@ RongIM.getInstance().startPrivateChat(UserInfoActivity.this, userId, title);//us
 
 
 
-# ui自定义
+# ui自定义1, based on Rong_IMLib_v1_4_0 带默认UI
 ### sdk的会话列表+视频播放列表
 1. 自定义layout
 ```
@@ -81,8 +81,8 @@ RongIM.getInstance().startPrivateChat(UserInfoActivity.this, userId, title);//us
 </LinearLayout>
 ```
 
-2. 自定义activity
-3. 注册activity，记得demo原来处理这个intent的activity里去掉相应的intent-filter
+2. 自定义activity，并用上述包装了融云fragment的layout
+3. 注册activity，记得在demo原来处理这个intent的activity里去掉相应的intent-filter
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -99,6 +99,9 @@ RongIM.getInstance().startPrivateChat(UserInfoActivity.this, userId, title);//us
 * 只能快速改改颜色等风格了， 想更多的自定义得花时间
 * 参考http://docs.rongcloud.cn/android.html#UI_%E8%87%AA%E5%AE%9A%E4%B9%89
 
+
+# ui自定义2, based onRong_IMKit_v1_4_0 不带任何UI
+* 这个库只提供基本的通讯能力，UI需全部自己实现
 
 
 # 提取消息内容，实现弹幕
