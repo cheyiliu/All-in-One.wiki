@@ -18,7 +18,7 @@
 * 【开发者指南】第四章：动作 http://cn.cocos2d-x.org/tutorial/show?id=2035
 * 【开发者指南】第五章：创建和转换场景 http://cn.cocos2d-x.org/tutorial/show?id=2047
 * 【开发者指南】第六章：UI http://cn.cocos2d-x.org/tutorial/show?id=2281
-* 7
+* 【开发者指南】第八章：其他的节点类型 http://cn.cocos2d-x.org/tutorial/show?id=2497
 * 【开发者指南】第八章：事件分发机制 http://cn.cocos2d-x.org/tutorial/show?id=2154
 * 9
 * 10
