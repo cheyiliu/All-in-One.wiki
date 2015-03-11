@@ -18,19 +18,19 @@
 * 【开发者指南】第四章：动作 http://cn.cocos2d-x.org/tutorial/show?id=2035
 * 【开发者指南】第五章：创建和转换场景 http://cn.cocos2d-x.org/tutorial/show?id=2047
 * 【开发者指南】第六章：UI http://cn.cocos2d-x.org/tutorial/show?id=2281
-* 【开发者指南】第八章：其他的节点类型 http://cn.cocos2d-x.org/tutorial/show?id=2497
+* 【开发者指南】第七章：其他的节点类型 http://cn.cocos2d-x.org/tutorial/show?id=2497
 * 【开发者指南】第八章：事件分发机制 http://cn.cocos2d-x.org/tutorial/show?id=2154
 * 9
 * 10
 * 11
 * 12
 * 【开发者指南】第十三章：音频 http://cn.cocos2d-x.org/tutorial/show?id=2448
-* 暂无更新 2015.03.07， 这系列不错，期待更新。。。
+* 暂无更新 2015.03.11， 这系列不错，期待更新。。。
 
 
 
 # 我的cocos-3.x之旅
-### 理论篇
+### 理论篇+实践
 1. [[cocos2d-x-3.3rc2 000 run testCpp]]
 1. [[cocos2d-x-3.3rc2 001 hello world 之 cpp-empty-test]] proj.linux
 1. [[cocos2d-x-3.3rc2 002 cocos里的c++两段构造]]
