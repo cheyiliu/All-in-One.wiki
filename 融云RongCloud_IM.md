@@ -108,6 +108,7 @@ RongIM.getInstance().startPrivateChat(UserInfoActivity.this, userId, title);//us
 
 # 参考链接
 * https://github.com/rongcloud/
+   * 融云 Android SDK UI 及功能模块自定义演示 https://github.com/rongcloud/demo-ui-android
 * http://docs.rongcloud.cn/index.html
 * http://docs.rongcloud.cn/android.html
 * http://docs.rongcloud.cn/android_message.html
