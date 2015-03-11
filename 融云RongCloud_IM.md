@@ -100,7 +100,7 @@ RongIM.getInstance().startPrivateChat(UserInfoActivity.this, userId, title);//us
 * 参考http://docs.rongcloud.cn/android.html#UI_%E8%87%AA%E5%AE%9A%E4%B9%89
 
 
-# ui自定义2, based onRong_IMKit_v1_4_0 不带任何UI
+# ui自定义2, based on Rong_IMKit_v1_4_0 不带任何UI
 * 这个库只提供基本的通讯能力，UI需全部自己实现
 
 
