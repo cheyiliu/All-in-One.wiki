@@ -49,3 +49,4 @@ int main(int argc, char *argv[])
 
 # 参考链接
 * http://blog.csdn.net/zhangliang_571/article/details/25241911
+* http://www.cs.rpi.edu/~cutler/classes/advancedgraphics/S14/opengl_install_notes.php
