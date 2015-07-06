@@ -105,5 +105,6 @@
  - https://github.com/cheyiliu/test4XXX/tree/master/test4androidSupportPercentLayout
  - https://github.com/cheyiliu/test4XXX/tree/master/androidSupportPercent
  - http://blog.csdn.net/lmj623565791/article/details/46695347
+ - http://blog.csdn.net/lmj623565791/article/details/46767825
  - https://github.com/hongyangAndroid/android-percent-support-extend
  - https://github.com/JulienGenoud/android-percent-support-lib-sample
