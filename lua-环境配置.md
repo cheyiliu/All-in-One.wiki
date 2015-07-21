@@ -9,4 +9,10 @@ make linux install
 解决：在ubuntu下要安装 apt-get install libreadline-dev
 ```
 
+* hello lua
+```
+执行Lua命令，
+输入 print "hello lua"
+```
+
 
