@@ -1,3 +1,4 @@
+### 源码分析
 ```
 /*
  * Copyright (C) 2011 The Android Open Source Project
@@ -344,3 +345,11 @@ public class LocalBroadcastManager {
 
 ```
 
+### 小结
+* 典型的发布订阅模式，注册，取消注册，发布
+* 广播消息的传播范围是当前进程，无安全问题，高效
+* 和EventBus等第三方开源库比较，属同类，作用范围是当前进程，高效，安全。所以个人觉得在没有非常必要的情况下没必要在工程中引入类似第三方库，android自带的local broadcast足以满足需求。
+
+
+### 扩展
+* 在发送广播时，intentFilter是如何过滤出匹配的receiver的呢？
