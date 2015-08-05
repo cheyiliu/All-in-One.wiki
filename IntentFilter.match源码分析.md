@@ -221,9 +221,9 @@ public final int match(String action, String type, String scheme,
 * match action就是匹配intent的action是否包含在filter的actions里。
 * match data的思路和uri的语法组成有关[scheme:]scheme-specific-part[#fragment]
    * 先判filter和intent的types(即MIMI) schemes是否全是null，若是则匹配，取值MATCH_CATEGORY_EMPTY，否则继续
-   * 再判断scheme，不匹配则结束，匹配则继续
-   * SchemeSpecificPart部分，若有，则进行最后的type(MIME)判断
-   * SchemeSpecificPart部分，若无，则
+   * 再匹配scheme，不匹配则结束，匹配则继续
+   * SchemeSpecificPart部分，若匹配，则进行最后的type(MIME)判断
+   * SchemeSpecificPart部分，若不匹配，则
       * 匹配host port部分，成功则继续，否则不匹配
 	  * 匹配path部分，成功则继续，否则不匹配
    * 最后进行type(MIME)的匹配
