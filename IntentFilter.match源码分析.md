@@ -46,7 +46,7 @@ public final int match(String action, String type, String scheme,
    ```
 
 ### match data
-* 这个子流程稍显复杂，代码出口太多，结合uri的语法组成来看[scheme:]scheme-specific-part[#fragment]
+* 这个子流程稍显复杂，代码出口太多，结合uri的语法组成来看[scheme:]scheme-specific-part[#fragment] / [scheme:][//authority][path][?query][#fragment]
 * 代码
    ```
    
@@ -113,7 +113,7 @@ public final int match(String action, String type, String scheme,
             final ArrayList<PatternMatcher> schemeSpecificParts = mDataSchemeSpecificParts;
             if (schemeSpecificParts != null) {
 			//3. 若schemeSpecificParts不为空，则用data的SchemeSpecificPart来做匹配
-			//   并修改match的值。uri语法：[scheme:]scheme-specific-part[#fragment]
+			//   并修改match的值。uri语法：[scheme:]scheme-specific-part[#fragment] / [scheme:][//authority][path][?query][#fragment]
                 match = hasDataSchemeSpecificPart(data.getSchemeSpecificPart())
                         ? MATCH_CATEGORY_SCHEME_SPECIFIC_PART : NO_MATCH_DATA;
             }
@@ -228,6 +228,7 @@ public final int match(String action, String type, String scheme,
 	  * 匹配path部分，成功则继续，否则不匹配
    * 最后进行type(MIME)的匹配
 * match categories就是判断intent的所有category是否全都包含啊filter的categories里。
+* uri的语法组成[scheme:]scheme-specific-part[#fragment] / [scheme:][//authority][path][?query][#fragment]
 
 # 参考
 * http://www.cjsdn.net/doc/jdk50/java/net/URI.html
