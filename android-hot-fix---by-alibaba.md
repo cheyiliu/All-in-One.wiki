@@ -8,6 +8,7 @@
 ### run demo
 * 具体步骤参考开源库地址
 * 注意，执行```apkpatch.bat -f 3.apk -t 1.apk -o output -k xx.keystore -p xxx-a yy -e xxx```生成的是一个目录，我们用到的是目录里面的xxx.apatch，将这个apatch推到手机即可
+* 测试工程，主要用于代码学习，在native和java层加了log，地址https://github.com/cheyiliu/test4XXX/tree/master/test4AndFix-master
 
 ### 其他
 * 测试1，新增方法和修改方法均可hot fix
