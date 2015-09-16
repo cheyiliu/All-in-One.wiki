@@ -13,4 +13,4 @@
 ### 其他
 * 测试1，新增方法和修改方法均可hot fix
 * 测试2，新增类并调用，不可行，app异常退出
-* 测试3，在测试1的基础上，删除掉patch后重启app或者重启手机再起app，fix依然有效，框架应该留有缓存
+* 测试3，在测试1的基础上，删除掉patch后重启app或者重启手机再起app，fix依然有效，框架留有缓存(/data/data/com.euler.andfix/files)
