@@ -18,8 +18,10 @@
 
 ### 实现
 * 类图
+   ![class_diagram](https://github.com/cheyiliu/All-in-One/blob/master/res/andFix/class_diagram.jpg)
    
 * 序列图
+   ![SequenceDiagram](https://github.com/cheyiliu/All-in-One/blob/master/res/andFix/SequenceDiagram.jpg)
 
 ### 附件
 ```
