@@ -8,3 +8,4 @@
 # 参考链接
 * https://docs.oracle.com/javase/specs/index.html
 * http://www.amazon.cn/%E5%9B%BE%E4%B9%A6/dp/B00H1FXTNM (有pdf)
+* http://blog.csdn.net/column/details/jvm-principle.html (推荐，图解jvm)
