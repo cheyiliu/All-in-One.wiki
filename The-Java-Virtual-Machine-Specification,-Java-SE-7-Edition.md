@@ -10,6 +10,12 @@
 ### 2.2 数据类型
 * 与Java程序语言中的数据类型相似，Java虚拟机可以操作的数据类型可分为两类：原始类型（Primitive Types，也经常翻译为原生类型或者基本类型）和引用类型（Reference Types）。虚拟机中使用reference类型①来表示对某个对象的引用，reference类型的值读者可以想象成类似于一个指向对象的指针。
 
+### 2.3.4 boolean类型
+* 虽然Java虚拟机定义了boolean这种数据类型，但是只对它提供了非常有限的支持。在Java虚拟机中没有任何供boolean值专用的字节码指令，在Java语言之中涉及到boolean类型值的运算，在编译之后都使用Java虚拟机中的int数据类型来代替。
+
+### 2.5 运行时数据区
+* 见文后博客解析
+
 ### 2.11.8 方法调用和返回指令
 * 以下四条指令用于方法调用：
    ```
@@ -31,6 +37,27 @@ lreturn、freturn、dreturn和areturn，
 * Java虚拟机中的同步（Synchronization）基于进入和退出管程（Monitor）对象实现。无论是显式同步（有明确的monitorenter和monitorexit指令）还是隐式同步（依赖方法调用和返回指令实现的）都是如此。
 * 在Java语言中，同步用的最多的地方可能是被synchronized修饰的同步方法。同步方法并不是由monitorenter和monitorexit指令来实现同步的，而是由方法调用指令读取运行时常量池中方法的ACC_SYNCHRONIZED标志来隐式实现的。
 
+### 4.1 ClassFile结构
+* 每一个Class文件对应于一个如下所示的ClassFile结构体。
+   ```
+ClassFile { 
+u4 magic; 
+u2 minor_version; 
+u2 major_version; 
+u2 constant_pool_count; 
+cp_info constant_pool[constant_pool_count-1]; 
+u2 access_flags; 
+u2 this_class; 
+u2 super_class; 
+u2 interfaces_count;
+u2 interfaces[interfaces_count]; 
+u2 fields_count; 
+field_info fields[fields_count]; 
+u2 methods_count; 
+method_info methods[methods_count]; 
+u2 attributes_count; 
+attribute_info attributes[attributes_count]; }
+   ```
 
 # 参考链接
 * https://docs.oracle.com/javase/specs/index.html
