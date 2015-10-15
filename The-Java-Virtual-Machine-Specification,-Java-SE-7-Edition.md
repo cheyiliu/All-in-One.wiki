@@ -61,6 +61,11 @@ attribute_info attributes[attributes_count];
 }
    ```
 
+### 4.3.3 方法描述符
+* 无论mymethod()是静态方法还是实例方法，它的方法描述符都是相同的。尽管实例方法除了传递自身定义的参数，还需要额外传递参数this，但是这一点不是由法描述符来表达的。参数this的传递，是由Java虚拟机实现在调用实例方法所使用的指令中实现的隐式传递。
+
+
+
 # 参考链接
 * https://docs.oracle.com/javase/specs/index.html
 * http://www.amazon.cn/%E5%9B%BE%E4%B9%A6/dp/B00H1FXTNM (有pdf)
