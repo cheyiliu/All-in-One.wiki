@@ -38,7 +38,8 @@ lreturn、freturn、dreturn和areturn，
 * 在Java语言中，同步用的最多的地方可能是被synchronized修饰的同步方法。同步方法并不是由monitorenter和monitorexit指令来实现同步的，而是由方法调用指令读取运行时常量池中方法的ACC_SYNCHRONIZED标志来隐式实现的。
 
 ### 4.1 ClassFile结构
-* 每一个Class文件对应于一个如下所示的ClassFile结构体。
+* 每一个Class文件对应于一个如下所示的ClassFile结构体
+
    ```
 ClassFile { 
 u4 magic; 
@@ -56,7 +57,8 @@ field_info fields[fields_count];
 u2 methods_count; 
 method_info methods[methods_count]; 
 u2 attributes_count; 
-attribute_info attributes[attributes_count]; }
+attribute_info attributes[attributes_count]; 
+}
    ```
 
 # 参考链接
