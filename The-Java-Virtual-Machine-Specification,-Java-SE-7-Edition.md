@@ -106,10 +106,21 @@ attribute_info attributes[attributes_count];
 
 ### 5.5 初始化
 * 初始化（Initialization）对于类或接口来说，就是执行它的初始化方法（§2.9）。在发生下列行为时，类或接口将会被初始化：
-   1. 
-   1. 
-   1. 
-### TODO 
+   1. 在执行下列需要引用类或接口的Java虚拟机指令时：new，getstatic，putstatic或invokestatic。这些指令通过字段或方法引用来直接或间接地引用其它类。执行上面所述的new指令，在类或接口没有被初始化过时就初始化它。执行上面的getstatic，putstatic或invokestatic指令时，那些解析好的字段或方法中的类或接口如果还没有被初始化那就初始化它。
+   1. 在初次调用java.lang.invoke.MethodHandle实例时，它的执行结果为通过Java虚拟机解析出类型是2（REF_getStatic）、4（REF_putStatic）或者6（REF_invokeStatic）的方法句柄（§5.4.3.5）。
+   1. 在调用JDK核心类库中的反射方法时，例如，Class类或java.lang.reflect包。
+   1. 在对于类的某个子类的初始化时。
+   1. 在它被选定为Java虚拟机启动时的初始类（§5.2）时。
+
+### 5.7 Java虚拟机退出
+* Java虚拟机的退出条件一般是：某些线程调用Runtime类或System类的exit方法，或是Runtime类的halt方法，并且Java安全管理器也允许这些exit或halt操作。除此之外，在JNI（Java Native Interface）规范中还描述了当使用JNI API来加载和卸载（Load & Unload）Java虚拟机时，Java虚拟机的退出过程。
+
+### 第6章 Java虚拟机指令集
+* 略
+
+### 第7章 操作码助记符
+* 略
+
 
 # 参考链接
 * https://docs.oracle.com/javase/specs/index.html
