@@ -3,4 +3,5 @@
 
 ### 库
 * luaj, http://www.luaj.org/luaj/3.0/README.html
+* luaAndroid, https://github.com/mkottman/AndroLua
 * http://lua-users.org/wiki/LuaDistributions
