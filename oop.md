@@ -6,6 +6,7 @@
 
 ### structure
 * proxy, https://github.com/cheyiliu/All-in-One/blob/master/res/oop_design_pattern/Proxy%20Pattern.pptx
+
 ### behavior
 
 # ref
