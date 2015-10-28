@@ -5,6 +5,7 @@
 这时候就可以考虑用builder了。 类似导购将消费者直接带入主题，一步一步的帮你完成购买。我们通过builder，调用builder的方法一步步的实现构建。
 
 ### structure
+* proxy, https://github.com/cheyiliu/All-in-One/blob/master/res/oop_design_pattern/Proxy%20Pattern.pptx
 ### behavior
 
 # ref
