@@ -43,5 +43,6 @@
 * [[android-watchdog]]
 * [[android-插件化开发研究]]
 * [[android-插件化开发研究-2]]
+* [[android-插件化开发研究-3]]
 * [[android-反编译]]
 * [[android-源码在线查看]]
