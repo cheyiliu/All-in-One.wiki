@@ -303,5 +303,5 @@ jint xxx(JNIEnv* env, jclass clazz, jobject obj) {
    ```
 
 # 其他
-* 从调用方向看，c call java， cocos的jni全部采用，c call 静态的java方法。原因很明显，简单！
+* 从调用方向看，c call java， cocos的jni绝大部分采用c call 静态的java方法。原因很明显，简单！
 * java call c， 没什么好说的。
