@@ -1,5 +1,6 @@
 `adb logcat -c && adb logcat *:S MediaPlayer:V MediaPlayer-JNI:V CDX_Player:S tscontrol.c:S |  grep -E "seek|SEEK|getCurrentPosition"`
 
+`adb logcat -c && adb logcat -v time -s TAG| findstr BOOTCLASSPATH` - for windows
 
 `﻿﻿﻿﻿﻿A20平台移动2.0标准代码（即sdk2.0） 仓库已经建好，请同步，编译`
 `./repo init -u   ssh://xxx@192.168.7.32:29418/OTT/A20_new/manifests`
@@ -380,4 +381,3 @@
 
 `launcher has view1 - workspace`
          `view2 - customApp`
-
