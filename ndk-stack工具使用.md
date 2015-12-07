@@ -44,3 +44,5 @@ Stack frame I/DEBUG   (  257):     #08  pc 0000d0af  /system/lib/libdvm.so
 
 ```
 
+### 参考
+* android-ndk-r10e/docs/Programmers_Guide/html/md_3__key__topics__debugging__n_d_k-_s_t_a_c_k.html
