@@ -11,3 +11,5 @@
 
 # res
 * http://www.ibm.com/developerworks/java/tutorials/j-jni/j-jni.html
+* https://www-01.ibm.com/support/knowledgecenter/SSYKE2_7.0.0/com.ibm.java.lnx.71.doc/diag/understanding/jni.html
+* http://journals.ecs.soton.ac.uk/java/tutorial/native1.1/implementing/index.html
