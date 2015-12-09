@@ -11,6 +11,7 @@
 * [[android-mat-usage]]
 * [[融云RongCloud_IM]]
 * [[jni]]
+* [[jni代码翻译]]
 * [[Android Material Design]]
 * [[Android 5.0 APIs]]
 * [[Android 5.0 Behavior Changes]]
