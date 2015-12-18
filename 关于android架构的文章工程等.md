@@ -4,6 +4,7 @@
 * ![flux-graph-complete.png](https://raw.githubusercontent.com/lgvalle/lgvalle.github.io/master/public/images/flux-graph-complete.png)
 
 ### Clean Architecture
+* https://github.com/android10/Android-CleanArchitecture
 * https://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html
 * ![CleanArchitecture](https://blog.8thlight.com/assets/posts/2012-08-13-the-clean-architecture/CleanArchitecture-81565aba46f035911a5018e77a0f2d4e.jpg)
 
