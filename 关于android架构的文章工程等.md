@@ -8,6 +8,7 @@
 * ![CleanArchitecture](https://blog.8thlight.com/assets/posts/2012-08-13-the-clean-architecture/CleanArchitecture-81565aba46f035911a5018e77a0f2d4e.jpg)
 
 ### mvp 
+* **MVP is not an architectural pattern, it’s only responsible for the presentation layer** http://antonioleiva.com/mvp-android/
 * https://github.com/konmik/konmik.github.io/wiki/Introduction-to-Model-View-Presenter-on-Android
 * https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter
 * ![mvp](https://github.com/konmik/konmik.github.io/raw/master/images/mvp_mvp.png)
