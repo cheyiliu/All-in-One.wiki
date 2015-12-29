@@ -1,3 +1,4 @@
+```pm list packages |grep saurik```
 `adb logcat -c && adb logcat *:S MediaPlayer:V MediaPlayer-JNI:V CDX_Player:S tscontrol.c:S |  grep -E "seek|SEEK|getCurrentPosition"`
 
 `adb logcat -c && adb logcat -v time -s TAG| findstr BOOTCLASSPATH` - for windows
