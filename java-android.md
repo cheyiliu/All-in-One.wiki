@@ -1,6 +1,7 @@
 * [[关于android架构的文章工程等]]
 * [[ndk-stack工具使用]]
 * [[IntentService源码分析]]
+* [[JNI-Java Native Interface Specification]]
 * [[The Java Virtual Machine Specification, Java SE 7 Edition]]
 * [[android hot fix - by alibaba]]
 * [[android页面重定向]]
