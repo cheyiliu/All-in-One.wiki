@@ -1,3 +1,6 @@
+# 官方文档
+* http://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/jniTOC.html
+
 # 翻译自IBM的jni教材
 * [[jni About this tutorial]]
 * [[Calling C/C++ code from Java programs]]
