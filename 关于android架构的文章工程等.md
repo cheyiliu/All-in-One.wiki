@@ -14,7 +14,7 @@
 * https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter
 * ![mvp](https://github.com/konmik/konmik.github.io/raw/master/images/mvp_mvp.png)
 
-### other
+### mvp+rxjava+eventbus
 * http://www.jianshu.com/p/8ca27934c6e6?from=groupmessage&isappinstalled=0
 * https://github.com/ribot/android-guidelines/blob/master/architecture_guidelines/android_architecture.md
 * ![architecture_diagram](https://github.com/ribot/android-guidelines/raw/master/architecture_guidelines/architecture_diagram.png)
