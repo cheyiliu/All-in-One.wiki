@@ -20,6 +20,8 @@
 * ![architecture_diagram](https://github.com/ribot/android-guidelines/raw/master/architecture_guidelines/architecture_diagram.png)
 
 ### the code
-* mvp+rxjava https://github.com/ivacf/archi
+* mvp+rxjava 
+   * https://github.com/ivacf/archi
+   * https://github.com/cheyiliu/android-boilerplate
 * flux https://github.com/lgvalle/android-flux-todo-app
 
