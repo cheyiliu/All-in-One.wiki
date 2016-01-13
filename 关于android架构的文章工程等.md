@@ -15,7 +15,7 @@
 * ![mvp](https://github.com/konmik/konmik.github.io/raw/master/images/mvp_mvp.png)
 
 ### mvp+rxjava+eventbus
-* http://www.jianshu.com/p/8ca27934c6e6?from=groupmessage&isappinstalled=0
+* http://www.jianshu.com/p/8ca27934c6e6?from=groupmessage&isappinstalled=0 (对应原文: https://medium.com/ribot-labs/android-application-architecture-8b6e34acda65#.l0or88l9v)
 * https://github.com/ribot/android-guidelines/blob/master/architecture_guidelines/android_architecture.md
 * ![architecture_diagram](https://github.com/ribot/android-guidelines/raw/master/architecture_guidelines/architecture_diagram.png)
 
