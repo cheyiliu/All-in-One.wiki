@@ -4,7 +4,7 @@
 
 ### 1.4 Overall Operation
 ```
- Most HTTP communication is initiated by a user agent and consists of
+   Most HTTP communication is initiated by a user agent and consists of
    a request to be applied to a resource on some origin server. In the
    simplest case, this may be accomplished via a single connection (v)
    between the user agent (UA) and the origin server (O).
