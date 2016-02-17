@@ -1,6 +1,6 @@
 ### AndroidViewModel
 * https://github.com/inloop/AndroidViewModel
-* ![https://github.com/inloop/AndroidViewModel/raw/master/website/static/viewmodel_architecture.png]
+* ![viewmodel_architecture.png](https://github.com/inloop/AndroidViewModel/raw/master/website/static/viewmodel_architecture.png)
 
 ### Flux Architecture 
 * https://github.com/lgvalle/android-flux-todo-app
