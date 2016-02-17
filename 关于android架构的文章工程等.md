@@ -1,3 +1,7 @@
+### AndroidViewModel
+* https://github.com/inloop/AndroidViewModel
+* ![https://github.com/inloop/AndroidViewModel/raw/master/website/static/viewmodel_architecture.png]
+
 ### Flux Architecture 
 * https://github.com/lgvalle/android-flux-todo-app
 * ![flux-graph-simple.png](https://raw.githubusercontent.com/lgvalle/lgvalle.github.io/master/public/images/flux-graph-simple.png)
@@ -19,7 +23,7 @@
 * https://github.com/ribot/android-guidelines/blob/master/architecture_guidelines/android_architecture.md
 * ![architecture_diagram](https://github.com/ribot/android-guidelines/raw/master/architecture_guidelines/architecture_diagram.png)
 
-### the code
+### some sample code
 * mvp+rxjava 
    * https://github.com/ivacf/archi
    * https://github.com/cheyiliu/android-boilerplate
