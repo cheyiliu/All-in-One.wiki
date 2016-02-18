@@ -1,5 +1,5 @@
-# 传参给Fragment
-``
+### 传参给Fragment
+```
 public class MyFragment extends Fragment {
 
     private static final String ARGS_KEY = "ARGS_KEY";
@@ -20,7 +20,9 @@ public class MyFragment extends Fragment {
     }
 }
 ```
-
+```
+usgage: MyFragment myFragment = MyFragment.newInstance(123);
+```
 
 ### 传参给Activity
 ```
@@ -55,3 +57,7 @@ public class ActivityOne extends Activity
     }
 }
 ```
+```
+usgage: ActivityOne.startMe( this, 123, "abc" );
+```
+
