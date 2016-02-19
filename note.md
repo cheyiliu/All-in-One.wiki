@@ -382,3 +382,10 @@
 
 `launcher has view1 - workspace`
          `view2 - customApp`
+
+
+```
+想知道某应用了什么技术底层，果断直接strings lib****.so | grep ****
+是的，这种方式可以看见不少东西
+比如strings ***.so | grep configure有时候可以看见编译配置之类的
+```
