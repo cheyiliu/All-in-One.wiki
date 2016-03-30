@@ -6,3 +6,6 @@
 * 图示 ![dns_jiechi_baike](http://e.hiphotos.baidu.com/baike/c0%3Dbaike80%2C5%2C5%2C80%2C26/sign=0fcbbb4d68600c33e474d69a7b253a6a/a71ea8d3fd1f4134f3a27d27261f95cad0c85ed5.jpg)
 
 # 解决思路
+
+# 推荐阅读
+* http://www.jianshu.com/p/eff9553c8b64
