@@ -6,9 +6,9 @@
 * 图示 ![dns_jiechi_baike](http://e.hiphotos.baidu.com/baike/c0%3Dbaike80%2C5%2C5%2C80%2C26/sign=0fcbbb4d68600c33e474d69a7b253a6a/a71ea8d3fd1f4134f3a27d27261f95cad0c85ed5.jpg)
 
 # 解决思路
-1. IP直连，httpdns的原理大致就是在移动客户端中加入一个域名解析的模块，客户端通过http的方式向企业的流量调度服务器请求ip，此时流量调度服务器会回根据用户所在位置给用户一个最优的ip。客户端在获取ip后直接用此ip来访问所需站点资源。（基于容灾考虑，还是保留次选使用运营商LocalDNS解析域名的方式）![httpdns](http://upload-images.jianshu.io/upload_images/262737-abe41a662d8c122e.png)
+1. IP直连，httpdns的原理非常简单，主要有两步：A、客户端直接访问HttpDNS接口(直接用ip地址访问)，获取业务在域名配置管理系统上配置的访问延迟最优的IP。（基于容灾考虑，还是保留次选使用运营商LocalDNS解析域名的方式）B、客户端向获取到的IP后就向直接往此IP发送业务协议请求。以Http请求为例，通过在header中指定host字段，向HttpDNS返回的IP发送标准的Http请求即可。![httpdns](http://upload-images.jianshu.io/upload_images/262737-abe41a662d8c122e.png)
 1. https，注意https是解决链路劫持的方案，并无法解决DNS劫持的问题。https安全但性能稍差。
-
+2. 其他……
 
 # 推荐阅读
 * http://www.jianshu.com/p/eff9553c8b64
