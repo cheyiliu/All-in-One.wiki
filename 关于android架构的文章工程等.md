@@ -29,4 +29,5 @@
    * https://github.com/ivacf/archi
    * https://github.com/cheyiliu/android-boilerplate
 * flux https://github.com/lgvalle/android-flux-todo-app
+* googlesamples https://github.com/googlesamples/android-architecture
 
