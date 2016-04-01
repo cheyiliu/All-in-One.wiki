@@ -6,6 +6,7 @@
 * [[android_如何优雅地给Activity和Fragement传入参数]]
 * [[android_custom_attribute]]
 * [[android编码规范]]
+* [[Android_Data_Binding]]
 * [[mvp]]
 * [[mvp_sample_from_google_TODO]]
 * [[关于android架构的文章工程等]]
