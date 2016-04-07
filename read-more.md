@@ -8,3 +8,9 @@
 * 《第一行代码 Android》 - 郭霖
    * 比较基础，温故而知新
 * 《RxJava.Essentials..Ivan.Morgillo.pdf》
+
+# JavaScript
+* 《JavaScript高级程序设计（第3版）》
+
+# 小说
+* 《三体》
