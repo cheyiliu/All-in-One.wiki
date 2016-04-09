@@ -25,6 +25,6 @@
 
   * ***[[rxjava]]***
 
-  * ***[[JavaScript]]***
+  * ***[[javascript]]***
 
   * ***[[other]]***
