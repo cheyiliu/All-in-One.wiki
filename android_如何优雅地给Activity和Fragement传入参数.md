@@ -61,3 +61,7 @@ public class ActivityOne extends Activity
 usgage: ActivityOne.startMe( this, 123, "abc" );
 ```
 
+
+### 传参给Service
+* 类似，略
+
