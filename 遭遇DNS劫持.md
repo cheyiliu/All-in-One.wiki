@@ -14,3 +14,4 @@
 * http://www.jianshu.com/p/eff9553c8b64
 * http://www.zmke.com/i/8705.html
 * http://blog.jobbole.com/78042/
+* [Android 使用OkHttp支持HttpDNS](http://blog.csdn.net/sbsujjbcy/article/details/50532797)
