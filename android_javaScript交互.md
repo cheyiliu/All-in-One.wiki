@@ -65,4 +65,7 @@ java:
 * 完整示例 https://github.com/cheyiliu/JsJavaInteractInAndroid
 * offical doc http://developer.android.com/guide/webapps/webview.html
 * js返回值问题 http://stackoverflow.com/questions/3298597/how-to-get-return-value-from-javascript-in-webview-of-android
-* jsbridge(js桥)开源库推荐 https://github.com/pedant/safe-java-js-webview-bridge
+* jsbridge(js桥)开源库推荐 
+   * https://github.com/pedant/safe-java-js-webview-bridge
+   * https://github.com/lzyzsd/JsBridge
+* [Android JSBridge的原理与实现](http://blog.csdn.net/sbsujjbcy/article/details/50752595)
