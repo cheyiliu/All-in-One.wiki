@@ -1,3 +1,4 @@
+* [[spi_service_provider_interface]]
 * [[android_SurfaceView]]
 * [[android_HOME_KEY_event]]
 * [[android_Loader_使用]]
