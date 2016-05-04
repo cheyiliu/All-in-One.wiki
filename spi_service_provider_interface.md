@@ -8,5 +8,4 @@
 
 ### 参考
 * http://www.cnblogs.com/javaee6/p/3714719.html
-* http://singleant.iteye.com/blog/1497259
-* http://www.tuicool.com/articles/rINr2m
+* http://ivanzhangwb.github.io/blog/2012/06/01/java-spi/
