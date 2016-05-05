@@ -6,6 +6,14 @@
 > 关键点，实现(impl)热插拔
 
 
+### spi机制的约定：
+* 在META-INF/services/目录中创建以接口全限定名命名的文件该文件内容为Api具体实现类的全限定名
+* 使用ServiceLoader类动态加载META-INF中的实现类
+* 如SPI的实现类为Jar则需要放在主程序classPath中
+* Api具体实现类必须有一个不带参数的构造方法
+
+
 ### 参考
+* http://www.tuicool.com/articles/rINr2m
 * http://www.cnblogs.com/javaee6/p/3714719.html
 * http://ivanzhangwb.github.io/blog/2012/06/01/java-spi/
