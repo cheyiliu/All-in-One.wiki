@@ -1,3 +1,4 @@
+* [[osgi_Open_Service_Gateway_Initiative]]
 * [[spi_service_provider_interface]]
 * [[android_SurfaceView]]
 * [[android_HOME_KEY_event]]
