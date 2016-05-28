@@ -19,7 +19,7 @@
 1. 提交之后事务就进入FragmentManagerImpl的待处理队列了(manager.enqueueAction())
 1. ...排队时间...
 1. FragmentManagerImpl处理到刚提交的事务了(transaction.run())
-   1. FragmentManagerImpl逐个遍历事务里的请求内容，这个请求要这么处理，那个请求要那么处理……(case OP_ADD:mManager.addFragment; case OP_REMOVE::mManager.removeFragment; )
+   1. FragmentManagerImpl逐个处理事务里的请求内容，这个请求要这么处理，那个请求要那么处理……(case OP_ADD:mManager.addFragment; case OP_REMOVE::mManager.removeFragment; )
    1. 举个具体处理的例子，case OP_ADD:mManager.addFragment：先激活makeActive(fragment);再维护更新好fragment的生命周期moveToState(fragment);完成各种生命周期函数的回调并将fragment的view从ViewGroup里add/remove
 1. DONE
 
