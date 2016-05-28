@@ -8,12 +8,12 @@
 * FragmentManager，抽象类，仅用来定义维护Fragment生命周期的接口
    * FragmentManagerImpl，FragmentManager接口的实现类，核心方法enqueueAction，moveToState
 * FragmentTransaction，抽象类，用来定义批处理操作接口
-   * BackStackRecord是FragmentTransaction的实现类，持有一个Op(操作)的一个双向链表，该链表代表这次批处理的内容，核心方法commit，run
+   * BackStackRecord是FragmentTransaction的实现类，持有一个Op(操作)的双向链表，该链表代表这次批处理的内容，核心方法commit，run
 
 ### 交互
-1. 要用到Fragment了
+1. 用户开发好了相关Fragment
 1. FragmentActivity说，FragmentManager你来处理下(getSupportFragmentManager())
-1. FragmentManagerImpl说，先给我填个事务操作请求我一块儿处理了(beginTransaction())
+1. FragmentManagerImpl说，先给我填个事务操作的请求我好一块儿处理了(beginTransaction())
 1. 那就填写事务，要干嘛要干嘛(eg. transaction.add(x).remove(xx).replace(xxx))
 1. 填写后记得提交事务transaction.commit()
 1. 提交之后事务就进入FragmentManagerImpl的待处理队列了(manager.enqueueAction())
