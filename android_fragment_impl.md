@@ -5,7 +5,7 @@
 * ViewGroup，视图容器， 核心方法addView, removeView
 * Fragment，用于定义生命周期接口，供开发侧使用(生命周期类同activity)
 * FragmentActivity， 持有FragmentManager并用它来管理Fragment的生命周期
-* FragmentManager，抽象类，仅用来定义维护Fragment生命周期的接口
+* FragmentManager，抽象类，仅用来定义操作Fragment的接口
    * FragmentManagerImpl，FragmentManager接口的实现类，核心方法enqueueAction，moveToState
 * FragmentTransaction，抽象类，用来定义批处理操作接口
    * BackStackRecord是FragmentTransaction的实现类，持有一个Op(操作)的双向链表，该链表代表这次批处理的内容，核心方法commit，run
@@ -22,4 +22,3 @@
    1. FragmentManagerImpl逐个处理事务里的请求内容，这个请求要这么处理，那个请求要那么处理……(case OP_ADD:mManager.addFragment; case OP_REMOVE::mManager.removeFragment; )
    1. 举个具体处理的例子，case OP_ADD:mManager.addFragment：先激活makeActive(fragment);再维护更新好fragment的生命周期moveToState(fragment);完成各种生命周期函数的回调并将fragment的view从ViewGroup里add/remove
 1. DONE
-
