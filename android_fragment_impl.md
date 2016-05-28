@@ -22,3 +22,10 @@
    1. FragmentManagerImpl逐个处理事务里的请求内容，这个请求要这么处理，那个请求要那么处理……(case OP_ADD:mManager.addFragment; case OP_REMOVE::mManager.removeFragment; )
    1. 举个具体处理的例子，case OP_ADD:mManager.addFragment：先激活makeActive(fragment);再维护更新好fragment的生命周期moveToState(fragment);完成各种生命周期函数的回调并将fragment的view从ViewGroup里add/remove
 1. DONE
+
+
+### So what
+1. 将Fragment理解为视图层， 并且其生命周期和activity的保持一致
+1. 一个activity的逻辑就可以封装在多个图层中了
+1. 一种封装手段，降低了耦合，增强了复用
+1. “上帝的归上帝凯撒的归凯撒”
