@@ -1,3 +1,4 @@
+* [[单例模式]]
 * [[rxjava]]
 * [[android_fragment_impl]]
 * [[osgi_Open_Service_Gateway_Initiative]]
