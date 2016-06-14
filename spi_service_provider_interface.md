@@ -13,6 +13,10 @@
 * Api具体实现类必须有一个不带参数的构造方法
 
 
+### spi demo
+* https://github.com/cheyiliu/SPIDemoAndroid
+
+
 ### 参考
 * http://www.tuicool.com/articles/rINr2m
 * http://www.cnblogs.com/javaee6/p/3714719.html
