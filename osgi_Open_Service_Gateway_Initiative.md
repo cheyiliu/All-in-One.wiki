@@ -5,5 +5,6 @@
 ### 示例
 * http://zhaozhiming.github.io/blog/2015/01/25/hello-osgi/
 
-### spec
+### doc & jar
 * https://osgi.org/download/r6/osgi.core-6.0.0.pdf
+* https://www.osgi.org/developer/downloads/release-6/release-6-download/
