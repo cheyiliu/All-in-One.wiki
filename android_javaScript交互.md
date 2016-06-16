@@ -68,4 +68,5 @@ java:
 * jsbridge(js桥)开源库推荐 
    * https://github.com/pedant/safe-java-js-webview-bridge
    * https://github.com/lzyzsd/JsBridge
+   * https://github.com/Sunzxyong/RainbowBridge
 * [Android JSBridge的原理与实现](http://blog.csdn.net/sbsujjbcy/article/details/50752595)
