@@ -14,7 +14,7 @@
 * Dependencies between Bundles, ```Export-Package: osgitut.movies;version="1.0.0" ``` ```Import-Package: osgitut.movies;version="[1.0.0,2.0.0)" ```
 
 * Registering a Service, 
-```
+ ```
 public void start(BundleContext context) {
         MovieFinder finder = new BasicMovieFinderImpl();
  
@@ -26,7 +26,7 @@ public void start(BundleContext context) {
                                finder, props);
     }
  
-```
+ ```
 
 * Consuming a Service, ServiceTracker is a very useful class which abstracts away a lot of unpleasant detail in the lowest levels of the OSGi API. Note that you may have seen elsewhere code that retrieves a service from the registry without using ServiceTracker . For example, it is possible to use the getServiceReference and getService calls on BundleContext . However the code you have to write is quite complex and it has to be careful to clear up after itself. In my opinion, there is very little benefit in dropping down to the low level API, and lots of problems with it. It's better to use ServiceTracker almost exclusively. 
 
