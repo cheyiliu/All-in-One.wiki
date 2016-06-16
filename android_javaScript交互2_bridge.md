@@ -5,8 +5,10 @@
 * 协议内容， 
    * java调js： 我要调用xxjs方法，参数是xx，callback是xx
    * js调java： 我要调用xxjava方法(命令)， 参数是xx，callback是xx
-* 核心方法js prompt, java loadurl
- 
+* 核心方法， js prompt, java loader
+* 实现思路， 
+   * java端注册维护一个命令列表(key value形式，key是名称，value是具体命令)， js prompt过来命令名称，参数和callback信息等， java端解析并调用具体命令
+   * js端注册维护一个命令列表(key value形式，key是名称，value是具体命令)， java loadurl过来命令名称，参数和callback信息等， js端解析并调用具体命令
 
 ### 开源的桥
 * https://github.com/pedant/safe-java-js-webview-bridge
