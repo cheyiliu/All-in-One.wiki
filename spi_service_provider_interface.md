@@ -18,6 +18,7 @@
 
 
 ### 参考
+* http://www.songjie.info/【原创】java-spi机制简介/
 * http://www.tuicool.com/articles/rINr2m
 * http://www.cnblogs.com/javaee6/p/3714719.html
 * http://ivanzhangwb.github.io/blog/2012/06/01/java-spi/
