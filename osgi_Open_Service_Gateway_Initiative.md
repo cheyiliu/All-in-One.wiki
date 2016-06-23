@@ -37,5 +37,6 @@ public void start(BundleContext context) {
 * https://www.osgi.org/developer/downloads/release-6/release-6-download/
 * https://www.osgi.org/developer/resources/tutorials/
 * http://felix.apache.org/documentation/tutorials-examples-and-presentations/apache-felix-osgi-tutorial.html
+* http://www.knopflerfish.org/releases/5.2.0/docs/tutorials.html
 * http://download.eclipse.org/equinox/
 * http://zhaozhiming.github.io/blog/2015/01/25/hello-osgi/
