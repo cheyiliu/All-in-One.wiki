@@ -9,7 +9,7 @@
 
   * ***[[java android]]***
 
-  * ***[[ios]]***
+  * ***[[swift ios]]***
   
   * ***[[database]]***
 
