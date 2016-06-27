@@ -6,12 +6,15 @@ TODO
 * https://github.com/ipader/SwiftGuide
 * https://www.zhihu.com/question/24004342
 
+```
+----->
+```
 
 # ios平台篇
-TODO
+* [什么是Cocoa Touch](https://zh.wikipedia.org/wiki/Cocoa_Touch)
 
 ### 参考资料
-TODO
+* [斯坦福大学公开课：iOS 8开发](http://open.163.com/special/opencourse/ios8.html)
 
 
 # android/java  vs  ios/swift
