@@ -7,7 +7,8 @@
 * 值永远不会被隐式转换为其他类型。如果你需要把一个值转换成其他类型,请显式转换。let width = 94; let widthLabel = label + String(width)
 * 有一种更简单的把值转换成字符串的方法:把值写到括号中,并且在括号之前写一个反斜杠。let apples = 3; let appleSummary = "I have \(apples) apples."
 * 使用方括号 [] 来创建数组和字典,并使用下标或者键(key)来访问元素。最后一个元素后面允许有个逗号。
-   ```
+ ```
+
 var shoppingList = ["catfish", "water", "tulips", "blue paint"]
 shoppingList[1] = "bottle of water"
 var occupations = [
@@ -21,7 +22,8 @@ let emptyDictionary = [String: Float]()
 如果类型信息可以被推断出来,你可以用 [] 和 [:] 来创建空数组和空字典——就像你声明变量或者给函数传参 数的时候一样。
 shoppingList = []
 occupations = [:]
-   ```
+
+ ```
 
 ### 控制流
 * 
