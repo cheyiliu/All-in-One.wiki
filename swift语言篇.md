@@ -329,7 +329,123 @@ let sideLength = optionalSquare?.sideLength
  ```
 
 ### 枚举和结构体
+* 使用 enum 来创建一个枚举。
+* 使用 struct 来创建一个结构体。结构体和类有很多相同的地方,比如方法和构造器。它们之间最大的一个区别就 是结构体是传值,类是传引用。
+ ```
 
+enum Rank: Int {
+    case Ace = 1
+    case Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten
+    case Jack, Queen, King
+    func simpleDescription() -> String {
+        switch self {
+        case .Ace:
+            return "ace"
+        case .Jack:
+            return "jack"
+        case .Queen:
+            return "queen"
+        case .King:
+            return "king"
+        default:
+            return String(self.rawValue)
+        }
+    }
+    
+    static func cmp(a:Rank, b:Rank) -> Bool {
+        return a.rawValue == b.rawValue
+    }
+    
+    func cmp(a:Rank) -> Bool {
+        return self.rawValue == a.rawValue
+    }
+}
+let ace = Rank.Ace
+let aceRawValue = ace.rawValue
+let two = Rank.Two.rawValue
+let jack = Rank.Jack.simpleDescription()
+let three = Rank.Three.simpleDescription()
+
+print(Rank.cmp(Rank.Ace, b: Rank.Three))
+print(Rank.Ace.cmp(Rank.Ace))
+
+
+// if let语法， 赋值之后不是nil则走if逻辑
+if let convertedRank = Rank(rawValue: 100) {
+    let threeDescription = convertedRank.simpleDescription()
+}else{
+    print("else")
+}
+
+
+
+
+struct Card {
+    var rank: Rank
+    var suit: Suit
+//    init(rank:Rank, suit:Suit){
+//        self.rank = rank
+//        self.suit = suit
+//    }
+    func simpleDescription() -> String {
+        return "The \(rank.simpleDescription()) of \(suit.simpleDescription())"
+    }
+}
+let threeOfSpades = Card(rank: .Three, suit: .Spades)
+let threeOfSpadesDescription = threeOfSpades.simpleDescription()
+
+
+ ```
+
+### 协议和扩展
+* 使用 protocol 来声明一个协议。
+* 类、枚举和结构体都可以实现协议。
+* 使用 extension 来为现有的类型添加功能,比如新的方法和计算属性。你可以使用扩展在别处修改定义,甚至是 从外部库或者框架引入的一个类型,使得这个类型遵循某个协议。
+* 注意声明 SimpleStructure 时候 mutating 关键字用来标记一个会修改结构体的方法。 SimpleClass 的声明不需要 标记任何方法,因为类中的方法通常可以修改类属性(类的性质)。
+ ```
+
+protocol ExampleProtocol {
+    var simpleDescription: String { get }
+    mutating func adjust()
+}
+
+class SimpleClass: ExampleProtocol {
+    var simpleDescription: String = "A very simple class."
+    var anotherProperty: Int = 69105
+    func adjust() {
+        simpleDescription += "  Now 100% adjusted."
+    }
+}
+
+var a = SimpleClass()
+a.adjust()
+let aDescription = a.simpleDescription
+
+
+struct SimpleStructure: ExampleProtocol {
+    var simpleDescription: String = "A simple structure"
+    mutating func adjust() {
+        simpleDescription += " (adjusted)"
+    }
+}
+var b = SimpleStructure()
+b.adjust()
+let bDescription = b.simpleDescription
+
+extension Int: ExampleProtocol {
+    var simpleDescription: String {
+        return "The number \(self)"
+    }
+    mutating func adjust() {
+        self += 42 }
+}
+print(7.simpleDescription)
+//print(7.adjust())
+
+let eight:ExampleProtocol = 8
+8.simpleDescription
+
+ ```
 
 
 
