@@ -11,3 +11,8 @@
 # objective c Runtime
 * http://tech.glowing.com/cn/objective-c-runtime/
 * http://www.cocoachina.com/ios/20141031/10105.html
+
+
+# 用CocoaPods做iOS程序的依赖管理
+* http://blog.devtang.com/2014/05/25/use-cocoapod-to-manage-ios-lib-dependency/
+* http://www.jianshu.com/p/f016b3215dbf
