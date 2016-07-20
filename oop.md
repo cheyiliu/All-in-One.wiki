@@ -7,7 +7,9 @@
 这时候就可以考虑用builder了。 类似导购将消费者直接带入主题，一步一步的帮你完成购买。我们通过builder，调用builder的方法一步步的实现构建。
 
 ### structure
-* proxy, https://github.com/cheyiliu/All-in-One/blob/master/res/oop_design_pattern/Proxy%20Pattern.pptx
+* proxy
+ * https://github.com/cheyiliu/All-in-One/blob/master/res/oop_design_pattern/Proxy%20Pattern.pptx
+ * http://blog.csdn.net/fengyuzhengfan/article/details/49586277
    ```
 The proxy design pattern allows you to provide an interface to other objects 
 by creating a wrapper class as the proxy. The wrapper class, which is the proxy, 
@@ -40,4 +42,3 @@ The purpose of the Proxy is to add behavior. The purpose of the Facade is to sim
 
 # ref
 * https://github.com/cheyiliu/test4java/tree/master/src/test/design/pattern
-
