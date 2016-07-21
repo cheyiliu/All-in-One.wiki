@@ -5,7 +5,7 @@
 
 
 # android/java  vs  ios/swift
-* [从android java转到iOS swift开发](http://pstatic.geekbang.org/pdf/576bfc52843ba.pdf?e=1466764206&token=eHNJKRTldoRsUX0uCP9M3icEhpbyh3VF9Nrk5UPM:oscO7hlbYJVNkxsz-PVX-l7aFCk=)
+* [从android java转到iOS swift开发](http://ppt.geekbang.org/gmtc)
 
 
 # objective c Runtime
