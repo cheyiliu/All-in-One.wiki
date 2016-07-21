@@ -9,7 +9,7 @@ let three = 3
 let pointOneFourOneFiveNine = 0.14159
 let pi = Double(three) + pointOneFourOneFiveNine //用three构造一个新的double，再计算
  ```
-* 隐式变量，参考http://blog.csdn.net/zhangao0086/article/details/38640209
+* 可选变量，参考http://blog.csdn.net/zhangao0086/article/details/38640209
  ```
 //强制解析: 当你确定可选类型确实包含值之后，你可以在可选的名字后面加一个感叹号（!）来获取值。这个感叹号表示"我知道这个可选有值，请使用它。"这被称为可选值的强制解析（forced unwrapping）。
 let possibleString: String? = "An optional string."
