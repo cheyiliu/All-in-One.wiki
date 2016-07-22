@@ -135,5 +135,114 @@ print(methodv is (inout Int) -> Void)
 var intparam: Int = 100;
 changeInt(&intparam)
 print(intparam)
+
+//函数类型作为返回值
+func stepForward(input: Int) -> Int {
+    return input + 1
+}
+func stepBackward(input: Int) -> Int {
+    return input - 1
+}
+func chooseStepFunction(backwards: Bool) -> (Int) -> Int {
+    return backwards ? stepBackward : stepForward
+}
+var result = chooseStepFunction(false)(5)
+print(result)
  ```
-* 
+* 闭包(函数是特殊闭包)，和类一样，必要也是引用类型 TODO深入体会
+ ```
+let names = ["AAA", "CCC"]
+func backwards(s1: String, s2: String) -> Bool {
+    return s1 > s2
+}
+var reversed = names.sort(backwards)
+print(reversed)
+
+reversed = names.sort({ (s1: String, s2: String) -> Bool in
+    return s1 < s2
+})
+print(reversed)
+
+reversed = names.sort( { (s1: String, s2: String) -> Bool in return s1 >  s2 } )
+print(reversed)
+
+reversed = names.sort( { s1, s2 in return s1 < s2 } )
+print(reversed)
+
+reversed = names.sort( { $0 > $1 } )
+print(reversed)
+
+reversed = names.sort(<)
+print(reversed)
+
+reversed = names.sort() { $0 > $1 }
+print(reversed)
+
+reversed = names.sort { $0 < $1 }
+print(reversed)
+
+
+
+let digitNames = [
+    0: "Zero", 1: "One", 2: "Two",   3: "Three", 4: "Four",
+    5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"
+]
+let numbers = [16, 58, 510]
+let strings = numbers.map {
+    (number) -> String in
+    var number = number
+    var output = ""
+    while number > 0 {
+        output = digitNames[number % 10]! + output
+        number /= 10
+    }
+    return output
+}
+print(strings)
+
+
+
+func makeIncrementor(forIncrement amount: Int) -> () -> Int {
+    var runningTotal = 0
+    func incrementor() -> Int {
+//        var runningTotal = 0 //试试这行，体会“捕获值”，其实就是作用域，引用类型
+        runningTotal += amount
+        return runningTotal
+    }
+    return incrementor
+}
+let incrementByTen = makeIncrementor(forIncrement: 10)
+incrementByTen()
+// 返回的值为10
+incrementByTen()
+// 返回的值为20
+incrementByTen()
+// 返回的值为30
+ ```
+* 枚举
+ ```
+enum Barcode {
+    case UPCA(Int, Int, Int, Int)
+    case QRCode(String)
+}
+var productBarcode = Barcode.UPCA(8, 85909, 51226, 3)
+productBarcode = .QRCode("ABCDEFGHIJKLMNOP")
+
+switch productBarcode {
+case .UPCA(let numberSystem, let manufacturer, let product, let check):
+    print("UPC-A: \(numberSystem), \(manufacturer), \(product), \(check).")
+case .QRCode(let productCode):
+    print("QR code: \(productCode).")
+}
+ ```
+* 类和结构体
+ * 结构体和枚举是值类型: 值类型被赋予给一个变量、常量或者被传递给一个函数的时候,其值会被拷贝。
+ * 在 Swift 中,所有的基本类型:整数(Integer)、浮 点数(floating-point)、布尔值(Boolean)、字符串(string)、数组(array)和字典(dictionary),都是 值类型,并且在底层都是以结构体的形式所实现。
+ * 类是引用类型, 与值类型不同,引用类型在被赋予到一个变量、常量或者被传递到一个函数时,其值不会被拷贝。因此,引用的
+是已存在的实例本身而不是其拷贝。
+* 如果能够判定两个常量或者变量是否引用同一个类实例将会很有帮助。为了达到这个目的,Swift 内建了两个恒 等运算符: 等价于(===) 不等价于( !== )
+* 结构体实例总是通过值传递,类实例总是通过引用传递。这意味两者适用不同的任务。当你在考虑一个工程项目的数据结构和功能的时候,你需要决定每个数据结构是定义成类还是结构体。 按照通用的准则,当符合一条或多条以下条件时,请考虑构建结构体:
+ * 该数据结构的主要目的是用来封装少量相关简单数据值。
+ * 有理由预计该数据结构的实例在被赋值或传递时,封装的数据将会被拷贝而不是被引用。
+ * 该数据结构中储存的值类型属性,也应该被拷贝,而不是被引用。
+ * 该数据结构不需要去继承另一个既有类型的属性或者行为。
