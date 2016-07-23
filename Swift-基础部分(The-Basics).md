@@ -240,9 +240,87 @@ case .QRCode(let productCode):
  * 在 Swift 中,所有的基本类型:整数(Integer)、浮 点数(floating-point)、布尔值(Boolean)、字符串(string)、数组(array)和字典(dictionary),都是 值类型,并且在底层都是以结构体的形式所实现。
  * 类是引用类型, 与值类型不同,引用类型在被赋予到一个变量、常量或者被传递到一个函数时,其值不会被拷贝。因此,引用的
 是已存在的实例本身而不是其拷贝。
-* 如果能够判定两个常量或者变量是否引用同一个类实例将会很有帮助。为了达到这个目的,Swift 内建了两个恒 等运算符: 等价于(===) 不等价于( !== )
-* 结构体实例总是通过值传递,类实例总是通过引用传递。这意味两者适用不同的任务。当你在考虑一个工程项目的数据结构和功能的时候,你需要决定每个数据结构是定义成类还是结构体。 按照通用的准则,当符合一条或多条以下条件时,请考虑构建结构体:
- * 该数据结构的主要目的是用来封装少量相关简单数据值。
- * 有理由预计该数据结构的实例在被赋值或传递时,封装的数据将会被拷贝而不是被引用。
- * 该数据结构中储存的值类型属性,也应该被拷贝,而不是被引用。
- * 该数据结构不需要去继承另一个既有类型的属性或者行为。
+ * 如果能够判定两个常量或者变量是否引用同一个类实例将会很有帮助。为了达到这个目的,Swift 内建了两个恒 等运算符: 等价于(===) 不等价于( !== )
+ * 结构体实例总是通过值传递,类实例总是通过引用传递。这意味两者适用不同的任务。当你在考虑一个工程项目的数据结构和功能的时候,你需要决定每个数据结构是定义成类还是结构体。 按照通用的准则,当符合一条或多条以下条件时,请考虑构建结构体:
+  * 该数据结构的主要目的是用来封装少量相关简单数据值。
+  * 有理由预计该数据结构的实例在被赋值或传递时,封装的数据将会被拷贝而不是被引用。
+  * 该数据结构中储存的值类型属性,也应该被拷贝,而不是被引用。
+  * 该数据结构不需要去继承另一个既有类型的属性或者行为。
+* 属性 (Properties) (包括：存储属性；计算属性；属性观察器；全局变量和局部变量；类型属性；类型属性(就像 C 语言中的静态变量))
+* 方法(Methods) (包括：实例方法 (Instance Methods)；self 属性(The self Property)；可以选择 变异(mutating) 这个方 法,然后方法就可以从方法内部改变它的属性；类型方法 (Type Methods)；)
+ ```
+struct LevelTracker {
+    static var highestUnlockedLevel = 1
+    static func unlockLevel(level: Int) {
+        if level > highestUnlockedLevel { highestUnlockedLevel = level }
+    }
+    static func levelIsUnlocked(level: Int) -> Bool {
+        return level <= highestUnlockedLevel
+    }
+    
+    var currentLevel = 1
+    mutating func advanceToLevel(level: Int) -> Bool {
+        if LevelTracker.levelIsUnlocked(level) {
+            currentLevel = level
+            return true
+        } else {
+            return false
+        }
+    }
+}
+
+class Player {
+    var tracker = LevelTracker()
+    let playerName: String
+    func completedLevel(level: Int) {
+        LevelTracker.unlockLevel(level + 1)
+        tracker.advanceToLevel(level + 1)
+    }
+    init(name: String) {
+        playerName = name
+    }
+}
+var player = Player(name: "Argyrios")
+player.completedLevel(1)
+print("highest unlocked level is now \(LevelTracker.highestUnlockedLevel)")
+
+player = Player(name: "Beto")
+if player.tracker.advanceToLevel(6) {
+    print("player is now on level 6")
+} else {
+    print("level 6 has not yet been unlocked")
+}
+ ```
+* 下标脚本(Subscripts) 举例来说,用下标脚本访问一个数组(Array)实例中的元素可以这样写 meArray[index] ,访问字典(Dictionary)实例中的元素可以这样写 someDictionary[key] 。
+ ```
+struct Matrix {
+    let rows: Int, columns: Int
+    var grid: [Double]
+    init(rows: Int, columns: Int) {
+        self.rows = rows
+        self.columns = columns
+        grid = Array(count: rows * columns, repeatedValue: 0.0)
+    }
+    func indexIsValidForRow(row: Int, column: Int) -> Bool {
+        return row >= 0 && row < rows && column >= 0 && column < columns
+    }
+    subscript(row: Int, column: Int) -> Double {
+        get {
+            assert(indexIsValidForRow(row, column: column), "Index out of range")
+            return grid[(row * columns) + column]
+        }
+        set {
+            assert(indexIsValidForRow(row, column: column), "Index out of range")
+            grid[(row * columns) + column] = newValue
+        }
+    }
+}
+
+var matrix = Matrix(rows: 2, columns: 2)
+matrix[0, 1] = 1.5
+matrix[1, 0] = 3.2
+
+//let someValue = matrix[2, 2]
+// 断言将会触发,因为 [2, 2] 已经超过了matrix的最大长度
+ ```
+* 继承(Inheritance)
