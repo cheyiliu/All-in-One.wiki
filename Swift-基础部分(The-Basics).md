@@ -382,6 +382,7 @@ print("AutomaticCar: \(automatic.description)")
 // AutomaticCar: traveling at 35.0 miles per hour in gear 4
 
  ```
+
 * 构造过程(Initialization)
  * 构造过程是使用类、结构体或枚举类型一个实例的准备过程。在新实例可用前必须执行这个过程,具体操作包括
 设置实例中每个存储型属性的初始值和执行其他必须的设置或初始化工作。
@@ -389,8 +390,7 @@ print("AutomaticCar: \(automatic.description)")
  * 跟函数和方法参数相同,构造参数也存在一个在构造器内部使用的参数名字和一个在调用构造器时使用的外部参
 数名字。然而,构造器并不像函数和方法那样在括号前有一个可辨别的名字。所以在调用构造器时,主要通过构造器中的 参数名和类型来确定需要调用的构造器。正因为参数如此重要,如果你在定义构造器时没有提供参数的外部名 字,Swift 会为每个构造器的参数自动生成一个跟内部名字相同的外部名,就相当于在每个构造参数之前加了一 个哈希符号。
  * 如果你定制的类型包含一个逻辑上允许取值为空的存储型属性--不管是因为它无法在初始化时赋值,还是因为它 可以在之后某个时间点可以赋值为空--你都需要将它定义为可选类型 optional type 。可选类型的属性将自动初 始化为空 nil ,表示这个属性是故意在初始化时设置为空的。
- * 你可以在构造过程中的任意时间点修改常量属性的值,只要在构造过程结束时是一个确定的值。一旦常量属性被
-赋值,它将永远不可更改。
+ * 你可以在构造过程中的任意时间点修改常量属性的值,只要在构造过程结束时是一个确定的值。一旦常量属性被赋值,它将永远不可更改。
  * 如果结构体和类的所有属性都有默认值,同时没有自定义的构造器,那么 Swift 会给这些结构体和类创建一个默 认构造器。这个默认构造器将简单的创建一个所有属性值都设置为默认值的实例。
  * 如果结构体对所有存储型属性提供了默认值且自身没有提供定制的构造器,它们能自动获得一个逐一成员构造器。
  * 指定构造器和便利构造器（指定构造器必须调用其直接父类的的指定构造器。便利构造器必须调用同一类中定义的其它构造器。便利构造器必须最终以调用一个指定构造器结束。）
@@ -405,4 +405,125 @@ print("AutomaticCar: \(automatic.description)")
  * 阶段 2
   * 从顶部构造器链一直往下,每个构造器链中类的指定构造器都有机会进一步定制实例。构造器此时可以访问 self 、修改它的属性并调用实例方法等等。
   * 最终,任意构造器链中的便利构造器可以有机会定制实例和使用 self 。
+* 指定构造器和便利构造器的区别(调用的横纵方向差异)
+* 可失败构造器( init? )
+* 必要构造器
+ ```
+//初始化
+struct Fahrenheit {
+    var temperature: Double
+    init() {
+        temperature = 32.0
+    }
+}
+var f = Fahrenheit()
+print("The default temperature is \(f.temperature)° Fahrenheit") // 输出 "The default temperature is 32.0° Fahrenheit”
+
+
+struct Celsius {
+//    let constInt: Int = 1 //error: 这句和构造函数，只能初始化一次
+    let constInt: Int
+    var temperatureInCelsius: Double
+    var optMember: String?
+    init(fromFahrenheit fahrenheit: Double) {
+        temperatureInCelsius = (fahrenheit - 32.0) / 1.8
+        constInt = 10000000
+    }
+    init(fromKelvin kelvin: Double) {
+        temperatureInCelsius = kelvin - 273.15
+        constInt = 10000000
+    }
+    init(_ celsius: Double){
+        temperatureInCelsius = celsius
+        constInt = 10000000
+    }
+}
+let boilingPointOfWater = Celsius(fromFahrenheit: 212.0)
+print(boilingPointOfWater)
+let freezingPointOfWater = Celsius(fromKelvin: 273.15)
+print(freezingPointOfWater)
+var xCelsius = Celsius(100)
+//xCelsius.optMember = "optStr"
+print(xCelsius)
+print(xCelsius.optMember)
+
+
+struct Rect2 {
+    var origin = Point()
+    var size = Size()
+    init() {}
+    init(origin: Point, size: Size) {
+        self.origin = origin
+        self.size = size
+    }
+    init(center: Point, size: Size) {
+        let originX = center.x - (size.width / 2)
+        let originY = center.y - (size.height / 2)
+        self.init(origin: Point(x: originX, y: originY), size: size)
+    }
+}
+
+
+
+class Vehicle2 {
+    var numberOfWheels = 0
+    var description: String {
+        return "\(numberOfWheels) wheel(s)"
+    }
+}
+class Bicycle2: Vehicle2 {
+    override init() {
+//      numberOfWheels = 2 // error
+        super.init()
+        numberOfWheels = 2
+    }
+}
+
+class Food {
+    var name: String
+    init(name: String) {
+        self.name = name
+    }
+    convenience init() {
+        self.init(name: "[Unnamed]")
+    }
+}
+
+class RecipeIngredient: Food {
+    var quantity: Int
+    init(name: String, quantity: Int) {
+        self.quantity = quantity
+        super.init(name: name)
+    }
+ override  convenience init(name: String) {
+        self.init(name: name, quantity: 1)
+        quantity = 1
+    }
+}
+
+
+struct Animal {
+    let species: String
+    init?(species: String) {// 可失败构造器
+        if species.isEmpty { return nil }
+        self.species = species
+    }
+}
+
+ ```
+* 析构过程(Reinitialization) 析构器只适用于类类型,当一个类的实例被释放之前,析构器会被立即调用。析构器用关键字 deinit 来标示,类
+似于构造器要用 init 来标示。
+
+* 自动引用计数(Automatic Reference Counting)
+* 解决实例之间的循环强引用(Swift 提供了两种办法用来解决你在使用类的属性时所遇到的循环强引用问题:弱引用(weak reference)和无 主引用(unowned reference))
+* 解决闭包引起的循环强引用(跟解决两个类实例间的循环强引用一样,声明每个捕获的引用为弱引用或无主引用,而不是强引用。)
+
+* 可空链式调用(Optional Chaining) (john.residence?.address?.buildingIdentifier())
+
+* 错误处理(Error Handling)
+
+
+
+
+
 
