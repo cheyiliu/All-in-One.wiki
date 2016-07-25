@@ -64,6 +64,7 @@ java:
 # 其他
 * 完整示例 https://github.com/cheyiliu/JsJavaInteractInAndroid
 * offical doc http://developer.android.com/guide/webapps/webview.html
+* 4.2前有安全漏洞 http://blog.csdn.net/leehong2005/article/details/11808557
 * js返回值问题 http://stackoverflow.com/questions/3298597/how-to-get-return-value-from-javascript-in-webview-of-android
 * jsbridge(js桥)开源库推荐 
    * https://github.com/pedant/safe-java-js-webview-bridge
