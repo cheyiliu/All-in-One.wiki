@@ -576,6 +576,107 @@ for item in library {
 
  ```
 
+* Swift为不确定类型提供了两种特殊类型别名: AnyObject可以代表任何class类型的实例；Any可以表示任何类型,包括方法类型(function types)。
+ ```
+// Movie的定义见上面
+let someObjects: [AnyObject] = [
+     Movie(name: "2001: A Space Odyssey", director: "Stanley Kubrick"),
+     Movie(name: "Moon", director: "Duncan Jones"),
+     Movie(name: "Alien", director: "Ridley Scott")
+]
+for object in someObjects {
+     let movie = object as! Movie
+     print("Movie: '\(movie.name)', dir. \(movie.director)")
+}
+// 下转 someObjects 数组为 [Movie] 类型
+for movie in someObjects as! [Movie] {
+     print("Movie: '\(movie.name)', dir. \(movie.director)")
+}
+
+
+var things = [Any]()
+things.append(0)
+things.append(0.0)
+things.append(42)
+things.append(3.14159)
+things.append("hello")
+//things.append((3.0, 5.0)) // compile error
+things.append(Movie(name: "Ghostbusters", director: "Ivan Reitman"))
+things.append({ (name: String) -> String in "Hello, \(name)" })
+for thing in things {
+    switch thing {
+    case 0 as Int:
+        print("zero as an Int")
+    case 0 as Double:
+        print("zero as a Double")
+    case let someInt as Int:
+        print("an integer value of \(someInt)")
+    case let someDouble as Double where someDouble > 0:
+        print("a positive double value of \(someDouble)")
+    case is Double:
+        print("some other double value that I don't want to print")
+    case let someString as String:
+        print("a string value of \"\(someString)\"")
+    case let (x, y) as (Double, Double):
+        print("an (x, y) point at \(x), \(y)")
+    case let movie as Movie:
+        print("a movie called '\(movie.name)', dir. \(movie.director)")
+    case let stringConverter as String -> String:
+        print(stringConverter("Michael"))
+    default:
+        print("something else")
+    }
+}
+ ```
+
+* 嵌套类型(Nested Types)
+ ```
+struct BlackjackCard {
+    // 嵌套定义枚举型Suit
+    enum Suit: Character {
+        case Spades = "j", Hearts = "q", Diamonds = "k", Clubs = "a"
+    }
+    // 嵌套定义枚举型Rank
+    enum Rank: Int {
+        case Two = 2, Three, Four, Five, Six, Seven, Eight, Nine, Ten
+        case Jack, Queen, King, Ace
+
+        struct Values {
+            let first: Int, second: Int?
+        }
+        var values: Values {
+            switch self {
+            case .Ace:
+                return Values(first: 1, second: 11)
+            case .Jack, .Queen, .King:
+                return Values(first: 10, second: nil)
+            default:
+                return Values(first: self.rawValue, second: nil)
+            }
+        }
+    }
+    // BlackjackCard 的属性和方法 
+    let rank: Rank, suit: Suit
+    var description: String {
+        var output = "suit is \(suit.rawValue),"
+        output += " value is \(rank.values.first)"
+        if let second = rank.values.second {
+            output += " or \(second)"
+        }
+        return output
+    }
+}
+ ```
+
+* 扩展(Extensions)
+
+
+
+
+
+
+
+
 
 
 
