@@ -783,8 +783,7 @@ func printIntegerKinds(numbers: [Int]) {
 printIntegerKinds([3, 19, -27, 0, -6, 0, 7])
  ```
 
-* 协议(Protocols)
-TODO
+* 协议(Protocols) 定义了一个蓝图,规定了用来实现某一特定工作或者功能所必需的方法和属性。类,结构体或枚举类型都可以遵循协议,并提供具体实现来完成协议定义的方法和功能。任意能够满足协议要求的类型被称为遵循这个协议。
 
 
 
