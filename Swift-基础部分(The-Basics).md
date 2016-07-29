@@ -784,7 +784,91 @@ printIntegerKinds([3, 19, -27, 0, -6, 0, 7])
  ```
 
 * 协议(Protocols) 定义了一个蓝图,规定了用来实现某一特定工作或者功能所必需的方法和属性。类,结构体或枚举类型都可以遵循协议,并提供具体实现来完成协议定义的方法和功能。任意能够满足协议要求的类型被称为遵循这个协议。
+ ```
+protocol Togglable {
+    mutating func toggle()
+}
 
+enum OnOffSwitch: Togglable {
+    case Off, On
+    mutating func toggle() {
+        switch self {
+        case Off:
+            self = On
+        case On:
+            self = Off
+        }
+    }
+}
+var lightSwitch = OnOffSwitch.Off
+lightSwitch.toggle()
+
+
+
+protocol SomeProtocol1 {
+    init(someParameter: Int)
+}
+
+class SomeClass1: SomeProtocol1 {
+    required init(someParameter: Int) {
+        //构造器实现 
+    }
+}
+
+protocol SomeInheritedProtocol {
+}
+protocol SomeClassOnlyProtocol: class, SomeInheritedProtocol { // 类专属协议
+}
+
+
+
+protocol Named {
+    var name: String { get }
+}
+protocol Aged {
+    var age: Int { get }
+}
+struct Person1: Named, Aged {
+    var name: String
+    var age: Int
+}
+//协议合成
+func wishHappyBirthday(celebrator: protocol<Named, Aged>) {
+    print("Happy birthday \(celebrator.name) - you're \(celebrator.age)!")
+}
+let birthdayPerson = Person1(name: "Malcolm", age: 21)
+wishHappyBirthday(birthdayPerson)
+
+
+
+//可选协议
+@objc protocol CounterDataSource {
+    optional func incrementForCount(count: Int) -> Int
+    optional var fixedIncrement: Int { get }
+}
+class ThreeSource: CounterDataSource {
+    @objc let fixedIncrement = 3
+}
+class Counter {
+    var count = 0
+    var dataSource: CounterDataSource?
+    func increment() {
+        if let amount = dataSource?.incrementForCount?(count) {
+            count += amount
+        } else if let amount = dataSource?.fixedIncrement {
+            count += amount
+        }
+    }
+}
+var counter = Counter()
+counter.dataSource = ThreeSource()
+for _ in 1...4 {
+    counter.increment()
+    print(counter.count)
+}
+ ```
+
+* 泛型(Generics)
 
 
 
