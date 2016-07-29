@@ -8,6 +8,7 @@
 * ![flux-graph-complete.png](https://raw.githubusercontent.com/lgvalle/lgvalle.github.io/master/public/images/flux-graph-complete.png)
 
 ### Clean Architecture
+* http://fernandocejas.com/2014/09/03/architecting-android-the-clean-way/
 * https://github.com/android10/Android-CleanArchitecture
 * https://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html
 * https://github.com/Karumi/Rosie
@@ -30,4 +31,3 @@
    * https://github.com/cheyiliu/android-boilerplate
 * flux https://github.com/lgvalle/android-flux-todo-app
 * googlesamples https://github.com/googlesamples/android-architecture
-
