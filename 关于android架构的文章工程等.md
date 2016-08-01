@@ -11,6 +11,7 @@
 * http://fernandocejas.com/2014/09/03/architecting-android-the-clean-way/
 * https://github.com/android10/Android-CleanArchitecture
 * https://blog.8thlight.com/uncle-bob/2012/08/13/the-clean-architecture.html
+* http://martinfowler.com/eaaCatalog/repository.html
 * https://github.com/Karumi/Rosie
 * ![CleanArchitecture](https://blog.8thlight.com/assets/posts/2012-08-13-the-clean-architecture/CleanArchitecture-81565aba46f035911a5018e77a0f2d4e.jpg)
 
