@@ -869,8 +869,167 @@ for _ in 1...4 {
  ```
 
 * 泛型(Generics)
+ ```
+//类型参数化
+func swapTwoInts(inout a: Int, inout _ b: Int) {
+    let temporaryA = a
+    a = b
+    b = temporaryA
+}
+func swapTwoStrings(inout a: String, inout _ b: String) {
+    let temporaryA = a
+    a = b
+    b = temporaryA
+}
+func swapTwoDoubles(inout a: Double, inout _ b: Double) {
+    let temporaryA = a
+    a = b
+    b = temporaryA
+}
+
+var someInt = 3
+var anotherInt = 107
+swapTwoInts(&someInt, &anotherInt)
+print("someInt is now \(someInt), and anotherInt is now \(anotherInt)")
 
 
+func swapTwoValues<T>(inout a: T, inout _ b: T) {
+    let temporaryA = a
+    a = b
+    b = temporaryA
+}
+var someString = "hello"
+var anotherString = "world"
+swapTwoValues(&someString, &anotherString)
+print(someString)
+print(anotherString)
+// someString 现在等于 "world", anotherString 现在等于 "hello"
+
+struct Stack<T> {
+    var items = [T]()
+    mutating func push(item: T) {
+        items.append(item)
+    }
+    mutating func pop() -> T {
+        return items.removeLast()
+    }
+}
+
+var stackOfStrings = Stack<String>()
+stackOfStrings.push("uno")
+stackOfStrings.push("dos")
+stackOfStrings.push("tres")
+stackOfStrings.push("cuatro")
+print(stackOfStrings)
+let fromTheTop = stackOfStrings.pop()
+print(stackOfStrings)
+
+extension Stack {
+    var topItem: T? {
+        return items.isEmpty ? nil : items[items.count - 1]
+    }
+}
+
+print(stackOfStrings.topItem)
+if let topItem = stackOfStrings.topItem {
+    print("The top item on the stack is \(topItem).")
+}
+
+//T: Equatable
+func findIndex<T: Equatable>(array: [T], _ valueToFind: T) -> Int? {
+    for (index, value) in array.enumerate() {
+        if value == valueToFind {
+            return index
+        }
+    }
+    return nil
+}
+
+var someArray = [1,2,3,5,6]
+if let index = findIndex(someArray, 6) {
+    print(index)
+}
+
+//关联类型(Associated Types)
+protocol Container {
+    associatedtype ItemType
+    mutating func append(item: ItemType)
+    var count: Int { get }
+    subscript(i: Int) -> ItemType { get }
+}
+
+struct IntStack: Container {
+    // IntStack的原始实现
+    var items = [Int]()
+    mutating func push(item: Int) {
+        items.append(item)
+    }
+    mutating func pop() -> Int {
+        return items.removeLast()
+    }
+    // 遵循Container协议的实现 typealias ItemType = Int
+    mutating func append(item: Int) {
+        self.push(item)
+    }
+    var count: Int {
+        return items.count
+    }
+    subscript(i: Int) -> Int {
+        return items[i]
+    }
+}
+
+struct Stack2<T>: Container {
+    // original Stack<T> implementation
+    var items = [T]()
+    mutating func push(item: T) {
+        items.append(item)
+    }
+    mutating func pop() -> T {
+        return items.removeLast()
+    }
+    // conformance to the Container protocol
+    mutating func append(item: T) {
+        self.push(item)
+    }
+    var count: Int {
+        return items.count
+    }
+    subscript(i: Int) -> T {
+        return items[i]
+    }
+}
+
+//where子句
+func allItemsMatch<C1: Container, C2: Container
+    where C1.ItemType == C2.ItemType, C1.ItemType: Equatable>
+    (someContainer: C1, anotherContainer: C2) -> Bool {
+    // 检查两个Container的元素个数是否相同
+    if someContainer.count != anotherContainer.count {
+        return false
+    }
+    // 检查两个Container相应位置的元素彼此是否相等 
+    for i in 0..<someContainer.count {
+        if someContainer[i] != anotherContainer[i] {
+            return false
+        }
+    }
+    // 如果所有元素检查都相同则返回true
+    return true
+}
+
+var stackOfStrings1 = Stack2<String>()
+stackOfStrings1.push("uno")
+stackOfStrings1.push("dos")
+stackOfStrings1.push("tres")
+var arrayOfStrings = ["uno", "dos", "tres"]
+extension Array: Container {}
+if allItemsMatch(stackOfStrings1, anotherContainer: arrayOfStrings) {
+    print("All items match.")
+} else {
+    print("Not all items match.")
+}
+ ```
 
 
 
