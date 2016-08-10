@@ -47,8 +47,6 @@
      -参考资料
           -https://realm.io/docs/java/latest/
           -https://realm.io/docs/java/latest/api/overview-summary.html
-
-          -封装示例https://github.com/Marchuck/GottaCatchEmAll/blob/master/app/src/main/java/lukasz/marczak/pl/gotta_catch_em_all/data/realm/DBManager.java
-
           -工具Realm Browser
 ```
+
