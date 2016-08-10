@@ -19,14 +19,14 @@
           -Schemas
           -Encryption
           -Working With Android(Adapters Intents AsyncTask IntentService)
-          -Working With Other Libraries, Gson, Retrofit, Retrofit
+          -Working With Other Libraries, Gson, Retrofit
 
      -约束
           -Currently there’s no support for final, transient and volatile fields.
           -Realm supports the following field types: boolean, byte, short, int, long, float, double, String, Date and byte[].
           -Realm model classes are not allowed to extend any other object than RealmObject.
           -Realm files cannot be accessed by concurrent processes.(文档明确指出。测试，两进程里分别两线程循环读写，没见明显异常，但数据完整性不确定？)
-          -线程，The only rule to using Realm across threads is to remember that Realm, RealmObject or RealmResults instances cannot be passed across threads.
+          -线程，The only rule to using Realm across threads is to remember that Realm, RealmObject or RealmResults instances cannot be passed across threads.(违反了直接崩溃，java.lang.IllegalStateException: Realm access from incorrect thread. Realm objects can only be accessed on the thread they were created.)
           -The upper limit of class names is 57 characters. Realm for Android prepend class_ to all names, and the browser will show it as part of the name.
           -The length of field names has a upper limit of 63 character.
           -Nested transactions are not supported, and an exception is thrown if they are detected.
