@@ -1,5 +1,6 @@
 * 优化
    * [[apk包大小优化]]
+   * [[app进程保活]]
 * [[realm1.1.1学习及应用]]
 * [[volley_disk_cache_analysis]]
 * [[热修复]]
