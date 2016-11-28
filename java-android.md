@@ -2,6 +2,7 @@
 * 优化
    * [[apk包大小优化]]
    * [[app进程保活]]
+   * [Andorid 冷启动优化](http://mp.weixin.qq.com/s/Bf41Kez_OLZTyty4EondHA)
 * [[realm1.1.1学习及应用]]
 * [[volley_disk_cache_analysis]]
 * [[热修复]]
