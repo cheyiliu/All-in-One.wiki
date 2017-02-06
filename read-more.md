@@ -9,11 +9,16 @@
    * 比较基础，温故而知新
 * 《RxJava.Essentials..Ivan.Morgillo.pdf》
 
+
 # iOS
 * 《The Swift Programming Language 中文版》
 
 # JavaScript
 * 《JavaScript高级程序设计（第3版）》
+
+# Gradle
+* 官方用户手册https://docs.gradle.org/2.10/userguide/userguide.html
+* 《Gradle实战》
 
 # 小说
 * 《三体》
